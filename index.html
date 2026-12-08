@@ -963,7 +963,7 @@
                   <i class="fa-solid fa-school-flag"></i> Muat Rapor Semua Kelas
                 </button>
 
-                <button type="button" :disabled="raporBatchList.length === 0" @click="window.print()"
+                <button type="button" :disabled="raporBatchList.length === 0" @click="printRaporWithCustomFilename()"
                         :class="raporBatchList.length === 0 ? 'opacity-50 cursor-not-allowed' : 'hover:bg-amber-700'"
                         class="bg-amber-600 text-white font-semibold py-2.5 px-5 rounded-xl text-xs shadow flex items-center gap-2 transition">
                   <i class="fa-solid fa-print"></i>
@@ -977,7 +977,8 @@
               <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-800 dark:text-emerald-200">
                 <div>
                   <i class="fa-solid fa-circle-check mr-1.5 text-emerald-600"></i>
-                  Pratinjau siap dicetak (Ukuran Kertas F4): <strong x-text="raporBatchList.length"></strong> rapor murid (<span x-text="printBatchLabel"></span>). Penomoran halaman &amp; pemisah halaman otomatis menyesuaikan per masing-masing murid.
+                  Pratinjau siap dicetak (Ukuran Kertas F4): <strong x-text="raporBatchList.length"></strong> rapor murid (<span x-text="printBatchLabel"></span>).
+                  Nama file PDF otomatis: <strong class="underline" x-text="getSuggestedPdfFilename() + '.pdf'"></strong>.
                 </div>
                 <button type="button" @click="raporBatchList = []; raporData = null;" class="text-red-600 dark:text-red-400 hover:underline font-semibold">
                   Bersihkan Pratinjau
@@ -2685,6 +2686,62 @@
           } finally {
             this.loading = false;
           }
+        },
+
+        sanitizePdfFilename(rawName) {
+          return String(rawName || 'Rapor')
+            .replace(/[\\/:*?"<>|]/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+        },
+
+        getSemesterAngka() {
+          const rawSmt = String(this.master.settings.semester || '1').trim().toLowerCase();
+          if (rawSmt.includes('genap') || rawSmt.startsWith('2')) return '2';
+          return '1';
+        },
+
+        getSuggestedPdfFilename() {
+          if (this.raporBatchList.length === 0) return 'e-RDA | e-Rapor Digital Al-Iqra';
+
+          if (this.printMode === 'single') {
+            const item = this.raporBatchList[0];
+            const kelasNama = String(this.getKelasOnlyName(item?.siswa?.id_kelas || this.selectedKelas) || '').trim().toUpperCase();
+            const namaSiswa = String(item?.siswa?.nama_siswa || '').trim().toUpperCase();
+            return this.sanitizePdfFilename(`${kelasNama} - ${namaSiswa}`);
+          }
+
+          const smtAngka = this.getSemesterAngka();
+          if (this.printMode === 'class') {
+            const kelasNama = String(this.getKelasOnlyName(this.selectedKelas) || '').trim().toUpperCase();
+            return this.sanitizePdfFilename(`Rapor ASAS ${smtAngka} - ${kelasNama}`);
+          }
+
+          return this.sanitizePdfFilename(`Rapor ASAS ${smtAngka} - Semua Kelas`);
+        },
+
+        printRaporWithCustomFilename() {
+          if (this.raporBatchList.length === 0) return;
+
+          const originalTitle = document.title;
+          const customFilename = this.getSuggestedPdfFilename();
+
+          document.title = customFilename;
+
+          const restoreTitle = () => {
+            document.title = originalTitle;
+            window.removeEventListener('afterprint', restoreTitle);
+          };
+
+          window.addEventListener('afterprint', restoreTitle);
+          window.print();
+
+          // Cadangan pemulihan judul untuk browser tertentu jika afterprint tidak terpicu
+          setTimeout(() => {
+            if (document.title === customFilename) {
+              document.title = originalTitle;
+            }
+          }, 2000);
         },
 
         getKelasOnlyName(id) {
