@@ -73,7 +73,7 @@
         font-size: 9.5pt !important;
         line-height: 1.3 !important;
       }
-      /* Pemisah halaman bersih tanpa menyisakan baris kosong */
+      /* Pemisah halaman antar murid (saat cetak massal) */
       .rapor-page-break {
         page-break-before: always !important;
         break-before: page !important;
@@ -997,260 +997,238 @@
             </template>
           </div>
 
-          <!-- AREA PRATINJAU & CETAK RAPOR (SATUAN MAUPUN MASSAL • F4) -->
+          <!-- AREA PRATINJAU & CETAK RAPOR (SATUAN MAUPUN MASSAL • F4 • SATU KESATUAN) -->
           <template x-if="raporBatchList.length > 0">
             <div id="print-area" class="space-y-8">
               <template x-for="(raporItem, rIdx) in raporBatchList" :key="raporItem.siswa.id_siswa">
                 <div :class="rIdx > 0 ? 'rapor-page-break' : ''"
                      class="rapor-sheet-item bg-white text-black p-8 rounded-2xl border border-slate-200 shadow-sm max-w-4xl mx-auto text-[11px] leading-snug">
                   
-                  <!-- ==================== BAGIAN 1: IDENTITAS & NILAI MAPEL ==================== -->
-                  <div class="rapor-part-1">
-                    <!-- KOP SURAT RESMI SEKOLAH -->
-                    <div class="print-kop border-b-[3px] border-black pb-2 mb-3">
-                      <div class="flex items-center gap-4">
-                        <!-- Logo Sekolah di Kiri -->
-                        <div class="print-kop-logo w-20 h-20 shrink-0 flex items-center justify-center">
-                          <img x-show="master.settings.logo_sekolah" :src="getLogoUrl()" alt="Logo SDIT Al-Iqra"
-                               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                               class="w-full h-full object-contain">
-                          <svg :style="master.settings.logo_sekolah ? 'display:none' : 'display:block'" viewBox="0 0 120 120" class="w-full h-full">
-                            <circle cx="60" cy="60" r="56" fill="#064e54" stroke="#eab308" stroke-width="5"/>
-                            <circle cx="60" cy="60" r="41" fill="#ffffff"/>
-                            <circle cx="15" cy="60" r="3" fill="#eab308"/>
-                            <circle cx="105" cy="60" r="3" fill="#eab308"/>
-                            <text x="60" y="15" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="bold" letter-spacing="0.5">SDIT AL-IQRA</text>
-                            <text x="60" y="110" text-anchor="middle" fill="#ffffff" font-size="6.8" font-weight="bold" letter-spacing="0.4">TIRTAMULYA KARAWANG</text>
-                            <path d="M34 62 Q60 54 86 62 L86 66 Q60 58 34 66 Z" fill="#064e54"/>
-                            <path d="M60 32 L65 48 L60 55 L55 48 Z" fill="#064e54"/>
-                            <path d="M44 42 Q55 48 60 56 Q50 54 40 50 Z" fill="#064e54"/>
-                            <path d="M76 42 Q65 48 60 56 Q70 54 80 50 Z" fill="#064e54"/>
-                            <path d="M40 70 A20 20 0 0 0 80 70" fill="none" stroke="#064e54" stroke-width="3.5" stroke-linecap="round"/>
-                            <path d="M46 70 A14 14 0 0 0 74 70" fill="none" stroke="#064e54" stroke-width="3.5" stroke-linecap="round"/>
-                            <path d="M52 70 A8 8 0 0 0 68 70" fill="none" stroke="#064e54" stroke-width="3.5" stroke-linecap="round"/>
-                          </svg>
-                        </div>
+                  <!-- KOP SURAT RESMI SEKOLAH -->
+                  <div class="print-kop border-b-[3px] border-black pb-2 mb-3">
+                    <div class="flex items-center gap-4">
+                      <!-- Logo Sekolah di Kiri -->
+                      <div class="print-kop-logo w-20 h-20 shrink-0 flex items-center justify-center">
+                        <img x-show="master.settings.logo_sekolah" :src="getLogoUrl()" alt="Logo SDIT Al-Iqra"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                             class="w-full h-full object-contain">
+                        <svg :style="master.settings.logo_sekolah ? 'display:none' : 'display:block'" viewBox="0 0 120 120" class="w-full h-full">
+                          <circle cx="60" cy="60" r="56" fill="#064e54" stroke="#eab308" stroke-width="5"/>
+                          <circle cx="60" cy="60" r="41" fill="#ffffff"/>
+                          <circle cx="15" cy="60" r="3" fill="#eab308"/>
+                          <circle cx="105" cy="60" r="3" fill="#eab308"/>
+                          <text x="60" y="15" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="bold" letter-spacing="0.5">SDIT AL-IQRA</text>
+                          <text x="60" y="110" text-anchor="middle" fill="#ffffff" font-size="6.8" font-weight="bold" letter-spacing="0.4">TIRTAMULYA KARAWANG</text>
+                          <path d="M34 62 Q60 54 86 62 L86 66 Q60 58 34 66 Z" fill="#064e54"/>
+                          <path d="M60 32 L65 48 L60 55 L55 48 Z" fill="#064e54"/>
+                          <path d="M44 42 Q55 48 60 56 Q50 54 40 50 Z" fill="#064e54"/>
+                          <path d="M76 42 Q65 48 60 56 Q70 54 80 50 Z" fill="#064e54"/>
+                          <path d="M40 70 A20 20 0 0 0 80 70" fill="none" stroke="#064e54" stroke-width="3.5" stroke-linecap="round"/>
+                          <path d="M46 70 A14 14 0 0 0 74 70" fill="none" stroke="#064e54" stroke-width="3.5" stroke-linecap="round"/>
+                          <path d="M52 70 A8 8 0 0 0 68 70" fill="none" stroke="#064e54" stroke-width="3.5" stroke-linecap="round"/>
+                        </svg>
+                      </div>
 
-                        <!-- Identitas Yayasan & Sekolah Sesuai Kop Resmi -->
-                        <div class="flex-1 text-center leading-tight">
-                          <div class="text-[12px] font-extrabold uppercase tracking-wide text-black">YAYASAN ADIBA TIRTAMULYA</div>
-                          <div class="text-[14px] font-extrabold uppercase tracking-wide text-black">SEKOLAH DASAR ISLAM TERPADU (SDIT)</div>
-                          <div class="text-[14px] font-extrabold uppercase tracking-wide text-black" x-text="master.settings.nama_sekolah || 'SDIT AL-IQRA'"></div>
-                          <div class="text-[10px] font-extrabold uppercase text-black">STATUS TERAKREDITASI "B"</div>
-                          <div class="text-[9px] text-black mt-0.5" x-text="master.settings.alamat_sekolah || 'KP. Tangkil, RT/RW. 001/002 Desa. Citarik Kec. Tirtamulya Kab. Karawang 41372'"></div>
-                          <div class="text-[9.5px] text-black mt-0.5 flex flex-wrap items-center justify-center gap-x-4">
-                            <span><i class="fa-solid fa-phone mr-1"></i>0813-1136-1023</span>
-                            <span x-text="'NPSN. ' + (master.settings.npsn || '70023556')"></span>
-                            <span><i class="fa-regular fa-envelope mr-1"></i>aliqratirtamulya@gmail.com</span>
-                          </div>
+                      <!-- Identitas Yayasan & Sekolah Sesuai Kop Resmi -->
+                      <div class="flex-1 text-center leading-tight">
+                        <div class="text-[12px] font-extrabold uppercase tracking-wide text-black">YAYASAN ADIBA TIRTAMULYA</div>
+                        <div class="text-[14px] font-extrabold uppercase tracking-wide text-black">SEKOLAH DASAR ISLAM TERPADU (SDIT)</div>
+                        <div class="text-[14px] font-extrabold uppercase tracking-wide text-black" x-text="master.settings.nama_sekolah || 'SDIT AL-IQRA'"></div>
+                        <div class="text-[10px] font-extrabold uppercase text-black">STATUS TERAKREDITASI "B"</div>
+                        <div class="text-[9px] text-black mt-0.5" x-text="master.settings.alamat_sekolah || 'KP. Tangkil, RT/RW. 001/002 Desa. Citarik Kec. Tirtamulya Kab. Karawang 41372'"></div>
+                        <div class="text-[9.5px] text-black mt-0.5 flex flex-wrap items-center justify-center gap-x-4">
+                          <span><i class="fa-solid fa-phone mr-1"></i>0813-1136-1023</span>
+                          <span x-text="'NPSN. ' + (master.settings.npsn || '70023556')"></span>
+                          <span><i class="fa-regular fa-envelope mr-1"></i>aliqratirtamulya@gmail.com</span>
                         </div>
                       </div>
-                    </div>
-
-                    <!-- JUDUL LAPORAN -->
-                    <div class="print-section-gap text-center mb-3">
-                      <div class="text-xs font-extrabold uppercase tracking-wider underline">LAPORAN HASIL BELAJAR PESERTA DIDIK (RAPOR)</div>
-                    </div>
-
-                    <!-- IDENTITAS MURID -->
-                    <div class="print-section-gap grid grid-cols-2 gap-x-6 gap-y-0.5 mb-3 text-[10.5px]">
-                      <div class="flex"><span class="w-28">Nama Murid</span><span class="mr-2">:</span><span class="font-bold uppercase" x-text="raporItem.siswa.nama_siswa"></span></div>
-                      <div class="flex"><span class="w-28">Kelas / Fase</span><span class="mr-2">:</span><span class="font-semibold" x-text="getKelasOnlyName(raporItem.siswa.id_kelas) + ' / Fase ' + getKelasFase(raporItem.siswa.id_kelas)"></span></div>
-                      <div class="flex"><span class="w-28">NIS / NISN</span><span class="mr-2">:</span><span x-text="raporItem.siswa.nis + ' / ' + raporItem.siswa.nisn"></span></div>
-                      <div class="flex"><span class="w-28">Semester</span><span class="mr-2">:</span><span x-text="master.settings.semester"></span></div>
-                      <div class="flex"><span class="w-28">Sekolah</span><span class="mr-2">:</span><span x-text="master.settings.nama_sekolah"></span></div>
-                      <div class="flex"><span class="w-28">Tahun Ajaran</span><span class="mr-2">:</span><span x-text="master.settings.tahun_ajaran"></span></div>
-                    </div>
-
-                    <!-- A. INTRAKURIKULER & MUATAN LOKAL -->
-                    <div class="font-bold uppercase mb-1 text-[10.5px]">A. Intrakurikuler &amp; Muatan Lokal</div>
-                    <table class="print-table print-section-gap w-full border-collapse border border-black mb-3 text-[10px]">
-                      <thead class="bg-slate-100">
-                        <tr class="bg-slate-100 font-bold text-center">
-                          <th class="border border-black px-2 py-1 w-8">No</th>
-                          <th class="border border-black px-2 py-1 w-44">Mata Pelajaran</th>
-                          <th class="border border-black px-2 py-1 w-16">Nilai Akhir</th>
-                          <th class="border border-black px-2 py-1">Capaian Kompetensi</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <template x-for="(m, idx) in getRaporMapelByGroup('Intrakurikuler', raporItem)" :key="m.id_mapel">
-                          <tr>
-                            <td class="border border-black px-2 py-1 text-center" x-text="idx + 1"></td>
-                            <td class="border border-black px-2 py-1 font-medium" x-text="m.nama_mapel"></td>
-                            <td class="border border-black px-2 py-1 text-center font-bold" x-text="getNilaiSiswaMapel(m.id_mapel, raporItem)?.nilai_akhir ?? '-'"></td>
-                            <td class="border border-black px-2 py-1 text-justify" x-text="getNilaiSiswaMapel(m.id_mapel, raporItem)?.deskripsi_otomatis || '-'"></td>
-                          </tr>
-                        </template>
-                        <tr class="bg-slate-100 font-bold">
-                          <td colspan="4" class="border border-black px-2 py-1">Muatan Lokal</td>
-                        </tr>
-                        <template x-for="(m, idx) in getRaporMapelByGroup('Mulok', raporItem)" :key="m.id_mapel">
-                          <tr>
-                            <td class="border border-black px-2 py-1 text-center" x-text="idx + 1"></td>
-                            <td class="border border-black px-2 py-1 font-medium" x-text="m.nama_mapel"></td>
-                            <td class="border border-black px-2 py-1 text-center font-bold" x-text="getNilaiSiswaMapel(m.id_mapel, raporItem)?.nilai_akhir ?? '-'"></td>
-                            <td class="border border-black px-2 py-1 text-justify" x-text="getNilaiSiswaMapel(m.id_mapel, raporItem)?.deskripsi_otomatis || '-'"></td>
-                          </tr>
-                        </template>
-                        <tr class="bg-slate-100 font-bold">
-                          <td colspan="2" class="border border-black px-2 py-1 text-right">Jumlah Nilai</td>
-                          <td class="border border-black px-2 py-1 text-center" x-text="getRaporTotalNilai(raporItem)"></td>
-                          <td class="border border-black px-2 py-1"></td>
-                        </tr>
-                      </tbody>
-                    </table>
-
-                    <!-- FOOTER BAGIAN 1 (Akhir Bagian A) -->
-                    <div class="print-footer mt-3 pt-1.5 border-t border-slate-400 flex items-center justify-between text-[9px] text-slate-700">
-                      <div x-text="getRaporFooterLeft()"></div>
-                      <div class="font-semibold" x-text="getRaporPageLabel(raporItem, 1)"></div>
-                      <div x-text="getRaporFooterRight(raporItem)"></div>
                     </div>
                   </div>
 
-                  <!-- ==================== BAGIAN 2: KOKURIKULER, EKSKUL & TTD ==================== -->
-                  <div class="rapor-page-break rapor-part-2 pt-4">
-                    <!-- HEADER RINGKAS HALAMAN LANJUTAN (IDENTITAS MURID) -->
-                    <div class="print-section-gap border-b border-black pb-1.5 mb-3 flex flex-wrap items-center justify-between gap-2 text-[10px]">
-                      <div>
-                        <span class="font-bold uppercase" x-text="raporItem.siswa.nama_siswa"></span>
-                        <span class="text-slate-600" x-text="' (' + raporItem.siswa.nis + ' / ' + raporItem.siswa.nisn + ')'"></span>
-                      </div>
-                      <div class="font-semibold" x-text="'Kelas ' + getKelasOnlyName(raporItem.siswa.id_kelas) + ' • ' + master.settings.nama_sekolah"></div>
-                    </div>
+                  <!-- JUDUL LAPORAN -->
+                  <div class="print-section-gap text-center mb-3">
+                    <div class="text-xs font-extrabold uppercase tracking-wider underline">LAPORAN HASIL BELAJAR PESERTA DIDIK (RAPOR)</div>
+                  </div>
 
-                    <!-- B. KOKURIKULER -->
-                    <div class="print-keep-together">
-                      <div class="font-bold uppercase mb-1 text-[10.5px]">B. Kokurikuler (Dimensi Profil Lulusan)</div>
-                      <table class="print-table print-section-gap w-full border-collapse border border-black mb-3 text-[10px]">
-                        <thead>
-                          <tr class="bg-slate-100 font-bold text-center">
-                            <th class="border border-black px-2 py-1 w-44">Tema Kokurikuler</th>
-                            <th class="border border-black px-2 py-1">Deskripsi Capaian Dimensi Profil Lulusan</th>
-                          </tr>
-                        </thead>
-                        <tbody>
+                  <!-- IDENTITAS MURID -->
+                  <div class="print-section-gap grid grid-cols-2 gap-x-6 gap-y-0.5 mb-3 text-[10.5px]">
+                    <div class="flex"><span class="w-28">Nama Murid</span><span class="mr-2">:</span><span class="font-bold uppercase" x-text="raporItem.siswa.nama_siswa"></span></div>
+                    <div class="flex"><span class="w-28">Kelas / Fase</span><span class="mr-2">:</span><span class="font-semibold" x-text="getKelasOnlyName(raporItem.siswa.id_kelas) + ' / Fase ' + getKelasFase(raporItem.siswa.id_kelas)"></span></div>
+                    <div class="flex"><span class="w-28">NIS / NISN</span><span class="mr-2">:</span><span x-text="raporItem.siswa.nis + ' / ' + raporItem.siswa.nisn"></span></div>
+                    <div class="flex"><span class="w-28">Semester</span><span class="mr-2">:</span><span x-text="master.settings.semester"></span></div>
+                    <div class="flex"><span class="w-28">Sekolah</span><span class="mr-2">:</span><span x-text="master.settings.nama_sekolah"></span></div>
+                    <div class="flex"><span class="w-28">Tahun Ajaran</span><span class="mr-2">:</span><span x-text="master.settings.tahun_ajaran"></span></div>
+                  </div>
+
+                  <!-- A. INTRAKURIKULER & MUATAN LOKAL -->
+                  <div class="font-bold uppercase mb-1 text-[10.5px]">A. Intrakurikuler &amp; Muatan Lokal</div>
+                  <table class="print-table print-section-gap w-full border-collapse border border-black mb-3 text-[10px]">
+                    <thead class="bg-slate-100">
+                      <tr class="bg-slate-100 font-bold text-center">
+                        <th class="border border-black px-2 py-1 w-8">No</th>
+                        <th class="border border-black px-2 py-1 w-44">Mata Pelajaran</th>
+                        <th class="border border-black px-2 py-1 w-16">Nilai Akhir</th>
+                        <th class="border border-black px-2 py-1">Capaian Kompetensi</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <template x-for="(m, idx) in getRaporMapelByGroup('Intrakurikuler', raporItem)" :key="m.id_mapel">
+                        <tr>
+                          <td class="border border-black px-2 py-1 text-center" x-text="idx + 1"></td>
+                          <td class="border border-black px-2 py-1 font-medium" x-text="m.nama_mapel"></td>
+                          <td class="border border-black px-2 py-1 text-center font-bold" x-text="getNilaiSiswaMapel(m.id_mapel, raporItem)?.nilai_akhir ?? '-'"></td>
+                          <td class="border border-black px-2 py-1 text-justify" x-text="getNilaiSiswaMapel(m.id_mapel, raporItem)?.deskripsi_otomatis || '-'"></td>
+                        </tr>
+                      </template>
+                      <tr class="bg-slate-100 font-bold">
+                        <td colspan="4" class="border border-black px-2 py-1">Muatan Lokal</td>
+                      </tr>
+                      <template x-for="(m, idx) in getRaporMapelByGroup('Mulok', raporItem)" :key="m.id_mapel">
+                        <tr>
+                          <td class="border border-black px-2 py-1 text-center" x-text="idx + 1"></td>
+                          <td class="border border-black px-2 py-1 font-medium" x-text="m.nama_mapel"></td>
+                          <td class="border border-black px-2 py-1 text-center font-bold" x-text="getNilaiSiswaMapel(m.id_mapel, raporItem)?.nilai_akhir ?? '-'"></td>
+                          <td class="border border-black px-2 py-1 text-justify" x-text="getNilaiSiswaMapel(m.id_mapel, raporItem)?.deskripsi_otomatis || '-'"></td>
+                        </tr>
+                      </template>
+                      <tr class="bg-slate-100 font-bold">
+                        <td colspan="2" class="border border-black px-2 py-1 text-right">Jumlah Nilai</td>
+                        <td class="border border-black px-2 py-1 text-center" x-text="getRaporTotalNilai(raporItem)"></td>
+                        <td class="border border-black px-2 py-1"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <!-- B. KOKURIKULER (LANGSUNG MENYAMBUNG TANPA PEMISAH HALAMAN PAKSA) -->
+                  <div class="print-keep-together">
+                    <div class="font-bold uppercase mb-1 text-[10.5px]">B. Kokurikuler (Dimensi Profil Lulusan)</div>
+                    <table class="print-table print-section-gap w-full border-collapse border border-black mb-3 text-[10px]">
+                      <thead>
+                        <tr class="bg-slate-100 font-bold text-center">
+                          <th class="border border-black px-2 py-1 w-44">Tema Kokurikuler</th>
+                          <th class="border border-black px-2 py-1">Deskripsi Capaian Dimensi Profil Lulusan</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="border border-black px-2 py-1.5 font-semibold align-top" x-text="raporItem.nilaiKokurikuler?.tema_projek || temaKokurikulerGlobal"></td>
+                          <td class="border border-black px-2 py-1.5 text-justify" x-text="raporItem.nilaiKokurikuler?.catatan_kokurikuler || '-'"></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <!-- C. EKSTRAKURIKULER & PRESTASI -->
+                  <div class="print-keep-together">
+                    <div class="font-bold uppercase mb-1 text-[10.5px]">C. Ekstrakurikuler</div>
+                    <table class="print-table print-section-gap w-full border-collapse border border-black mb-3 text-[10px]">
+                      <thead>
+                        <tr class="bg-slate-100 font-bold text-center">
+                          <th class="border border-black px-2 py-1 w-8">No</th>
+                          <th class="border border-black px-2 py-1 w-48">Kegiatan Ekstrakurikuler</th>
+                          <th class="border border-black px-2 py-1 w-24">Predikat</th>
+                          <th class="border border-black px-2 py-1">Keterangan</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <template x-for="(eks, idx) in getRaporEkskulList(raporItem)" :key="idx">
                           <tr>
-                            <td class="border border-black px-2 py-1.5 font-semibold align-top" x-text="raporItem.nilaiKokurikuler?.tema_projek || temaKokurikulerGlobal"></td>
-                            <td class="border border-black px-2 py-1.5 text-justify" x-text="raporItem.nilaiKokurikuler?.catatan_kokurikuler || '-'"></td>
+                            <td class="border border-black px-2 py-1 text-center" x-text="idx + 1"></td>
+                            <td class="border border-black px-2 py-1 font-medium" x-text="eks.nama"></td>
+                            <td class="border border-black px-2 py-1 text-center font-semibold" x-text="eks.predikat"></td>
+                            <td class="border border-black px-2 py-1" x-text="eks.keterangan"></td>
                           </tr>
-                        </tbody>
-                      </table>
-                    </div>
+                        </template>
+                      </tbody>
+                    </table>
+                  </div>
 
-                    <!-- C. EKSTRAKURIKULER & PRESTASI -->
-                    <div class="print-keep-together">
-                      <div class="font-bold uppercase mb-1 text-[10.5px]">C. Ekstrakurikuler</div>
-                      <table class="print-table print-section-gap w-full border-collapse border border-black mb-3 text-[10px]">
+                  <template x-if="getRaporPrestasiEkskulList(raporItem).length > 0">
+                    <div class="print-section-gap print-keep-together mb-3">
+                      <div class="font-bold uppercase mb-1 text-[10.5px]">Prestasi Ekstrakurikuler</div>
+                      <table class="print-table w-full border-collapse border border-black text-[10px]">
                         <thead>
                           <tr class="bg-slate-100 font-bold text-center">
                             <th class="border border-black px-2 py-1 w-8">No</th>
-                            <th class="border border-black px-2 py-1 w-48">Kegiatan Ekstrakurikuler</th>
-                            <th class="border border-black px-2 py-1 w-24">Predikat</th>
-                            <th class="border border-black px-2 py-1">Keterangan</th>
+                            <th class="border border-black px-2 py-1 w-48">Jenis Kegiatan</th>
+                            <th class="border border-black px-2 py-1">Keterangan Prestasi</th>
                           </tr>
                         </thead>
                         <tbody>
-                          <template x-for="(eks, idx) in getRaporEkskulList(raporItem)" :key="idx">
+                          <template x-for="(pr, idx) in getRaporPrestasiEkskulList(raporItem)" :key="idx">
                             <tr>
                               <td class="border border-black px-2 py-1 text-center" x-text="idx + 1"></td>
-                              <td class="border border-black px-2 py-1 font-medium" x-text="eks.nama"></td>
-                              <td class="border border-black px-2 py-1 text-center font-semibold" x-text="eks.predikat"></td>
-                              <td class="border border-black px-2 py-1" x-text="eks.keterangan"></td>
+                              <td class="border border-black px-2 py-1 font-medium" x-text="pr.nama"></td>
+                              <td class="border border-black px-2 py-1" x-text="pr.prestasi"></td>
                             </tr>
                           </template>
                         </tbody>
                       </table>
                     </div>
+                  </template>
 
-                    <template x-if="getRaporPrestasiEkskulList(raporItem).length > 0">
-                      <div class="print-section-gap print-keep-together mb-3">
-                        <div class="font-bold uppercase mb-1 text-[10.5px]">Prestasi Ekstrakurikuler</div>
-                        <table class="print-table w-full border-collapse border border-black text-[10px]">
-                          <thead>
-                            <tr class="bg-slate-100 font-bold text-center">
-                              <th class="border border-black px-2 py-1 w-8">No</th>
-                              <th class="border border-black px-2 py-1 w-48">Jenis Kegiatan</th>
-                              <th class="border border-black px-2 py-1">Keterangan Prestasi</th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <template x-for="(pr, idx) in getRaporPrestasiEkskulList(raporItem)" :key="idx">
-                              <tr>
-                                <td class="border border-black px-2 py-1 text-center" x-text="idx + 1"></td>
-                                <td class="border border-black px-2 py-1 font-medium" x-text="pr.nama"></td>
-                                <td class="border border-black px-2 py-1" x-text="pr.prestasi"></td>
-                              </tr>
-                            </template>
-                          </tbody>
-                        </table>
-                      </div>
-                    </template>
-
-                    <!-- D. KETIDAKHADIRAN & E. CATATAN WALI KELAS -->
-                    <div class="print-section-gap print-keep-together grid grid-cols-12 gap-3 mb-3">
-                      <div class="col-span-5">
-                        <div class="font-bold uppercase mb-1 text-[10.5px]">D. Ketidakhadiran</div>
-                        <table class="print-table w-full border-collapse border border-black text-[10px]">
-                          <tr>
-                            <td class="border border-black px-2 py-1">Sakit</td>
-                            <td class="border border-black px-2 py-1 text-center font-semibold" x-text="(raporItem.dataWali?.sakit || 0) + ' hari'"></td>
-                          </tr>
-                          <tr>
-                            <td class="border border-black px-2 py-1">Izin</td>
-                            <td class="border border-black px-2 py-1 text-center font-semibold" x-text="(raporItem.dataWali?.izin || 0) + ' hari'"></td>
-                          </tr>
-                          <tr>
-                            <td class="border border-black px-2 py-1">Tanpa Keterangan</td>
-                            <td class="border border-black px-2 py-1 text-center font-semibold" x-text="(raporItem.dataWali?.alpa || 0) + ' hari'"></td>
-                          </tr>
-                        </table>
-                      </div>
-                      <div class="col-span-7">
-                        <div class="font-bold uppercase mb-1 text-[10.5px]">E. Catatan Wali Kelas</div>
-                        <div class="border border-black p-2 min-h-[64px] text-[10px] text-justify leading-snug"
-                             x-text="raporItem.dataWali?.catatan_wali || '-'"></div>
-                      </div>
+                  <!-- D. KETIDAKHADIRAN & E. CATATAN WALI KELAS -->
+                  <div class="print-section-gap print-keep-together grid grid-cols-12 gap-3 mb-3">
+                    <div class="col-span-5">
+                      <div class="font-bold uppercase mb-1 text-[10.5px]">D. Ketidakhadiran</div>
+                      <table class="print-table w-full border-collapse border border-black text-[10px]">
+                        <tr>
+                          <td class="border border-black px-2 py-1">Sakit</td>
+                          <td class="border border-black px-2 py-1 text-center font-semibold" x-text="(raporItem.dataWali?.sakit || 0) + ' hari'"></td>
+                        </tr>
+                        <tr>
+                          <td class="border border-black px-2 py-1">Izin</td>
+                          <td class="border border-black px-2 py-1 text-center font-semibold" x-text="(raporItem.dataWali?.izin || 0) + ' hari'"></td>
+                        </tr>
+                        <tr>
+                          <td class="border border-black px-2 py-1">Tanpa Keterangan</td>
+                          <td class="border border-black px-2 py-1 text-center font-semibold" x-text="(raporItem.dataWali?.alpa || 0) + ' hari'"></td>
+                        </tr>
+                      </table>
                     </div>
-
-                    <template x-if="raporItem.dataWali?.status_naik && raporItem.dataWali.status_naik !== '-'">
-                      <div class="print-section-gap print-keep-together border border-black p-2 mb-3 text-[10px]">
-                        <span class="font-bold">Keputusan:</span> Berdasarkan pencapaian seluruh kompetensi, murid dinyatakan:
-                        <span class="font-bold uppercase" x-text="raporItem.dataWali.status_naik"></span>
-                      </div>
-                    </template>
-
-                    <!-- TANDA TANGAN -->
-                    <div class="print-keep-together grid grid-cols-3 gap-3 text-center text-[10.5px] mt-4">
-                      <div>
-                        <div>Mengetahui,</div>
-                        <div>Orang Tua / Wali</div>
-                        <div class="print-ttd-space h-14"></div>
-                        <div class="font-bold underline">(........................................)</div>
-                      </div>
-                      <div>
-                        <div>&nbsp;</div>
-                        <div>Wali Kelas <span x-text="getKelasOnlyName(raporItem.siswa.id_kelas)"></span></div>
-                        <div class="print-ttd-space h-14"></div>
-                        <div class="font-bold underline" x-text="getWaliKelasName(raporItem.siswa.id_kelas)"></div>
-                        <div class="text-[9.5px]" x-text="'NIP/NIK. ' + getWaliKelasNip(raporItem.siswa.id_kelas)"></div>
-                      </div>
-                      <div>
-                        <div x-text="(master.settings.tempat_cetak || 'Tirtamulya') + ', ' + formatTanggalIndo(master.settings.tanggal_rapor)"></div>
-                        <div>Kepala Sekolah</div>
-                        <div class="print-ttd-space h-14"></div>
-                        <div class="font-bold underline" x-text="master.settings.kepala_sekolah || '-'"></div>
-                        <div class="text-[9.5px]" x-text="'NIP. ' + (master.settings.nip_kepsek || '-')"></div>
-                      </div>
+                    <div class="col-span-7">
+                      <div class="font-bold uppercase mb-1 text-[10.5px]">E. Catatan Wali Kelas</div>
+                      <div class="border border-black p-2 min-h-[64px] text-[10px] text-justify leading-snug"
+                           x-text="raporItem.dataWali?.catatan_wali || '-'"></div>
                     </div>
+                  </div>
 
-                    <!-- FOOTER BAGIAN 2 (Akhir Bagian E & Tanda Tangan) -->
-                    <div class="print-footer mt-4 pt-1.5 border-t border-slate-400 flex items-center justify-between text-[9px] text-slate-700">
-                      <div x-text="getRaporFooterLeft()"></div>
-                      <div class="font-semibold" x-text="getRaporPageLabel(raporItem, 2)"></div>
-                      <div x-text="getRaporFooterRight(raporItem)"></div>
+                  <template x-if="raporItem.dataWali?.status_naik && raporItem.dataWali.status_naik !== '-'">
+                    <div class="print-section-gap print-keep-together border border-black p-2 mb-3 text-[10px]">
+                      <span class="font-bold">Keputusan:</span> Berdasarkan pencapaian seluruh kompetensi, murid dinyatakan:
+                      <span class="font-bold uppercase" x-text="raporItem.dataWali.status_naik"></span>
                     </div>
+                  </template>
+
+                  <!-- TANDA TANGAN -->
+                  <div class="print-keep-together grid grid-cols-3 gap-3 text-center text-[10.5px] mt-4">
+                    <div>
+                      <div>Mengetahui,</div>
+                      <div>Orang Tua / Wali</div>
+                      <div class="print-ttd-space h-14"></div>
+                      <div class="font-bold underline">(........................................)</div>
+                    </div>
+                    <div>
+                      <div>&nbsp;</div>
+                      <div>Wali Kelas <span x-text="getKelasOnlyName(raporItem.siswa.id_kelas)"></span></div>
+                      <div class="print-ttd-space h-14"></div>
+                      <div class="font-bold underline" x-text="getWaliKelasName(raporItem.siswa.id_kelas)"></div>
+                      <div class="text-[9.5px]" x-text="'NIP/NIK. ' + getWaliKelasNip(raporItem.siswa.id_kelas)"></div>
+                    </div>
+                    <div>
+                      <div x-text="(master.settings.tempat_cetak || 'Tirtamulya') + ', ' + formatTanggalIndo(master.settings.tanggal_rapor)"></div>
+                      <div>Kepala Sekolah</div>
+                      <div class="print-ttd-space h-14"></div>
+                      <div class="font-bold underline" x-text="master.settings.kepala_sekolah || '-'"></div>
+                      <div class="text-[9.5px]" x-text="'NIP. ' + (master.settings.nip_kepsek || '-')"></div>
+                    </div>
+                  </div>
+
+                  <!-- FOOTER TUNGGAL DI AKHIR RAPOR MURID -->
+                  <div class="print-footer print-keep-together mt-4 pt-1.5 border-t border-slate-400 flex items-center justify-between text-[9px] text-slate-700">
+                    <div x-text="getRaporFooterLeft()"></div>
+                    <div class="font-semibold" x-text="getRaporTotalPagesLabel(raporItem)"></div>
+                    <div x-text="getRaporFooterRight(raporItem)"></div>
                   </div>
 
                 </div>
@@ -2852,45 +2830,37 @@
           return `${this.formatTitleCase(s.nama_siswa)} | ${s.nis} | ${s.nisn}`;
         },
 
-        getRaporPageLabel(raporItem, part) {
-          // 1. Hitung estimasi halaman Bagian 1 (Kop + Identitas + Bagian A Intrakurikuler & Mulok)
-          // Lebar efektif kertas F4 portrait (215mm - margin 26mm = 189mm), kolom deskripsi ~112mm (~62 karakter/baris pada font 9pt)
+        getRaporTotalPagesLabel(raporItem) {
+          // Estimasi total tinggi seluruh elemen rapor dalam 1 kesatuan aliran (kertas F4: kapasitas halaman 1 = ~36 unit, halaman berikutnya = ~46 unit)
           const mapelIntra = this.getRaporMapelByGroup('Intrakurikuler', raporItem);
           const mapelMulok = this.getRaporMapelByGroup('Mulok', raporItem);
           const semuaMapel = [...mapelIntra, ...mapelMulok];
 
-          let estimasiUnitTinggiBagian1 = 3; // Header tabel + baris "Muatan Lokal" + baris "Jumlah Nilai"
+          let totalUnit = 3; // Header tabel mapel + Muatan Lokal + Jumlah Nilai
           semuaMapel.forEach(m => {
             const desk = String(this.getNilaiSiswaMapel(m.id_mapel, raporItem)?.deskripsi_otomatis || '-');
             const barisDesk = Math.max(1, Math.ceil(desk.length / 62));
-            // Setiap baris tabel memiliki padding atas+bawah (~0.45 unit baris teks)
-            estimasiUnitTinggiBagian1 += barisDesk + 0.45;
+            totalUnit += barisDesk + 0.45;
           });
 
-          // Kapasitas halaman 1 F4 (330mm - margin 22mm = 308mm) setelah Kop & Identitas (~78mm) adalah ~230mm (~36 unit baris)
-          const jumlahHalamanBagian1 = estimasiUnitTinggiBagian1 > 36 ? 2 : 1;
-
-          // 2. Hitung estimasi halaman Bagian 2 (Header ringkas + B. Kokurikuler + C. Ekskul + Prestasi + D & E + TTD)
           const deskKoku = String(raporItem.nilaiKokurikuler?.catatan_kokurikuler || '-');
           const barisKoku = Math.max(2, Math.ceil(deskKoku.length / 75));
           const jumlahEkskul = this.getRaporEkskulList(raporItem).length;
           const jumlahPrestasi = this.getRaporPrestasiEkskulList(raporItem).length;
           const adaKeputusan = Boolean(raporItem.dataWali?.status_naik && raporItem.dataWali.status_naik !== '-');
 
-          let estimasiUnitTinggiBagian2 = 16; // Header ringkas + D. Ketidakhadiran & E. Catatan Wali + Blok Tanda Tangan
-          estimasiUnitTinggiBagian2 += barisKoku + 2;
-          estimasiUnitTinggiBagian2 += (jumlahEkskul * 2.2) + 2;
-          if (jumlahPrestasi > 0) estimasiUnitTinggiBagian2 += (jumlahPrestasi * 1.8) + 2.5;
-          if (adaKeputusan) estimasiUnitTinggiBagian2 += 2.2;
+          totalUnit += 14; // Bagian D, E, dan Blok Tanda Tangan
+          totalUnit += barisKoku + 2;
+          totalUnit += (jumlahEkskul * 2.2) + 2;
+          if (jumlahPrestasi > 0) totalUnit += (jumlahPrestasi * 1.8) + 2.5;
+          if (adaKeputusan) totalUnit += 2.2;
 
-          // Kapasitas penuh 1 lembar F4 tanpa kop besar adalah ~46 unit baris
-          const jumlahHalamanBagian2 = estimasiUnitTinggiBagian2 > 46 ? 2 : 1;
+          let totalHalaman = 2;
+          if (totalUnit <= 36) totalHalaman = 1;
+          else if (totalUnit <= 82) totalHalaman = 2;
+          else totalHalaman = 3;
 
-          const totalHalaman = jumlahHalamanBagian1 + jumlahHalamanBagian2;
-          // Footer part 1 terletak di akhir Bagian 1, sedangkan footer part 2 terletak di akhir Bagian 2
-          const halamanSaatIni = part === 1 ? jumlahHalamanBagian1 : totalHalaman;
-
-          return `Halaman ${halamanSaatIni} dari ${totalHalaman}`;
+          return `Total ${totalHalaman} Halaman`;
         },
 
         getRaporEkskulList(item = null) {
