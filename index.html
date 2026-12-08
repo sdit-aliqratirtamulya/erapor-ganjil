@@ -2853,26 +2853,44 @@
         },
 
         getRaporPageLabel(raporItem, part) {
-          // Hitung perkiraan jumlah baris teks deskripsi pada kertas F4 (lebar kolom ~98mm, ~52 karakter/baris)
-          const mapelList = [
-            ...this.getRaporMapelByGroup('Intrakurikuler', raporItem),
-            ...this.getRaporMapelByGroup('Mulok', raporItem)
-          ];
+          // 1. Hitung estimasi halaman Bagian 1 (Kop + Identitas + Bagian A Intrakurikuler & Mulok)
+          // Lebar efektif kertas F4 portrait (215mm - margin 26mm = 189mm), kolom deskripsi ~112mm (~62 karakter/baris pada font 9pt)
+          const mapelIntra = this.getRaporMapelByGroup('Intrakurikuler', raporItem);
+          const mapelMulok = this.getRaporMapelByGroup('Mulok', raporItem);
+          const semuaMapel = [...mapelIntra, ...mapelMulok];
 
-          let estimasiBarisTabel = 0;
-          mapelList.forEach(m => {
+          let estimasiUnitTinggiBagian1 = 3; // Header tabel + baris "Muatan Lokal" + baris "Jumlah Nilai"
+          semuaMapel.forEach(m => {
             const desk = String(this.getNilaiSiswaMapel(m.id_mapel, raporItem)?.deskripsi_otomatis || '-');
-            const barisTeks = Math.max(1, Math.ceil(desk.length / 52));
-            estimasiBarisTabel += barisTeks;
+            const barisDesk = Math.max(1, Math.ceil(desk.length / 62));
+            // Setiap baris tabel memiliki padding atas+bawah (~0.45 unit baris teks)
+            estimasiUnitTinggiBagian1 += barisDesk + 0.45;
           });
 
-          // Kapasitas halaman 1 F4 setelah Kop + Identitas muat sekitar 34 baris teks tabel
-          const bagianAMasukHalaman2 = estimasiBarisTabel > 34;
+          // Kapasitas halaman 1 F4 (330mm - margin 22mm = 308mm) setelah Kop & Identitas (~78mm) adalah ~230mm (~36 unit baris)
+          const jumlahHalamanBagian1 = estimasiUnitTinggiBagian1 > 36 ? 2 : 1;
 
-          if (bagianAMasukHalaman2) {
-            return part === 1 ? 'Halaman 2 dari 3' : 'Halaman 3 dari 3';
-          }
-          return part === 1 ? 'Halaman 1 dari 2' : 'Halaman 2 dari 2';
+          // 2. Hitung estimasi halaman Bagian 2 (Header ringkas + B. Kokurikuler + C. Ekskul + Prestasi + D & E + TTD)
+          const deskKoku = String(raporItem.nilaiKokurikuler?.catatan_kokurikuler || '-');
+          const barisKoku = Math.max(2, Math.ceil(deskKoku.length / 75));
+          const jumlahEkskul = this.getRaporEkskulList(raporItem).length;
+          const jumlahPrestasi = this.getRaporPrestasiEkskulList(raporItem).length;
+          const adaKeputusan = Boolean(raporItem.dataWali?.status_naik && raporItem.dataWali.status_naik !== '-');
+
+          let estimasiUnitTinggiBagian2 = 16; // Header ringkas + D. Ketidakhadiran & E. Catatan Wali + Blok Tanda Tangan
+          estimasiUnitTinggiBagian2 += barisKoku + 2;
+          estimasiUnitTinggiBagian2 += (jumlahEkskul * 2.2) + 2;
+          if (jumlahPrestasi > 0) estimasiUnitTinggiBagian2 += (jumlahPrestasi * 1.8) + 2.5;
+          if (adaKeputusan) estimasiUnitTinggiBagian2 += 2.2;
+
+          // Kapasitas penuh 1 lembar F4 tanpa kop besar adalah ~46 unit baris
+          const jumlahHalamanBagian2 = estimasiUnitTinggiBagian2 > 46 ? 2 : 1;
+
+          const totalHalaman = jumlahHalamanBagian1 + jumlahHalamanBagian2;
+          // Footer part 1 terletak di akhir Bagian 1, sedangkan footer part 2 terletak di akhir Bagian 2
+          const halamanSaatIni = part === 1 ? jumlahHalamanBagian1 : totalHalaman;
+
+          return `Halaman ${halamanSaatIni} dari ${totalHalaman}`;
         },
 
         getRaporEkskulList(item = null) {
