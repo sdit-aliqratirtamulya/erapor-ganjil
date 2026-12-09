@@ -11,6 +11,8 @@
       darkMode: 'class'
     }
   </script>
+  <!-- Library SheetJS untuk Ekspor Legger ke Excel (.xlsx) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -427,7 +429,7 @@
                   </div>
                   <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight dark:text-white" x-text="'Assalamu\'alaikum, ' + user.nama_lengkap"></h1>
                   <p class="text-blue-100 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
-                    Pilih modul aplikasi di bawah ini untuk mulai mengelola penilaian rapor Kurikulum Merdeka, menarik nilai dari e-Rapor ASAS, hingga mencetak rapor peserta didik.
+                    Pilih modul aplikasi di bawah ini untuk mulai mengelola penilaian rapor Kurikulum Merdeka, menarik nilai dari e-Rapor ASAS, mengunduh legger, hingga mencetak rapor peserta didik.
                   </p>
                 </div>
               </div>
@@ -542,7 +544,7 @@
                 <li><strong>Kokurikuler (DPL):</strong> Tentukan tema projek dan pilih capaian 4 Dimensi Profil Lulusan (atau gunakan tombol <em>Rekomendasi Lintas Disiplin</em> dari nilai Intra &amp; Mulok).</li>
                 <li><strong>Ekstrakurikuler:</strong> Masukkan predikat Pramuka (wajib), prestasi Pramuka (jika ada), serta kegiatan ekstrakurikuler pilihan murid.</li>
                 <li><strong>Absensi &amp; Catatan Wali:</strong> Isi rekap ketidakhadiran (Sakit, Izin, Alpa), status kenaikan/kelulusan, dan gunakan fitur catatan wali otomatis berbasis peringkat &amp; kehadiran.</li>
-                <li><strong>Cetak Rapor PDF:</strong> Pilih mode <strong>Satuan Murid</strong>, <strong>Massal Per Kelas</strong>, atau <strong>Massal Semua Kelas</strong> lalu klik tombol <strong>Cetak / Simpan PDF</strong> (Ukuran Kertas F4).</li>
+                <li><strong>Cetak Rapor &amp; Unduh Legger:</strong> Cetak rapor PDF (ukuran Kertas F4) atau unduh <strong>Legger Nilai Rapor (.xlsx)</strong> per kelas maupun seluruh sekolah sebagai arsip rekapitulasi nilai.</li>
               </ol>
             </div>
           </div>
@@ -1277,6 +1279,147 @@
         </div>
 
         <!-- =============================================================== -->
+        <!-- TAB BARU: UNDUH LEGGER NILAI RAPOR (PER KELAS & SEMUA KELAS)    -->
+        <!-- =============================================================== -->
+        <div x-show="activeMenu === 'legger_rapor'" x-cloak class="space-y-4">
+          <div class="bg-white dark:bg-slate-900/90 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                  <i class="fa-solid fa-file-excel text-emerald-600 dark:text-emerald-400"></i> Unduh Legger Nilai Rapor (.xlsx)
+                </h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Rekapitulasi nilai Intrakurikuler, Mulok, Jumlah Nilai, Rata-rata, Peringkat, Ketidakhadiran &amp; Ekstrakurikuler dalam format Excel.</p>
+              </div>
+
+              <!-- Mode Legger: Per Kelas vs Semua Kelas -->
+              <div class="inline-flex bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs self-start lg:self-auto">
+                <button type="button" @click="setLeggerMode('class')"
+                        :class="leggerMode === 'class' ? 'bg-emerald-600 dark:bg-emerald-500 text-white dark:text-slate-950 font-bold shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:dark:text-white font-medium'"
+                        class="px-3.5 py-1.5 rounded-lg transition">
+                  1. Legger Per Kelas
+                </button>
+                <template x-if="isAdminOrKepsek()">
+                  <button type="button" @click="setLeggerMode('all')"
+                          :class="leggerMode === 'all' ? 'bg-emerald-600 dark:bg-emerald-500 text-white dark:text-slate-950 font-bold shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:dark:text-white font-medium'"
+                          class="px-3.5 py-1.5 rounded-lg transition">
+                    2. Legger Semua Kelas (Multi-Sheet)
+                  </button>
+                </template>
+              </div>
+            </div>
+
+            <!-- Kontrol Filter & Tombol Unduh -->
+            <div class="flex flex-col md:flex-row items-end justify-between gap-4">
+              <div class="flex-1 w-full">
+                <div x-show="leggerMode === 'class'" class="max-w-sm">
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-cyan-400 mb-1.5">Pilih Kelas untuk Pratinjau &amp; Unduh</label>
+                  <select x-model="selectedKelas" @change="onLeggerKelasChange()"
+                          class="w-full text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 rounded-xl px-3.5 py-2 font-medium">
+                    <template x-for="k in allowedKelas()" :key="k.id_kelas">
+                      <option :value="k.id_kelas" x-text="'Kelas ' + k.nama_kelas + ' (Fase ' + k.fase + ')'"></option>
+                    </template>
+                  </select>
+                </div>
+
+                <div x-show="leggerMode === 'all'" class="w-full px-4 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-500/30 text-xs text-emerald-800 dark:text-emerald-200">
+                  <i class="fa-solid fa-layer-group mr-1.5"></i>
+                  Mode <strong>Legger Semua Kelas</strong>: Sistem akan menyusun seluruh <strong x-text="allowedKelas().length"></strong> rombongan belajar (<strong x-text="allowedSiswaCount()"></strong> murid) ke dalam 1 file Excel dengan tab/sheet terpisah per kelas.
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 shrink-0 w-full md:w-auto justify-end">
+                <button type="button" x-show="leggerMode === 'class'" @click="buildLeggerPreviewCurrentClass()"
+                        class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-bold py-2.5 px-4 rounded-xl text-xs flex items-center gap-2 transition">
+                  <i class="fa-solid fa-rotate"></i> Muat Ulang Pratinjau
+                </button>
+
+                <button type="button" x-show="leggerMode === 'class'" @click="downloadLeggerKelasExcel()"
+                        class="bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 font-bold py-2.5 px-5 rounded-xl text-xs shadow flex items-center gap-2 transition">
+                  <i class="fa-solid fa-file-arrow-down"></i> Unduh Excel Kelas <span x-text="getKelasOnlyName(selectedKelas)"></span>
+                </button>
+
+                <button type="button" x-show="leggerMode === 'all'" @click="downloadLeggerSemuaKelasExcel()"
+                        class="bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 font-bold py-2.5 px-5 rounded-xl text-xs shadow flex items-center gap-2 transition">
+                  <i class="fa-solid fa-file-excel"></i> Unduh Excel Semua Kelas (.xlsx)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TABEL PRATINJAU LEGGER KELAS AKTIF -->
+          <div x-show="leggerMode === 'class'" class="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-950/50">
+              <div class="text-xs font-bold text-slate-800 dark:text-white">
+                Pratinjau Legger Kelas <span class="text-blue-700 dark:text-cyan-400" x-text="getKelasOnlyName(selectedKelas)"></span>
+                • <span class="text-slate-500 dark:text-slate-400 font-normal" x-text="leggerPreview.rows.length + ' Peserta Didik • ' + leggerPreview.mapels.length + ' Mata Pelajaran'"></span>
+              </div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">
+                <i class="fa-solid fa-arrows-left-right mr-1"></i> Geser tabel ke samping untuk melihat seluruh kolom mapel
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead class="bg-blue-900 dark:bg-slate-950 text-white dark:text-cyan-300 uppercase dark:border-b dark:border-slate-800">
+                  <tr>
+                    <th class="px-3 py-3 text-center border-r border-blue-800/60 dark:border-slate-800 w-10">No</th>
+                    <th class="px-3 py-3 border-r border-blue-800/60 dark:border-slate-800 w-24">NIS</th>
+                    <th class="px-3 py-3 border-r border-blue-800/60 dark:border-slate-800 min-w-[180px] sticky left-0 bg-blue-900 dark:bg-slate-950 z-10">Nama Peserta Didik</th>
+                    <template x-for="m in leggerPreview.mapels" :key="m.id_mapel">
+                      <th class="px-2.5 py-3 text-center border-r border-blue-800/60 dark:border-slate-800 min-w-[64px]" :title="m.nama_mapel">
+                        <div class="font-extrabold" x-text="m.kode_mapel || m.id_mapel.replace('MPL_', '')"></div>
+                        <div class="text-[9px] font-normal opacity-75 truncate max-w-[65px]" x-text="m.nama_mapel"></div>
+                      </th>
+                    </template>
+                    <th class="px-3 py-3 text-center border-r border-blue-800/60 dark:border-slate-800 bg-blue-950/60 dark:bg-slate-900 font-extrabold">Jumlah</th>
+                    <th class="px-3 py-3 text-center border-r border-blue-800/60 dark:border-slate-800 bg-blue-950/60 dark:bg-slate-900 font-extrabold">Rata2</th>
+                    <th class="px-3 py-3 text-center border-r border-blue-800/60 dark:border-slate-800 bg-amber-600/90 text-white font-extrabold">Rank</th>
+                    <th class="px-2 py-3 text-center border-r border-blue-800/60 dark:border-slate-800">S</th>
+                    <th class="px-2 py-3 text-center border-r border-blue-800/60 dark:border-slate-800">I</th>
+                    <th class="px-2 py-3 text-center border-r border-blue-800/60 dark:border-slate-800">A</th>
+                    <th class="px-3 py-3 text-center">Pramuka</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800/80 tabular-nums">
+                  <template x-if="leggerPreview.rows.length === 0">
+                    <tr>
+                      <td :colspan="10 + leggerPreview.mapels.length" class="p-6 text-center text-slate-400">
+                        Belum ada data peserta didik pada kelas ini.
+                      </td>
+                    </tr>
+                  </template>
+                  <template x-for="(row, idx) in leggerPreview.rows" :key="row.id_siswa">
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/45 transition-colors">
+                      <td class="px-3 py-2.5 text-center text-slate-500 dark:text-slate-400 border-r border-slate-100 dark:border-slate-800" x-text="idx + 1"></td>
+                      <td class="px-3 py-2.5 font-mono text-slate-600 dark:text-slate-400 border-r border-slate-100 dark:border-slate-800" x-text="row.nis"></td>
+                      <td class="px-3 py-2.5 font-semibold text-slate-800 dark:text-slate-100 border-r border-slate-100 dark:border-slate-800 sticky left-0 bg-white dark:bg-slate-900 z-10" x-text="row.nama_siswa"></td>
+                      <template x-for="m in leggerPreview.mapels" :key="m.id_mapel">
+                        <td class="px-2.5 py-2.5 text-center border-r border-slate-100 dark:border-slate-800 font-medium"
+                            :class="row.scores[m.id_mapel] !== null && row.scores[m.id_mapel] < 70 ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-slate-700 dark:text-slate-200'"
+                            x-text="row.scores[m.id_mapel] !== null ? row.scores[m.id_mapel] : '-'"></td>
+                      </template>
+                      <td class="px-3 py-2.5 text-center font-bold text-blue-800 dark:text-cyan-300 bg-blue-50/50 dark:bg-cyan-950/20 border-r border-slate-100 dark:border-slate-800" x-text="row.jumlah > 0 ? row.jumlah : '-'"></td>
+                      <td class="px-3 py-2.5 text-center font-bold text-slate-800 dark:text-slate-200 bg-blue-50/50 dark:bg-cyan-950/20 border-r border-slate-100 dark:border-slate-800" x-text="row.rata > 0 ? row.rata.toFixed(1) : '-'"></td>
+                      <td class="px-3 py-2.5 text-center border-r border-slate-100 dark:border-slate-800">
+                        <span x-show="row.peringkat"
+                              :class="row.peringkat <= 3 ? 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/40' : 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'"
+                              class="inline-block px-2 py-0.5 rounded-md font-bold border"
+                              x-text="'#' + row.peringkat"></span>
+                        <span x-show="!row.peringkat" class="text-slate-400">-</span>
+                      </td>
+                      <td class="px-2 py-2.5 text-center border-r border-slate-100 dark:border-slate-800" x-text="row.sakit"></td>
+                      <td class="px-2 py-2.5 text-center border-r border-slate-100 dark:border-slate-800" x-text="row.izin"></td>
+                      <td class="px-2 py-2.5 text-center border-r border-slate-100 dark:border-slate-800" x-text="row.alpa"></td>
+                      <td class="px-3 py-2.5 text-center font-medium text-emerald-700 dark:text-emerald-300" x-text="row.pramuka"></td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
         <!-- TAB 7: STATISTIK PROGRES PENGINPUTAN (ADMIN & KEPSEK)           -->
         <!-- =============================================================== -->
         <div x-show="activeMenu === 'statistik_admin'" x-cloak class="space-y-6">
@@ -1680,6 +1823,13 @@
         raporBatchList: [],
         printBatchLabel: '',
 
+        // State khusus Modul Legger Nilai Rapor
+        leggerMode: 'class',
+        leggerPreview: {
+          mapels: [],
+          rows: []
+        },
+
         adminStats: {
           kelasStats: [],
           guruStats: []
@@ -1790,6 +1940,19 @@
                 badgeClass: 'bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800',
                 progress: null,
                 footerHint: 'Siap Cetak PDF (F4)'
+              },
+              {
+                id: 'legger_rapor',
+                title: '6. Unduh Legger Nilai Rapor',
+                shortTitle: 'Legger Excel',
+                desc: 'Pratinjau & unduh rekap nilai rapor, jumlah, rata-rata, peringkat & absensi ke file Excel (.xlsx).',
+                icon: 'fa-solid fa-file-excel',
+                iconBg: 'bg-gradient-to-br from-green-600 to-emerald-800',
+                glowBg: 'bg-green-600',
+                badgeText: 'Ekspor Excel (.xlsx)',
+                badgeClass: 'bg-green-50 dark:bg-green-950 text-green-700 dark:text-green-300 border-green-200 dark:border-green-800',
+                progress: null,
+                footerHint: 'Per Kelas & Semua Kelas'
               }
             );
           }
@@ -1812,7 +1975,7 @@
               },
               {
                 id: 'statistik_admin',
-                title: '6. Statistik Progres Sekolah',
+                title: '7. Statistik Progres Sekolah',
                 shortTitle: 'Statistik Sekolah',
                 desc: 'Monitoring persentase kelengkapan penginputan nilai oleh seluruh Wali Kelas dan Guru Mapel.',
                 icon: 'fa-solid fa-chart-pie',
@@ -1825,7 +1988,7 @@
               },
               {
                 id: 'referensi',
-                title: '7. Data Referensi Sekolah',
+                title: '8. Data Referensi Sekolah',
                 shortTitle: 'Data Referensi',
                 desc: 'Informasi identitas sekolah, Kepala Sekolah, NPSN, tahun ajaran, dan pengaturan cetak rapor.',
                 icon: 'fa-solid fa-school',
@@ -1870,6 +2033,8 @@
           this.selectMenu(id);
           if (id === 'statistik_admin') {
             this.loadAdminStats();
+          } else if (id === 'legger_rapor') {
+            this.buildLeggerPreviewCurrentClass();
           }
         },
 
@@ -2116,6 +2281,9 @@
             this.prepareFormNilaiIntra();
             this.prepareFormKokurikuler();
             this.prepareFormWali();
+            if (this.activeMenu === 'legger_rapor') {
+              this.buildLeggerPreviewCurrentClass();
+            }
           } catch (err) {
             this.notify(err.message, 'error');
           } finally {
@@ -2208,7 +2376,6 @@
 
           this.loadingText = `${progressPrefix}Menarik nilai Kelas ${rombelNama} dari e-Rapor ASAS...`;
 
-          // Jalankan pengambilan data ASAS & data eksisting e-RDA secara paralel (async)
           const [response, existingKelasRes] = await Promise.all([
             fetch(targetAsasUrl, {
               method: 'POST',
@@ -2345,12 +2512,6 @@
           if (!daftarKelas || daftarKelas.length === 0) {
             return this.notify('Data rombongan belajar tidak ditemukan.', 'error');
           }
-
-          const konfirmasi = confirm(
-            `Tarik & sinkronkan otomatis seluruh nilai rapor dari e-Rapor ASAS untuk ${daftarKelas.length} kelas (1A – 6B)?\n\n` +
-            `Proses ini akan memperbarui nilai akhir beserta predikat dan deskripsi capaian kompetensi semua murid.`
-          );
-          if (!konfirmasi) return;
 
           this.loading = true;
           let grandTotalNilai = 0;
@@ -2705,6 +2866,270 @@
         },
 
         // =====================================================================
+        // UNDUH LEGGER NILAI RAPOR (PRATINJAU & EKSPOR EXCEL .XLSX)
+        // =====================================================================
+        setLeggerMode(mode) {
+          this.leggerMode = mode;
+          if (mode === 'class') {
+            this.buildLeggerPreviewCurrentClass();
+          }
+        },
+
+        async onLeggerKelasChange() {
+          await this.onKelasChange();
+          this.buildLeggerPreviewCurrentClass();
+        },
+
+        getMapelForLeggerKelas(idKelas) {
+          const cleanId = String(idKelas || '').trim();
+          const kls = this.master.kelas.find(k => String(k.id_kelas).trim() === cleanId);
+          const fase = kls ? String(kls.fase).trim() : '';
+          return this.master.mapel
+            .filter(m => {
+              if (!fase) return true;
+              const berlaku = String(m.fase_berlaku || 'A,B,C').split(',').map(x => x.trim());
+              return berlaku.includes(fase);
+            })
+            .sort((a, b) => Number(a.urutan_cetak) - Number(b.urutan_cetak));
+        },
+
+        computeLeggerDataForClass(idKelas, kelasPayload) {
+          const cleanId = String(idKelas || '').trim();
+          const siswaList = this.master.siswa.filter(s => String(s.id_kelas).trim() === cleanId);
+          const mapels = this.getMapelForLeggerKelas(cleanId);
+          const nilaiIntraList = kelasPayload?.nilaiIntra || [];
+          const dataWaliList = kelasPayload?.dataWali || [];
+
+          const rawRows = siswaList.map(s => {
+            const sId = String(s.id_siswa).trim();
+            const scores = {};
+            let jumlah = 0;
+            let countMapelTerisi = 0;
+
+            mapels.forEach(m => {
+              const mId = String(m.id_mapel).trim();
+              const found = nilaiIntraList.find(n => String(n.id_siswa).trim() === sId && String(n.id_mapel).trim() === mId);
+              const val = found && found.nilai_akhir !== '' && found.nilai_akhir !== null && !isNaN(Number(found.nilai_akhir))
+                ? Number(found.nilai_akhir)
+                : null;
+              scores[mId] = val;
+              if (val !== null) {
+                jumlah += val;
+                countMapelTerisi++;
+              }
+            });
+
+            const rata = countMapelTerisi > 0 ? jumlah / countMapelTerisi : 0;
+            const wali = dataWaliList.find(w => String(w.id_siswa).trim() === sId);
+
+            return {
+              id_siswa: sId,
+              nis: s.nis,
+              nisn: s.nisn,
+              nama_siswa: s.nama_siswa,
+              jk: s.jk || '-',
+              scores,
+              jumlah,
+              rata,
+              countMapelTerisi,
+              peringkat: null,
+              sakit: Number(wali?.sakit || 0),
+              izin: Number(wali?.izin || 0),
+              alpa: Number(wali?.alpa || 0),
+              pramuka: wali?.ekskul_wajib || 'Baik',
+              status_naik: wali?.status_naik || '-'
+            };
+          });
+
+          // Hitung peringkat berdasarkan jumlah nilai tertinggi
+          const rankedSorted = [...rawRows]
+            .filter(r => r.countMapelTerisi > 0)
+            .sort((a, b) => b.jumlah - a.jumlah || b.rata - a.rata);
+
+          const rankLookup = {};
+          rankedSorted.forEach((item, idx) => {
+            rankLookup[item.id_siswa] = idx + 1;
+          });
+
+          rawRows.forEach(r => {
+            r.peringkat = rankLookup[r.id_siswa] || null;
+          });
+
+          return { mapels, rows: rawRows };
+        },
+
+        buildLeggerPreviewCurrentClass() {
+          if (!this.selectedKelas) {
+            this.leggerPreview = { mapels: [], rows: [] };
+            return;
+          }
+          this.leggerPreview = this.computeLeggerDataForClass(this.selectedKelas, this.kelasData);
+        },
+
+        buildExcelSheetFromLegger(idKelas, leggerObj) {
+          const kelasNama = String(this.getKelasOnlyName(idKelas) || idKelas).trim();
+          const fase = this.getKelasFase(idKelas);
+          const waliNama = this.getWaliKelasName(idKelas);
+          const ta = this.master.settings.tahun_ajaran || '2026/2027';
+          const smt = this.master.settings.semester || '1 (Ganjil)';
+          const sekolah = this.master.settings.nama_sekolah || 'SD IT AL-IQRA';
+
+          const aoa = [
+            [`LEGGER NILAI RAPOR PESERTA DIDIK - ${sekolah.toUpperCase()}`],
+            [`Kelas: ${kelasNama} (Fase ${fase}) | Tahun Ajaran: ${ta} | Semester: ${smt} | Wali Kelas: ${waliNama}`],
+            [],
+            [
+              'No',
+              'NIS',
+              'NISN',
+              'Nama Peserta Didik',
+              'L/P',
+              ...leggerObj.mapels.map(m => m.nama_mapel),
+              'Jumlah Nilai',
+              'Rata-Rata',
+              'Peringkat',
+              'Sakit',
+              'Izin',
+              'Alpa',
+              'Pramuka (Wajib)',
+              'Keputusan'
+            ]
+          ];
+
+          leggerObj.rows.forEach((r, idx) => {
+            aoa.push([
+              idx + 1,
+              r.nis,
+              r.nisn,
+              r.nama_siswa,
+              r.jk,
+              ...leggerObj.mapels.map(m => r.scores[m.id_mapel] !== null ? r.scores[m.id_mapel] : ''),
+              r.jumlah > 0 ? r.jumlah : '',
+              r.rata > 0 ? Number(r.rata.toFixed(2)) : '',
+              r.peringkat || '',
+              r.sakit,
+              r.izin,
+              r.alpa,
+              r.pramuka,
+              r.status_naik
+            ]);
+          });
+
+          // Tambahkan baris rata-rata per mata pelajaran di bagian bawah
+          if (leggerObj.rows.length > 0) {
+            const avgRow = ['', '', '', 'RATA-RATA KELAS', ''];
+            leggerObj.mapels.forEach(m => {
+              const vals = leggerObj.rows.map(r => r.scores[m.id_mapel]).filter(v => v !== null);
+              if (vals.length > 0) {
+                const avg = vals.reduce((s, v) => s + v, 0) / vals.length;
+                avgRow.push(Number(avg.toFixed(2)));
+              } else {
+                avgRow.push('');
+              }
+            });
+            avgRow.push('', '', '', '', '', '', '', '');
+            aoa.push(avgRow);
+          }
+
+          const ws = XLSX.utils.aoa_to_sheet(aoa);
+
+          // Atur lebar kolom agar rapi saat dibuka di Excel
+          const colWidths = [
+            { wch: 5 },  // No
+            { wch: 11 }, // NIS
+            { wch: 14 }, // NISN
+            { wch: 30 }, // Nama
+            { wch: 5 },  // L/P
+            ...leggerObj.mapels.map(() => ({ wch: 12 })),
+            { wch: 13 }, // Jumlah
+            { wch: 11 }, // Rata-rata
+            { wch: 11 }, // Peringkat
+            { wch: 7 },  // Sakit
+            { wch: 7 },  // Izin
+            { wch: 7 },  // Alpa
+            { wch: 16 }, // Pramuka
+            { wch: 22 }  // Keputusan
+          ];
+          ws['!cols'] = colWidths;
+
+          return ws;
+        },
+
+        downloadLeggerKelasExcel() {
+          if (typeof XLSX === 'undefined') {
+            return this.notify('Library Excel belum siap, silakan muat ulang halaman.', 'error');
+          }
+          if (!this.selectedKelas) {
+            return this.notify('Pilih kelas terlebih dahulu!', 'error');
+          }
+
+          this.buildLeggerPreviewCurrentClass();
+          if (this.leggerPreview.rows.length === 0) {
+            return this.notify('Tidak ada data murid pada kelas ini untuk diunduh.', 'error');
+          }
+
+          const kelasNama = this.sanitizePdfFilename(this.getKelasOnlyName(this.selectedKelas));
+          const smtAngka = this.getSemesterAngka();
+          const wb = XLSX.utils.book_new();
+          const ws = this.buildExcelSheetFromLegger(this.selectedKelas, this.leggerPreview);
+
+          XLSX.utils.book_append_sheet(wb, ws, `Kelas ${kelasNama}`.slice(0, 31));
+          const filename = `Legger_Rapor_Smt${smtAngka}_Kelas_${kelasNama}.xlsx`;
+          XLSX.writeFile(wb, filename);
+          this.notify(`Berhasil mengunduh ${filename}!`);
+        },
+
+        async downloadLeggerSemuaKelasExcel() {
+          if (typeof XLSX === 'undefined') {
+            return this.notify('Library Excel belum siap, silakan muat ulang halaman.', 'error');
+          }
+          const daftarKelas = this.allowedKelas();
+          if (!daftarKelas || daftarKelas.length === 0) {
+            return this.notify('Belum ada data kelas terdaftar.', 'error');
+          }
+
+          this.loading = true;
+          const wb = XLSX.utils.book_new();
+          let sheetCount = 0;
+
+          try {
+            for (let i = 0; i < daftarKelas.length; i++) {
+              const kls = daftarKelas[i];
+              const kId = String(kls.id_kelas).trim();
+              const siswaKelas = this.master.siswa.filter(s => String(s.id_kelas).trim() === kId);
+              if (siswaKelas.length === 0) continue;
+
+              this.loadingText = `Menyusun legger kelas ${i + 1}/${daftarKelas.length}: Kelas ${kls.nama_kelas}...`;
+
+              const res = await this.callApi('GET_NILAI_KELAS', {
+                tahun_ajaran: this.master.settings.tahun_ajaran,
+                semester: this.master.settings.semester,
+                id_kelas: kId
+              });
+
+              const leggerObj = this.computeLeggerDataForClass(kId, res.data);
+              const ws = this.buildExcelSheetFromLegger(kId, leggerObj);
+              const safeSheetName = `Kelas ${this.sanitizePdfFilename(kls.nama_kelas)}`.slice(0, 31);
+              XLSX.utils.book_append_sheet(wb, ws, safeSheetName);
+              sheetCount++;
+            }
+
+            if (sheetCount === 0) {
+              return this.notify('Belum ada data peserta didik pada seluruh kelas.', 'error');
+            }
+
+            const smtAngka = this.getSemesterAngka();
+            const filename = `Legger_Rapor_Smt${smtAngka}_Semua_Kelas.xlsx`;
+            XLSX.writeFile(wb, filename);
+            this.notify(`Berhasil mengunduh ${filename} (${sheetCount} sheet kelas)!`);
+          } catch (err) {
+            this.notify(err.message || 'Gagal menyusun legger semua kelas.', 'error');
+          } finally {
+            this.loading = false;
+          }
+        },
+
+        // =====================================================================
         // CETAK RAPOR (SATUAN & MASSAL PER KELAS / SEMUA KELAS)
         // =====================================================================
         setPrintMode(mode) {
@@ -2882,7 +3307,6 @@
           window.addEventListener('afterprint', restoreTitle);
           window.print();
 
-          // Cadangan pemulihan judul untuk browser tertentu jika afterprint tidak terpicu
           setTimeout(() => {
             if (document.title === customFilename) {
               document.title = originalTitle;
