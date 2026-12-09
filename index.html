@@ -144,7 +144,7 @@
 
   <!-- LOADING OVERLAY -->
   <div x-show="loading" x-cloak class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex flex-col items-center justify-center no-print">
-    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-2xl flex flex-col items-center gap-3 border border-slate-200 dark:border-slate-700">
+    <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-2xl flex flex-col items-center gap-3 border border-slate-200 dark:border-slate-700 max-w-md mx-4 text-center">
       <div class="w-10 h-10 border-4 border-blue-800 dark:border-blue-400 border-t-transparent rounded-full animate-spin"></div>
       <p class="text-sm font-semibold text-slate-700 dark:text-slate-200" x-text="loadingText">Memproses data ke server...</p>
     </div>
@@ -205,7 +205,7 @@
         <div class="md:col-span-7 p-8 md:p-10 flex flex-col justify-center">
           <div class="mb-6">
             <h2 class="text-xl font-bold text-slate-800 dark:text-white">Masuk ke Aplikasi</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Gunakan akun Guru, Wali Kelas, atau Administrator sekolah Anda.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Gunakan akun Guru, Wali Kelas, Kepala Sekolah, atau Administrator.</p>
           </div>
 
           <form @submit.prevent="login()" class="space-y-4">
@@ -504,7 +504,7 @@
             </button>
             <div x-show="showGuide" x-cloak class="px-6 pb-5 pt-1 border-t border-slate-100 dark:border-slate-800">
               <ol class="list-decimal list-inside space-y-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                <li><strong>Nilai Intra &amp; Mulok:</strong> Buka modul pertama lalu klik tombol hijau <strong>Tarik Nilai dari e-Rapor ASAS</strong> untuk menarik seluruh nilai rapor secara otomatis beserta Predikat &amp; Deskripsi Capaian Kompetensi.</li>
+                <li><strong>Nilai Intra &amp; Mulok:</strong> Buka modul pertama lalu klik tombol hijau <strong>Tarik Nilai dari e-Rapor ASAS</strong> untuk menarik seluruh nilai rapor kelas aktif, atau gunakan <strong>Tarik Nilai Semua Kelas</strong> (khusus Admin &amp; Kepala Sekolah) untuk menyinkronkan seluruh rombel 1A–6B sekaligus.</li>
                 <li><strong>Kokurikuler (DPL):</strong> Tentukan tema projek dan pilih capaian 4 Dimensi Profil Lulusan (atau gunakan tombol <em>Rekomendasi Lintas Disiplin</em> dari nilai Intra &amp; Mulok).</li>
                 <li><strong>Ekstrakurikuler:</strong> Masukkan predikat Pramuka (wajib), prestasi Pramuka (jika ada), serta kegiatan ekstrakurikuler pilihan murid.</li>
                 <li><strong>Absensi &amp; Catatan Wali:</strong> Isi rekap ketidakhadiran (Sakit, Izin, Alpa), status kenaikan/kelulusan, dan gunakan fitur catatan wali otomatis berbasis peringkat &amp; kehadiran.</li>
@@ -543,9 +543,15 @@
               <p class="text-xs text-slate-500 dark:text-slate-400">Tarik otomatis nilai akhir dari aplikasi e-Rapor ASAS atau sesuaikan secara manual per mata pelajaran.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <template x-if="isAdminOrKepsek()">
+                <button type="button" @click="tarikNilaiSemuaKelasDariASAS()"
+                        class="bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2.5 px-4 rounded-xl text-xs shadow flex items-center gap-2 shrink-0 transition">
+                  <i class="fa-solid fa-cloud-arrow-down"></i> Tarik Nilai Semua Kelas (ASAS)
+                </button>
+              </template>
               <button type="button" @click="tarikNilaiDariASAS()"
                       class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-xl text-xs shadow flex items-center gap-2 shrink-0 transition">
-                <i class="fa-solid fa-cloud-arrow-down"></i> Tarik Nilai dari e-Rapor ASAS
+                <i class="fa-solid fa-cloud-arrow-down"></i> Tarik Nilai Kelas Ini (ASAS)
               </button>
               <button type="button" @click="saveNilaiIntraBatch()"
                       class="bg-blue-800 hover:bg-blue-900 text-white font-semibold py-2.5 px-5 rounded-xl text-xs shadow flex items-center gap-2 shrink-0 transition">
@@ -911,7 +917,7 @@
                         class="px-3 py-1.5 rounded-lg transition">
                   2. Massal Per Kelas
                 </button>
-                <template x-if="user.role === 'admin'">
+                <template x-if="isAdminOrKepsek()">
                   <button type="button" @click="setPrintMode('all')"
                           :class="printMode === 'all' ? 'bg-blue-800 text-white font-bold shadow-xs' : 'text-slate-600 dark:text-slate-300 font-medium'"
                           class="px-3 py-1.5 rounded-lg transition">
@@ -1237,7 +1243,7 @@
         </div>
 
         <!-- =============================================================== -->
-        <!-- TAB 7: STATISTIK PROGRES PENGINPUTAN (KHUSUS ADMIN)             -->
+        <!-- TAB 7: STATISTIK PROGRES PENGINPUTAN (ADMIN & KEPSEK)           -->
         <!-- =============================================================== -->
         <div x-show="activeMenu === 'statistik_admin'" x-cloak class="space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1247,10 +1253,16 @@
                 Pemantauan persentase kelengkapan input Wali Kelas &amp; Guru Mata Pelajaran • Tahun Ajaran <span x-text="master.settings.tahun_ajaran"></span> (<span x-text="master.settings.semester"></span>)
               </p>
             </div>
-            <button type="button" @click="loadAdminStats()"
-                    class="bg-blue-800 hover:bg-blue-900 text-white font-semibold py-2 px-4 rounded-xl text-xs shadow transition flex items-center gap-2 shrink-0">
-              <i class="fa-solid fa-rotate"></i> Perbarui Statistik
-            </button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" @click="tarikNilaiSemuaKelasDariASAS()"
+                      class="bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2 px-4 rounded-xl text-xs shadow transition flex items-center gap-2 shrink-0">
+                <i class="fa-solid fa-cloud-arrow-down"></i> Tarik Data Semua Kelas (ASAS)
+              </button>
+              <button type="button" @click="loadAdminStats()"
+                      class="bg-blue-800 hover:bg-blue-900 text-white font-semibold py-2 px-4 rounded-xl text-xs shadow transition flex items-center gap-2 shrink-0">
+                <i class="fa-solid fa-rotate"></i> Perbarui Statistik
+              </button>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1381,7 +1393,7 @@
         </div>
 
         <!-- =============================================================== -->
-        <!-- TAB 8: REFERENSI SEKOLAH (ADMIN)                                -->
+        <!-- TAB 8: REFERENSI SEKOLAH (ADMIN & KEPSEK)                       -->
         <!-- =============================================================== -->
         <div x-show="activeMenu === 'referensi'" x-cloak class="space-y-4">
           <h2 class="text-lg font-bold text-slate-800 dark:text-white">Pengaturan &amp; Data Referensi Sekolah</h2>
@@ -1639,11 +1651,18 @@
           guruStats: []
         },
 
+        // Helper pengecekan role Admin / Kepala Sekolah
+        isAdminOrKepsek() {
+          if (!this.user) return false;
+          const r = String(this.user.role || '').trim().toLowerCase();
+          return r === 'admin' || r === 'kepsek' || r === 'kepala_sekolah';
+        },
+
         async initApp() {
           this.startClock();
           if (this.user && this.apiUrl) {
             await this.refreshMasterData();
-            if (this.user.role === 'admin') {
+            if (this.isAdminOrKepsek()) {
               await this.loadAdminStats();
             }
           }
@@ -1684,7 +1703,7 @@
             }
           ];
 
-          if (this.user.role === 'wali_kelas' || this.user.role === 'admin') {
+          if (this.user.role === 'wali_kelas' || this.isAdminOrKepsek()) {
             apps.push(
               {
                 id: 'kokurikuler',
@@ -1741,17 +1760,31 @@
             );
           }
 
-          if (this.user.role === 'admin') {
+          if (this.isAdminOrKepsek()) {
             apps.push(
+              {
+                id: 'tarik_semua_asas',
+                actionType: 'tarik_semua_asas',
+                title: 'Tarik Data Semua Kelas (ASAS)',
+                shortTitle: 'Tarik Semua ASAS',
+                desc: 'Tarik & simpan otomatis nilai seluruh kelas (1A–6B) beserta deskripsi CP dari e-Rapor ASAS.',
+                icon: 'fa-solid fa-cloud-arrow-down',
+                iconBg: 'bg-gradient-to-br from-emerald-600 to-teal-800',
+                glowBg: 'bg-emerald-600',
+                badgeText: 'Admin & Kepsek',
+                badgeClass: 'bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
+                progress: null,
+                footerHint: 'Sinkron Massal 12 Rombel'
+              },
               {
                 id: 'statistik_admin',
                 title: '6. Statistik Progres Sekolah',
-                shortTitle: 'Statistik Admin',
+                shortTitle: 'Statistik Sekolah',
                 desc: 'Monitoring persentase kelengkapan penginputan nilai oleh seluruh Wali Kelas dan Guru Mapel.',
                 icon: 'fa-solid fa-chart-pie',
                 iconBg: 'bg-gradient-to-br from-rose-500 to-pink-700',
                 glowBg: 'bg-rose-600',
-                badgeText: 'Khusus Admin',
+                badgeText: 'Admin & Kepsek',
                 badgeClass: 'bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800',
                 progress: null,
                 footerHint: 'Pantau 12 Rombel'
@@ -1790,10 +1823,14 @@
           return apps;
         },
 
-        openLauncherApp(id) {
+        async openLauncherApp(id) {
           const targetApp = this.getLauncherApps().find(a => a.id === id);
           if (targetApp && targetApp.externalUrl) {
             window.open(targetApp.externalUrl, '_blank', 'noopener,noreferrer');
+            return;
+          }
+          if (targetApp && targetApp.actionType === 'tarik_semua_asas') {
+            await this.tarikNilaiSemuaKelasDariASAS();
             return;
           }
           this.selectMenu(id);
@@ -1882,7 +1919,7 @@
 
         notify(message, type = 'success') {
           this.toast = { show: true, message, type };
-          setTimeout(() => { this.toast.show = false; }, 4000);
+          setTimeout(() => { this.toast.show = false; }, 4500);
         },
 
         async callApi(action, payload = {}) {
@@ -1914,7 +1951,7 @@
             this.activeMenu = 'launcher';
             localStorage.setItem('erapor_user', JSON.stringify(res.user));
             await this.refreshMasterData();
-            if (res.user.role === 'admin') {
+            if (this.isAdminOrKepsek()) {
               await this.loadAdminStats();
             }
             this.notify('Yey, berhasil! Selamat datang, ' + res.user.nama_lengkap);
@@ -1960,16 +1997,19 @@
         },
 
         formatRole(role) {
+          const r = String(role || '').trim().toLowerCase();
           const map = {
             admin: 'Administrator Sekolah',
+            kepsek: 'Kepala Sekolah',
+            kepala_sekolah: 'Kepala Sekolah',
             wali_kelas: 'Wali Kelas',
             guru_mapel: 'Guru Mata Pelajaran'
           };
-          return map[role] || role;
+          return map[r] || role;
         },
 
         allowedKelas() {
-          if (this.user.role === 'admin') return this.master.kelas;
+          if (this.isAdminOrKepsek()) return this.master.kelas;
           if (this.user.role === 'wali_kelas') {
             const uKelas = String(this.user.kelas_wali || '').trim();
             const uId = String(this.user.id_user || '').trim();
@@ -1989,8 +2029,8 @@
           return this.master.siswa.filter(s => klsIds.includes(String(s.id_kelas).trim())).length;
         },
 
-        allowedMapel() {
-          const selKls = String(this.selectedKelas || '').trim();
+        allowedMapelForKelas(kelasId) {
+          const selKls = String(kelasId || this.selectedKelas || '').trim();
           const kls = this.master.kelas.find(k => String(k.id_kelas).trim() === selKls);
           const fase = kls ? String(kls.fase).trim() : '';
 
@@ -2009,6 +2049,10 @@
           }
 
           return list.sort((a, b) => Number(a.urutan_cetak) - Number(b.urutan_cetak));
+        },
+
+        allowedMapel() {
+          return this.allowedMapelForKelas(this.selectedKelas);
         },
 
         siswaInSelectedKelas() {
@@ -2112,111 +2156,183 @@
           return labels[p] || '';
         },
 
+        // Helper inti untuk menarik 1 kelas dari API ASAS dan menyimpannya ke DB e-RDA
+        async syncSingleKelasFromASAS(kelasObj, progressPrefix = '') {
+          const targetAsasUrl = (this.asasApiUrl || DEFAULT_ASAS_API_URL).trim();
+          const selKls = String(kelasObj.id_kelas).trim();
+          const rombelNama = String(kelasObj.nama_kelas || selKls.replace(/^KLS_/i, '')).trim().toUpperCase();
+          const siswaList = this.master.siswa.filter(s => String(s.id_kelas).trim() === selKls);
+
+          if (siswaList.length === 0) {
+            return { rombel: rombelNama, totalNilai: 0, totalMapel: 0, skipped: true };
+          }
+
+          this.loadingText = `${progressPrefix}Menarik nilai Kelas ${rombelNama} dari e-Rapor ASAS...`;
+
+          const response = await fetch(targetAsasUrl, {
+            method: 'POST',
+            mode: 'cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'getLegerData', rombel: rombelNama }),
+            redirect: 'follow'
+          });
+          const asasRes = await response.json();
+
+          if (!asasRes || !asasRes.success || !Array.isArray(asasRes.rows) || asasRes.rows.length === 0) {
+            return { rombel: rombelNama, totalNilai: 0, totalMapel: 0, skipped: true };
+          }
+
+          // Ambil nilai eksisting kelas ini agar id_nilai tetap ter-update
+          const existingKelasRes = await this.callApi('GET_NILAI_KELAS', {
+            tahun_ajaran: this.master.settings.tahun_ajaran,
+            semester: this.master.settings.semester,
+            id_kelas: selKls
+          });
+          const existingNilaiIntra = existingKelasRes?.data?.nilaiIntra || [];
+
+          const asasByNisn = {};
+          const asasByNama = {};
+          asasRes.rows.forEach(r => {
+            const cleanNisn = String(r.nisn || '').trim().replace(/^0+/, '');
+            const rawNisn = String(r.nisn || '').trim();
+            if (rawNisn) asasByNisn[rawNisn] = r;
+            if (cleanNisn) asasByNisn[cleanNisn] = r;
+            if (r.nama) asasByNama[String(r.nama).trim().toLowerCase()] = r;
+          });
+
+          const allowedMapelIds = this.allowedMapelForKelas(selKls).map(m => String(m.id_mapel).trim());
+          const recordsByMapel = {};
+          let totalNilaiTertarik = 0;
+
+          asasRes.mapelList.forEach(namaMapelAsas => {
+            const keyNorm = String(namaMapelAsas || '').trim().toLowerCase();
+            const idMapelErda = MAPEL_ASAS_TO_ERDA[keyNorm];
+            if (!idMapelErda || !allowedMapelIds.includes(idMapelErda)) return;
+
+            const batchRecords = [];
+            siswaList.forEach(s => {
+              const sId = String(s.id_siswa).trim();
+              const sRawNisn = String(s.nisn || '').trim();
+              const sCleanNisn = sRawNisn.replace(/^0+/, '');
+              const sNama = String(s.nama_siswa || '').trim().toLowerCase();
+
+              const matchedAsas = asasByNisn[sRawNisn] || asasByNisn[sCleanNisn] || asasByNama[sNama];
+              if (!matchedAsas || !matchedAsas.scores) return;
+
+              const nilaiBulat = Number(matchedAsas.scores[namaMapelAsas]);
+              if (!isNaN(nilaiBulat) && nilaiBulat > 0) {
+                const existing = existingNilaiIntra.find(
+                  n => String(n.id_siswa).trim() === sId && String(n.id_mapel).trim() === idMapelErda
+                );
+                const autoCp = this.computePredikatDanDeskripsi(nilaiBulat, idMapelErda, selKls);
+
+                batchRecords.push({
+                  id_nilai: existing?.id_nilai || '',
+                  id_siswa: sId,
+                  nilai_akhir: Math.round(nilaiBulat),
+                  predikat: autoCp.predikat,
+                  deskripsi_otomatis: autoCp.deskripsi_otomatis
+                });
+                totalNilaiTertarik++;
+              }
+            });
+
+            if (batchRecords.length > 0) recordsByMapel[idMapelErda] = batchRecords;
+          });
+
+          const mapelKeys = Object.keys(recordsByMapel);
+          for (let i = 0; i < mapelKeys.length; i++) {
+            const mId = mapelKeys[i];
+            const mObj = this.master.mapel.find(m => String(m.id_mapel).trim() === mId);
+            this.loadingText = `${progressPrefix}Kelas ${rombelNama} • Menyimpan (${i + 1}/${mapelKeys.length}): ${mObj ? mObj.nama_mapel : mId}...`;
+
+            await this.callApi('SAVE_NILAI_BATCH', {
+              tahun_ajaran: this.master.settings.tahun_ajaran,
+              semester: this.master.settings.semester,
+              id_mapel: mId,
+              records: recordsByMapel[mId]
+            });
+          }
+
+          return {
+            rombel: rombelNama,
+            totalNilai: totalNilaiTertarik,
+            totalMapel: mapelKeys.length,
+            skipped: mapelKeys.length === 0
+          };
+        },
+
         async tarikNilaiDariASAS() {
           const targetAsasUrl = (this.asasApiUrl || DEFAULT_ASAS_API_URL).trim();
           if (!targetAsasUrl) return this.notify('URL API e-Rapor ASAS belum diatur!', 'error');
 
           const selKls = String(this.selectedKelas || '').trim();
           const klsObj = this.master.kelas.find(k => String(k.id_kelas).trim() === selKls);
-          const rombelNama = klsObj ? String(klsObj.nama_kelas).trim().toUpperCase() : selKls.replace(/^KLS_/i, '').toUpperCase();
-
-          if (!rombelNama) return this.notify('Pilih kelas terlebih dahulu!', 'error');
+          if (!klsObj) return this.notify('Pilih kelas terlebih dahulu!', 'error');
 
           const siswaList = this.siswaInSelectedKelas();
-          if (siswaList.length === 0) return this.notify(`Belum ada data siswa di kelas ${rombelNama}.`, 'error');
+          if (siswaList.length === 0) return this.notify(`Belum ada data siswa di kelas ${klsObj.nama_kelas}.`, 'error');
 
           this.loading = true;
-          this.loadingText = `Menarik seluruh nilai kelas ${rombelNama} dari e-Rapor ASAS...`;
+          try {
+            const result = await this.syncSingleKelasFromASAS(klsObj);
+            if (result.totalNilai === 0) {
+              throw new Error(`Belum ada nilai yang terisi (> 0) untuk kelas ${result.rombel} di e-Rapor ASAS.`);
+            }
+            await this.loadNilaiKelas();
+            if (this.isAdminOrKepsek()) await this.loadAdminStats();
+            this.notify(`Berhasil menarik & menyimpan ${result.totalNilai} nilai (${result.totalMapel} mapel) Kelas ${result.rombel} dari e-Rapor ASAS!`);
+          } catch (err) {
+            this.notify(err.message || 'Gagal menarik nilai dari e-Rapor ASAS.', 'error');
+          } finally {
+            this.loading = false;
+          }
+        },
+
+        // FITUR KHUSUS ADMIN & KEPSEK: TARIK DATA NILAI SEMUA KELAS SEKALIGUS
+        async tarikNilaiSemuaKelasDariASAS() {
+          if (!this.isAdminOrKepsek()) {
+            return this.notify('Fitur ini hanya tersedia untuk Admin dan Kepala Sekolah.', 'error');
+          }
+
+          const targetAsasUrl = (this.asasApiUrl || DEFAULT_ASAS_API_URL).trim();
+          if (!targetAsasUrl) return this.notify('URL API e-Rapor ASAS belum diatur!', 'error');
+
+          const daftarKelas = this.allowedKelas();
+          if (!daftarKelas || daftarKelas.length === 0) {
+            return this.notify('Data rombongan belajar tidak ditemukan.', 'error');
+          }
+
+          const konfirmasi = confirm(
+            `Tarik & sinkronkan otomatis seluruh nilai rapor dari e-Rapor ASAS untuk ${daftarKelas.length} kelas (1A – 6B)?\n\n` +
+            `Proses ini akan memperbarui nilai akhir beserta predikat dan deskripsi capaian kompetensi semua murid.`
+          );
+          if (!konfirmasi) return;
+
+          this.loading = true;
+          let grandTotalNilai = 0;
+          let kelasBerhasilCount = 0;
 
           try {
-            const response = await fetch(targetAsasUrl, {
-              method: 'POST',
-              mode: 'cors',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({ action: 'getLegerData', rombel: rombelNama }),
-              redirect: 'follow'
-            });
-            const asasRes = await response.json();
-
-            if (!asasRes || !asasRes.success || !Array.isArray(asasRes.rows)) {
-              throw new Error(asasRes?.message || `Gagal mengambil data kelas ${rombelNama} dari e-Rapor ASAS.`);
-            }
-            if (asasRes.rows.length === 0) {
-              throw new Error(`Data nilai kelas ${rombelNama} belum ditemukan di e-Rapor ASAS.`);
+            for (let i = 0; i < daftarKelas.length; i++) {
+              const klsObj = daftarKelas[i];
+              const prefix = `[Rombel ${i + 1}/${daftarKelas.length}] `;
+              const resKelas = await this.syncSingleKelasFromASAS(klsObj, prefix);
+              if (resKelas.totalNilai > 0) {
+                grandTotalNilai += resKelas.totalNilai;
+                kelasBerhasilCount++;
+              }
             }
 
-            const asasByNisn = {};
-            const asasByNama = {};
-            asasRes.rows.forEach(r => {
-              const cleanNisn = String(r.nisn || '').trim().replace(/^0+/, '');
-              const rawNisn = String(r.nisn || '').trim();
-              if (rawNisn) asasByNisn[rawNisn] = r;
-              if (cleanNisn) asasByNisn[cleanNisn] = r;
-              if (r.nama) asasByNama[String(r.nama).trim().toLowerCase()] = r;
-            });
-
-            const allowedMapelIds = this.allowedMapel().map(m => String(m.id_mapel).trim());
-            const recordsByMapel = {};
-            let totalNilaiTertarik = 0;
-
-            asasRes.mapelList.forEach(namaMapelAsas => {
-              const keyNorm = String(namaMapelAsas || '').trim().toLowerCase();
-              const idMapelErda = MAPEL_ASAS_TO_ERDA[keyNorm];
-              if (!idMapelErda || !allowedMapelIds.includes(idMapelErda)) return;
-
-              const batchRecords = [];
-              siswaList.forEach(s => {
-                const sId = String(s.id_siswa).trim();
-                const sRawNisn = String(s.nisn || '').trim();
-                const sCleanNisn = sRawNisn.replace(/^0+/, '');
-                const sNama = String(s.nama_siswa || '').trim().toLowerCase();
-
-                const matchedAsas = asasByNisn[sRawNisn] || asasByNisn[sCleanNisn] || asasByNama[sNama];
-                if (!matchedAsas || !matchedAsas.scores) return;
-
-                const nilaiBulat = Number(matchedAsas.scores[namaMapelAsas]);
-                if (!isNaN(nilaiBulat) && nilaiBulat > 0) {
-                  const existing = this.kelasData.nilaiIntra.find(
-                    n => String(n.id_siswa).trim() === sId && String(n.id_mapel).trim() === idMapelErda
-                  );
-                  const autoCp = this.computePredikatDanDeskripsi(nilaiBulat, idMapelErda, selKls);
-
-                  batchRecords.push({
-                    id_nilai: existing?.id_nilai || '',
-                    id_siswa: sId,
-                    nilai_akhir: Math.round(nilaiBulat),
-                    predikat: autoCp.predikat,
-                    deskripsi_otomatis: autoCp.deskripsi_otomatis
-                  });
-                  totalNilaiTertarik++;
-                }
-              });
-
-              if (batchRecords.length > 0) recordsByMapel[idMapelErda] = batchRecords;
-            });
-
-            const mapelKeys = Object.keys(recordsByMapel);
-            if (mapelKeys.length === 0) {
-              throw new Error(`Belum ada nilai yang terisi (lebih dari 0) untuk kelas ${rombelNama} di e-Rapor ASAS.`);
-            }
-
-            for (let i = 0; i < mapelKeys.length; i++) {
-              const mId = mapelKeys[i];
-              const mObj = this.master.mapel.find(m => String(m.id_mapel).trim() === mId);
-              this.loadingText = `Menyimpan (${i + 1}/${mapelKeys.length}): ${mObj ? mObj.nama_mapel : mId}...`;
-
-              await this.callApi('SAVE_NILAI_BATCH', {
-                tahun_ajaran: this.master.settings.tahun_ajaran,
-                semester: this.master.settings.semester,
-                id_mapel: mId,
-                records: recordsByMapel[mId]
-              });
+            if (grandTotalNilai === 0) {
+              throw new Error('Belum ada data nilai yang terisi (> 0) pada seluruh kelas di e-Rapor ASAS.');
             }
 
             await this.loadNilaiKelas();
-            this.notify(`Berhasil menarik & menyimpan ${totalNilaiTertarik} nilai (${mapelKeys.length} mapel) dari e-Rapor ASAS!`);
+            await this.loadAdminStats();
+            this.notify(`Selesai! Berhasil menarik & menyimpan total ${grandTotalNilai} nilai dari ${kelasBerhasilCount} kelas aktif!`);
           } catch (err) {
-            this.notify(err.message || 'Gagal menarik nilai dari e-Rapor ASAS.', 'error');
+            this.notify(err.message || 'Terjadi kendala saat menarik data semua kelas.', 'error');
           } finally {
             this.loading = false;
           }
@@ -2857,7 +2973,7 @@
         },
 
         async loadAdminStats() {
-          if (this.user?.role !== 'admin') return;
+          if (!this.isAdminOrKepsek()) return;
           this.loading = true;
           this.loadingText = 'Menghitung statistik progres guru & wali kelas...';
           try {
