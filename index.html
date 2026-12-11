@@ -178,11 +178,9 @@
   <!-- ===================================================================== -->
   <template x-if="!user">
     <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 dark:from-[#040812] dark:via-[#081226] dark:to-[#040812] p-4 relative overflow-hidden">
-      <!-- Dekorasi Cahaya Ambient Dark Mode -->
       <div class="hidden dark:block pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-cyan-500/10 blur-3xl"></div>
       <div class="hidden dark:block pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-indigo-500/10 blur-3xl"></div>
 
-      <!-- Tombol Ganti Tema di Halaman Login -->
       <button type="button" @click="toggleTheme()" title="Ganti Tema Light/Dark"
               class="absolute top-5 right-5 w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 dark:bg-slate-900/80 dark:hover:bg-slate-800 text-white border border-white/20 dark:border-cyan-500/30 flex items-center justify-center transition shadow-lg">
         <i :class="darkMode ? 'fa-solid fa-sun text-amber-300' : 'fa-solid fa-moon text-blue-200'"></i>
@@ -275,10 +273,9 @@
   <template x-if="user">
     <div class="min-h-screen flex flex-col relative">
 
-      <!-- TOP NAVIGATION BAR (MINIMALIS & MODERN) -->
+      <!-- TOP NAVIGATION BAR -->
       <header class="sticky top-0 z-30 h-16 bg-white/95 dark:bg-slate-950/85 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800/90 px-4 sm:px-8 flex items-center justify-between gap-3 shrink-0 no-print transition-colors">
         
-        <!-- Kiri: Tombol Launcher Grid (9 Titik) + Brand Sekolah -->
         <div class="flex items-center gap-3 min-w-0">
           <div class="relative" @click.away="quickSwitcherOpen = false">
             <button type="button"
@@ -291,7 +288,6 @@
             </button>
           </div>
 
-          <!-- Logo & Nama Sekolah (Klik untuk pulang ke Launcher) -->
           <button type="button" @click="selectMenu('launcher')" class="flex items-center gap-3 text-left min-w-0 group">
             <div class="w-9 h-9 rounded-xl bg-blue-900 dark:bg-slate-900 dark:border dark:border-cyan-500/30 text-white flex items-center justify-center font-bold shadow-xs shrink-0 overflow-hidden p-1">
               <img x-show="master.settings.logo_sekolah" :src="getLogoUrl()" alt="Logo"
@@ -311,9 +307,7 @@
           </button>
         </div>
 
-        <!-- Kanan: Quick Switcher Dropdown | Jam | Sinkron | Theme | Profil & Logout -->
         <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          <!-- Tombol Quick Switcher Popover (saat sedang berada di dalam modul) -->
           <div class="relative" x-show="activeMenu !== 'launcher'" @click.away="quickSwitcherOpen = false">
             <button type="button" @click="quickSwitcherOpen = !quickSwitcherOpen"
                     class="text-xs bg-blue-50 hover:bg-blue-100 dark:bg-cyan-950/60 dark:hover:bg-cyan-900/70 text-blue-800 dark:text-cyan-300 border border-blue-200 dark:border-cyan-500/30 px-3 py-2 rounded-xl font-semibold flex items-center gap-2 transition">
@@ -322,7 +316,6 @@
               <i class="fa-solid fa-chevron-down text-[10px]"></i>
             </button>
 
-            <!-- Popover Grid Cepat -->
             <div x-show="quickSwitcherOpen" x-cloak
                  x-transition:enter="transition ease-out duration-150"
                  x-transition:enter-start="opacity-0 scale-95 translate-y-1"
@@ -354,7 +347,6 @@
             <span x-text="digitalClock">00:00:00 WIB</span>
           </div>
 
-          <!-- Tombol Beralih ke Aplikasi e-Rapor ASAS -->
           <a href="https://sdit-aliqratirtamulya.github.io/asas_1_2627" target="_blank" rel="noopener noreferrer"
              title="Beralih ke Aplikasi e-Rapor ASAS"
              class="text-xs bg-teal-600 hover:bg-teal-700 dark:bg-teal-500/20 dark:hover:bg-teal-500/30 text-white dark:text-teal-300 border border-teal-700/20 dark:border-teal-500/40 px-3 py-2 rounded-xl font-semibold flex items-center gap-1.5 shadow-xs transition">
@@ -373,7 +365,6 @@
             <i :class="darkMode ? 'fa-solid fa-sun' : 'fa-solid fa-moon'"></i>
           </button>
 
-          <!-- Chip User -->
           <div class="hidden md:flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
             <div class="w-8 h-8 rounded-lg bg-blue-800 dark:bg-cyan-600 text-white flex items-center justify-center text-xs font-bold overflow-hidden shrink-0">
               <img x-show="getUserPhotoUrl(user)" :src="getUserPhotoUrl(user)" alt="Foto Profil"
@@ -397,7 +388,7 @@
         </div>
       </header>
 
-      <!-- AREA KONTEN TERPUSAT (MAX-WIDTH LEGA) -->
+      <!-- AREA KONTEN TERPUSAT -->
       <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6">
 
         <!-- ================================================================= -->
@@ -405,12 +396,10 @@
         <!-- ================================================================= -->
         <div x-show="activeMenu === 'launcher'" class="space-y-6">
           
-          <!-- Banner Sambutan & Ringkasan Periode -->
           <div class="bg-gradient-to-r from-blue-950 via-blue-800 to-indigo-800 dark:from-slate-900 dark:via-[#0b1933] dark:to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-lg dark:border dark:border-cyan-500/25 dark:shadow-[0_12px_40px_-10px_rgba(6,182,212,0.16)] relative overflow-hidden">
             <div class="hidden dark:block pointer-events-none absolute -right-16 -top-16 w-72 h-72 rounded-full bg-cyan-500/10 blur-3xl"></div>
             <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 max-w-2xl">
-                <!-- Foto Profil Wali Kelas / Guru -->
                 <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-white/15 dark:bg-slate-950/70 p-1.5 border-2 border-white/30 dark:border-cyan-400/40 shadow-xl shrink-0">
                   <div class="w-full h-full rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-blue-950 flex items-center justify-center font-extrabold text-3xl overflow-hidden">
                     <img x-show="getUserPhotoUrl(user)" :src="getUserPhotoUrl(user)" alt="Foto Profil"
@@ -434,7 +423,6 @@
                 </div>
               </div>
 
-              <!-- 4 Stat Mini di dalam Banner -->
               <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
                 <div class="bg-white/10 dark:bg-slate-950/70 backdrop-blur-xs border border-white/15 dark:border-slate-800 rounded-2xl px-4 py-3">
                   <div class="text-[11px] text-blue-200 dark:text-slate-400">Rombel Ampuan</div>
@@ -456,7 +444,6 @@
             </div>
           </div>
 
-          <!-- Header Bagian Launcher Grid + Filter Kelas Cepat -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
             <div>
               <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
@@ -465,7 +452,6 @@
               <p class="text-xs text-slate-500 dark:text-slate-400">Klik salah satu kartu menu untuk membuka lembar kerja.</p>
             </div>
 
-            <!-- Pemilih Kelas Aktif Langsung dari Launcher -->
             <div class="flex items-center gap-2.5 bg-white dark:bg-slate-900/90 px-3.5 py-2 rounded-2xl border border-slate-200 dark:border-cyan-500/25 shadow-xs">
               <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
                 <i class="fa-solid fa-chalkboard text-blue-700 dark:text-cyan-400 mr-1"></i> Kelas Aktif:
@@ -480,7 +466,6 @@
             </div>
           </div>
 
-          <!-- LAUNCHER GRID CARDS -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             <template x-for="app in getLauncherApps()" :key="app.id">
               <button type="button" @click="openLauncherApp(app.id)"
@@ -501,7 +486,6 @@
                   <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed" x-text="app.desc"></p>
                 </div>
 
-                <!-- Footer Kartu: Progress Bar / Action Hint -->
                 <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
                   <template x-if="app.progress !== null">
                     <div class="flex-1">
@@ -526,7 +510,6 @@
             </template>
           </div>
 
-          <!-- Panduan Alur Penginputan Ringkas (Accordion) -->
           <div class="bg-white dark:bg-slate-900/85 rounded-2xl border border-slate-200 dark:border-slate-800/90 shadow-xs overflow-hidden">
             <button type="button" @click="showGuide = !showGuide"
                     class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
@@ -540,7 +523,7 @@
             </button>
             <div x-show="showGuide" x-cloak class="px-6 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800">
               <ol class="list-decimal list-inside space-y-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                <li><strong>Nilai Intra &amp; Mulok:</strong> Buka modul pertama lalu klik tombol hijau <strong>Tarik Nilai dari e-Rapor ASAS</strong> untuk menarik seluruh nilai rapor kelas aktif, atau gunakan <strong>Tarik Nilai Semua Kelas</strong> (khusus Admin &amp; Kepala Sekolah) untuk menyinkronkan seluruh rombel 1A–6B sekaligus.</li>
+                <li><strong>Nilai Intra &amp; Mulok:</strong> Buka modul pertama lalu klik tombol hijau <strong>Tarik Nilai dari e-Rapor ASAS</strong> untuk menarik seluruh nilai rapor kelas aktif. Jika materi Capaian Pembelajaran (CP) berbeda dengan yang diajarkan, edit pada kotak <strong>Materi / Capaian Pembelajaran (CP)</strong> lalu klik <strong>Terapkan ke Semua Murid</strong>.</li>
                 <li><strong>Kokurikuler (DPL):</strong> Tentukan tema projek dan pilih capaian 4 Dimensi Profil Lulusan (atau gunakan tombol <em>Rekomendasi Lintas Disiplin</em> dari nilai Intra &amp; Mulok).</li>
                 <li><strong>Ekstrakurikuler:</strong> Masukkan predikat Pramuka (wajib), prestasi Pramuka (jika ada), serta kegiatan ekstrakurikuler pilihan murid.</li>
                 <li><strong>Absensi &amp; Catatan Wali:</strong> Isi rekap ketidakhadiran (Sakit, Izin, Alpa), status kenaikan/kelulusan, dan gunakan fitur catatan wali otomatis berbasis peringkat &amp; kehadiran.</li>
@@ -551,7 +534,7 @@
         </div>
 
         <!-- ================================================================= -->
-        <!-- BREADCRUMB KEMBALI KE LAUNCHER (TAMPIL DI SEMUA SUB-MODUL)        -->
+        <!-- BREADCRUMB KEMBALI KE LAUNCHER                                    -->
         <!-- ================================================================= -->
         <div x-show="activeMenu !== 'launcher'" x-cloak class="mb-5 flex flex-wrap items-center justify-between gap-3 no-print">
           <div class="flex items-center gap-2 text-xs">
@@ -576,7 +559,7 @@
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
               <h2 class="text-lg font-bold text-slate-800 dark:text-white">Input Nilai Intrakurikuler &amp; Muatan Lokal</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Tarik otomatis nilai akhir dari aplikasi e-Rapor ASAS atau sesuaikan secara manual per mata pelajaran.</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Tarik otomatis nilai akhir dari aplikasi e-Rapor ASAS, sesuaikan materi CP secara massal, atau edit manual.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <template x-if="isAdminOrKepsek()">
@@ -596,24 +579,52 @@
             </div>
           </div>
 
-          <div class="bg-white dark:bg-slate-900/90 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 dark:text-cyan-400 mb-1.5">Pilih Kelas</label>
-              <select x-model="selectedKelas" @change="onKelasChange()"
-                      class="w-full text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 rounded-xl px-3.5 py-2 font-medium focus:ring-2 focus:ring-blue-700 dark:focus:ring-cyan-500/50 focus:outline-none">
-                <template x-for="k in allowedKelas()" :key="k.id_kelas">
-                  <option :value="k.id_kelas" x-text="'Kelas ' + k.nama_kelas + ' (Fase ' + k.fase + ')'"></option>
-                </template>
-              </select>
+          <div class="bg-white dark:bg-slate-900/90 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-cyan-400 mb-1.5">Pilih Kelas</label>
+                <select x-model="selectedKelas" @change="onKelasChange()"
+                        class="w-full text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 rounded-xl px-3.5 py-2 font-medium focus:ring-2 focus:ring-blue-700 dark:focus:ring-cyan-500/50 focus:outline-none">
+                  <template x-for="k in allowedKelas()" :key="k.id_kelas">
+                    <option :value="k.id_kelas" x-text="'Kelas ' + k.nama_kelas + ' (Fase ' + k.fase + ')'"></option>
+                  </template>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-cyan-400 mb-1.5">Pilih Mata Pelajaran</label>
+                <select x-model="selectedMapel" @change="prepareFormNilaiIntra()"
+                        class="w-full text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 rounded-xl px-3.5 py-2 font-medium focus:ring-2 focus:ring-blue-700 dark:focus:ring-cyan-500/50 focus:outline-none">
+                  <template x-for="m in allowedMapel()" :key="m.id_mapel">
+                    <option :value="m.id_mapel" x-text="m.nama_mapel + ' [' + m.kelompok + ']'"></option>
+                  </template>
+                </select>
+              </div>
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 dark:text-cyan-400 mb-1.5">Pilih Mata Pelajaran</label>
-              <select x-model="selectedMapel" @change="prepareFormNilaiIntra()"
-                      class="w-full text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 rounded-xl px-3.5 py-2 font-medium focus:ring-2 focus:ring-blue-700 dark:focus:ring-cyan-500/50 focus:outline-none">
-                <template x-for="m in allowedMapel()" :key="m.id_mapel">
-                  <option :value="m.id_mapel" x-text="m.nama_mapel + ' [' + m.kelompok + ']'"></option>
-                </template>
-              </select>
+
+            <!-- PANEL EDITOR CP MASSAL PER KELAS & MAPEL -->
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-1.5">
+                <label class="text-xs font-bold text-indigo-800 dark:text-cyan-300 flex items-center gap-1.5">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                  <span>Materi / Capaian Pembelajaran (CP) Semester Ini (Berlaku Massal untuk Mapel Terpilih)</span>
+                </label>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" @click="resetCustomCpToDefault()"
+                          class="text-[11px] bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 px-2.5 py-1 rounded-lg font-semibold transition">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> Reset Bawaan
+                  </button>
+                  <button type="button" @click="applyCustomCpToAllStudents()"
+                          class="text-[11px] bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white dark:text-slate-950 px-3 py-1 rounded-lg font-bold shadow-xs transition">
+                    <i class="fa-solid fa-bolt mr-1"></i> Terapkan ke Semua Murid Kelas Ini
+                  </button>
+                </div>
+              </div>
+              <textarea rows="2" x-model="customCpText"
+                        placeholder="Tuliskan ringkasan materi yang diajarkan pada semester ini (diawali kata kerja, misal: mengenal dan memahami...)"
+                        class="w-full text-xs border border-indigo-200 dark:border-cyan-500/30 bg-indigo-50/40 dark:bg-slate-950/90 text-slate-800 dark:text-slate-100 rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-600 dark:focus:ring-cyan-500/50 focus:outline-none"></textarea>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                *Tips: Ubah teks materi di atas sesuai yang diajarkan, lalu klik <strong>Terapkan ke Semua Murid Kelas Ini</strong>. Sistem akan otomatis merangkai kalimat predikat A, B, C, dan D untuk seluruh murid sekaligus. Jangan lupa klik <strong>Simpan Nilai Mapel Ini</strong> setelahnya.
+              </p>
             </div>
           </div>
 
@@ -941,7 +952,6 @@
                 <p class="text-xs text-slate-500 dark:text-slate-400">Pilih mode cetak satuan per murid atau cetak massal sekaligus (per kelas maupun semua kelas).</p>
               </div>
 
-              <!-- Pilihan Mode Cetak -->
               <div class="inline-flex bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs self-start lg:self-auto">
                 <button type="button" @click="setPrintMode('single')"
                         :class="printMode === 'single' ? 'bg-blue-800 dark:bg-cyan-500 text-white dark:text-slate-950 font-bold shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:dark:text-white font-medium'"
@@ -963,7 +973,6 @@
               </div>
             </div>
 
-            <!-- Filter & Tombol Aksi -->
             <div class="flex flex-col md:flex-row items-end justify-between gap-4">
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 w-full">
                 <div x-show="printMode !== 'all'">
@@ -1024,7 +1033,6 @@
               </div>
             </div>
 
-            <!-- Info Status Pratinjau -->
             <template x-if="raporBatchList.length > 0">
               <div class="bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-500/30 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-800 dark:text-emerald-200">
                 <div>
@@ -1039,7 +1047,7 @@
             </template>
           </div>
 
-          <!-- AREA PRATINJAU & CETAK RAPOR (SATUAN MAUPUN MASSAL • F4 • SATU KESATUAN) -->
+          <!-- AREA PRATINJAU & CETAK RAPOR -->
           <template x-if="raporBatchList.length > 0">
             <div id="print-area" class="space-y-8">
               <template x-for="(raporItem, rIdx) in raporBatchList" :key="raporItem.siswa.id_siswa">
@@ -1049,7 +1057,6 @@
                   <!-- KOP SURAT RESMI SEKOLAH -->
                   <div class="print-kop border-b-[3px] border-black pb-2 mb-3">
                     <div class="flex items-center gap-4">
-                      <!-- Logo Sekolah di Kiri -->
                       <div class="print-kop-logo w-20 h-20 shrink-0 flex items-center justify-center">
                         <img x-show="master.settings.logo_sekolah" :src="getLogoUrl()" alt="Logo SDIT Al-Iqra"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
@@ -1071,7 +1078,6 @@
                         </svg>
                       </div>
 
-                      <!-- Identitas Yayasan & Sekolah Sesuai Kop Resmi -->
                       <div class="flex-1 text-center leading-tight">
                         <div class="text-[12pt] font-extrabold uppercase tracking-wide text-black">YAYASAN ADIBA TIRTAMULYA</div>
                         <div class="text-[12pt] font-extrabold uppercase tracking-wide text-black">SEKOLAH DASAR ISLAM TERPADU (SDIT)</div>
@@ -1087,12 +1093,10 @@
                     </div>
                   </div>
 
-                  <!-- JUDUL LAPORAN -->
                   <div class="print-section-gap text-center mb-3">
                     <div class="text-[10.5pt] font-extrabold uppercase tracking-wider underline">LAPORAN HASIL BELAJAR PESERTA DIDIK (RAPOR)</div>
                   </div>
 
-                  <!-- IDENTITAS MURID -->
                   <div class="print-section-gap grid grid-cols-2 gap-x-6 gap-y-0.5 mb-3 text-[10pt]">
                     <div class="flex"><span class="w-28">Nama Murid</span><span class="mr-2">:</span><span class="font-bold uppercase" x-text="raporItem.siswa.nama_siswa"></span></div>
                     <div class="flex"><span class="w-28">Kelas / Fase</span><span class="mr-2">:</span><span class="font-semibold" x-text="getKelasOnlyName(raporItem.siswa.id_kelas) + ' / Fase ' + getKelasFase(raporItem.siswa.id_kelas)"></span></div>
@@ -1141,7 +1145,7 @@
                     </tbody>
                   </table>
 
-                  <!-- B. KOKURIKULER (LANGSUNG MENYAMBUNG TANPA PEMISAH HALAMAN PAKSA) -->
+                  <!-- B. KOKURIKULER -->
                   <div class="print-keep-together">
                     <div class="font-bold uppercase mb-1 text-[10pt]">B. Kokurikuler (Dimensi Profil Lulusan)</div>
                     <table class="print-table print-section-gap w-full border-collapse border border-black mb-3 text-[10pt]">
@@ -1266,7 +1270,7 @@
                     </div>
                   </div>
 
-                  <!-- FOOTER TUNGGAL DI AKHIR RAPOR MURID (TANPA PENOMORAN HALAMAN) -->
+                  <!-- FOOTER TUNGGAL DI AKHIR RAPOR MURID -->
                   <div class="print-footer print-keep-together mt-4 pt-1.5 border-t border-slate-400 flex items-center justify-between text-[10pt] text-slate-700">
                     <div x-text="getRaporFooterLeft()"></div>
                     <div x-text="getRaporFooterRight(raporItem)"></div>
@@ -1291,7 +1295,6 @@
                 <p class="text-xs text-slate-500 dark:text-slate-400">Rekapitulasi nilai Intrakurikuler, Mulok, Jumlah Nilai, Rata-rata, Peringkat, Ketidakhadiran &amp; Ekstrakurikuler dalam format Excel.</p>
               </div>
 
-              <!-- Mode Legger: Per Kelas vs Semua Kelas -->
               <div class="inline-flex bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs self-start lg:self-auto">
                 <button type="button" @click="setLeggerMode('class')"
                         :class="leggerMode === 'class' ? 'bg-emerald-600 dark:bg-emerald-500 text-white dark:text-slate-950 font-bold shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:dark:text-white font-medium'"
@@ -1308,7 +1311,6 @@
               </div>
             </div>
 
-            <!-- Kontrol Filter & Tombol Unduh -->
             <div class="flex flex-col md:flex-row items-end justify-between gap-4">
               <div class="flex-1 w-full">
                 <div x-show="leggerMode === 'class'" class="max-w-sm">
@@ -1796,6 +1798,8 @@
         selectedMapel: '',
         kelasData: { nilaiIntra: [], nilaiKokurikuler: [], dataWali: [] },
         formNilaiIntra: [],
+        customCpText: '',
+        customCpCache: JSON.parse(localStorage.getItem('erda_custom_cp_cache') || '{}'),
         formKokurikuler: [],
         formWali: [],
         temaKokurikulerGlobal: 'Projek Penguatan Dimensi Profil Lulusan & Pembiasaan Karakter',
@@ -1823,7 +1827,6 @@
         raporBatchList: [],
         printBatchLabel: '',
 
-        // State khusus Modul Legger Nilai Rapor
         leggerMode: 'class',
         leggerPreview: {
           mapels: [],
@@ -1835,7 +1838,6 @@
           guruStats: []
         },
 
-        // Helper pengecekan role Admin / Kepala Sekolah
         isAdminOrKepsek() {
           if (!this.user) return false;
           const r = String(this.user.role || '').trim().toLowerCase();
@@ -1852,9 +1854,6 @@
           }
         },
 
-        // =====================================================================
-        // KONFIGURASI MENU APP LAUNCHER GRID
-        // =====================================================================
         getLauncherApps() {
           if (!this.user) return [];
           const siswaCount = this.siswaInSelectedKelas().length;
@@ -2291,6 +2290,109 @@
           }
         },
 
+        // =====================================================================
+        // EDITOR CP MASSAL PER KELAS & MATA PELAJARAN
+        // =====================================================================
+        getCpCacheKey(kelasId, mapelId) {
+          const ta = String(this.master.settings.tahun_ajaran || '').trim();
+          const smt = String(this.master.settings.semester || '').trim();
+          const kls = String(kelasId || this.selectedKelas || '').trim();
+          const mpl = String(mapelId || this.selectedMapel || '').trim();
+          return `${ta}_${smt}_${kls}_${mpl}`;
+        },
+
+        getDefaultCpTextForKelasMapel(kelasId, mapelId) {
+          const selKls = String(kelasId || this.selectedKelas || '').trim();
+          const kls = this.master.kelas.find(k => String(k.id_kelas).trim() === selKls);
+
+          let tingkat = kls ? parseInt(String(kls.tingkat || '').trim(), 10) : NaN;
+          if (isNaN(tingkat) && kls && kls.nama_kelas) {
+            const matchAngka = String(kls.nama_kelas).match(/\d+/);
+            if (matchAngka) tingkat = parseInt(matchAngka[0], 10);
+          }
+          if (isNaN(tingkat) || tingkat < 1 || tingkat > 6) {
+            const faseFallback = kls ? String(kls.fase).trim() : 'A';
+            tingkat = faseFallback === 'A' ? 1 : (faseFallback === 'B' ? 3 : 5);
+          }
+
+          const cpObj = CP_BANK_2026[String(mapelId || this.selectedMapel).trim()];
+          return (cpObj && cpObj[tingkat]) ? cpObj[tingkat] : `memahami dan menerapkan materi pembelajaran kelas ${tingkat} sesuai capaian pembelajaran`;
+        },
+
+        extractCpFromExistingDescription(desc) {
+          const text = String(desc || '').trim();
+          if (!text) return '';
+          let extracted = text
+            .replace(/^Menunjukkan penguasaan yang sangat baik dan mendalam dalam\s+/i, '')
+            .replace(/^Menunjukkan penguasaan yang baik dalam\s+/i, '')
+            .replace(/^Cukup menguasai dalam\s+/i, '')
+            .replace(/^Perlu bimbingan dan pendampingan khusus dalam\s+/i, '')
+            .replace(/,\s*namun perlu pembiasaan dan latihan lebih lanjut agar semakin optimal\.?$/i, '')
+            .replace(/\.$/, '')
+            .trim();
+          return extracted;
+        },
+
+        loadCustomCpForSelectedMapel() {
+          const key = this.getCpCacheKey(this.selectedKelas, this.selectedMapel);
+          // 1. Cek dari setting database (jika tersimpan di Settings dengan prefix cp_)
+          const settingKey = `cp_${String(this.selectedKelas).trim()}_${String(this.selectedMapel).trim()}`;
+          if (this.master.settings && this.master.settings[settingKey]) {
+            this.customCpText = this.master.settings[settingKey];
+            return;
+          }
+          // 2. Cek dari cache browser lokal
+          if (this.customCpCache[key]) {
+            this.customCpText = this.customCpCache[key];
+            return;
+          }
+          // 3. Cek dari deskripsi siswa pertama yang sudah pernah diedit sebelumnya
+          const firstWithDesc = this.formNilaiIntra.find(r => r.deskripsi_otomatis && String(r.deskripsi_otomatis).trim() !== '');
+          if (firstWithDesc) {
+            const parsedCp = this.extractCpFromExistingDescription(firstWithDesc.deskripsi_otomatis);
+            if (parsedCp) {
+              this.customCpText = parsedCp;
+              return;
+            }
+          }
+          // 4. Fallback ke bank CP bawaan
+          this.customCpText = this.getDefaultCpTextForKelasMapel(this.selectedKelas, this.selectedMapel);
+        },
+
+        resetCustomCpToDefault() {
+          const key = this.getCpCacheKey(this.selectedKelas, this.selectedMapel);
+          delete this.customCpCache[key];
+          localStorage.setItem('erda_custom_cp_cache', JSON.stringify(this.customCpCache));
+          this.customCpText = this.getDefaultCpTextForKelasMapel(this.selectedKelas, this.selectedMapel);
+          this.notify('Teks materi CP dikembalikan ke pengaturan bawaan.');
+        },
+
+        applyCustomCpToAllStudents() {
+          const cleanCp = String(this.customCpText || '').trim().replace(/\.$/, '');
+          if (!cleanCp) {
+            return this.notify('Isi terlebih dahulu teks Materi / Capaian Pembelajaran (CP)!', 'error');
+          }
+          const key = this.getCpCacheKey(this.selectedKelas, this.selectedMapel);
+          this.customCpCache[key] = cleanCp;
+          localStorage.setItem('erda_custom_cp_cache', JSON.stringify(this.customCpCache));
+
+          let updatedCount = 0;
+          this.formNilaiIntra.forEach(row => {
+            if (row.nilai_akhir !== '' && row.nilai_akhir !== null && !isNaN(Number(row.nilai_akhir))) {
+              const res = this.computePredikatDanDeskripsi(row.nilai_akhir, this.selectedMapel, this.selectedKelas, cleanCp);
+              row.predikat = res.predikat;
+              row.deskripsi_otomatis = res.deskripsi_otomatis;
+              updatedCount++;
+            }
+          });
+
+          if (updatedCount === 0) {
+            this.notify('Materi CP tersimpan, namun belum ada nilai murid yang terisi di mapel ini.', 'error');
+          } else {
+            this.notify(`Berhasil memperbarui Capaian Kompetensi untuk ${updatedCount} murid! Klik "Simpan Nilai Mapel Ini" untuk menyimpan permanen.`);
+          }
+        },
+
         prepareFormNilaiIntra() {
           const siswaList = this.siswaInSelectedKelas();
           const selMpl = String(this.selectedMapel || '').trim();
@@ -2308,9 +2410,10 @@
               deskripsi_otomatis: ex?.deskripsi_otomatis || ''
             };
           });
+          this.loadCustomCpForSelectedMapel();
         },
 
-        computePredikatDanDeskripsi(nilaiVal, mapelId, kelasId) {
+        computePredikatDanDeskripsi(nilaiVal, mapelId, kelasId, overrideCpText = null) {
           const val = Number(nilaiVal);
           if (nilaiVal === '' || nilaiVal === null || isNaN(val)) {
             return { predikat: '', deskripsi_otomatis: '' };
@@ -2321,34 +2424,30 @@
           else if (val >= 80) predikat = 'B';
           else if (val >= 70) predikat = 'C';
 
-          const selKls = String(kelasId || this.selectedKelas || '').trim();
-          const kls = this.master.kelas.find(k => String(k.id_kelas).trim() === selKls);
-
-          let tingkat = kls ? parseInt(String(kls.tingkat || '').trim(), 10) : NaN;
-          if (isNaN(tingkat) && kls && kls.nama_kelas) {
-            const matchAngka = String(kls.nama_kelas).match(/\d+/);
-            if (matchAngka) tingkat = parseInt(matchAngka[0], 10);
-          }
-          if (isNaN(tingkat) || tingkat < 1 || tingkat > 6) {
-            const faseFallback = kls ? String(kls.fase).trim() : 'A';
-            tingkat = faseFallback === 'A' ? 1 : (faseFallback === 'B' ? 3 : 5);
+          let cpText = overrideCpText;
+          if (!cpText) {
+            const cacheKey = this.getCpCacheKey(kelasId, mapelId);
+            const settingKey = `cp_${String(kelasId || this.selectedKelas).trim()}_${String(mapelId || this.selectedMapel).trim()}`;
+            cpText = (this.master.settings && this.master.settings[settingKey])
+              || this.customCpCache[cacheKey]
+              || this.getDefaultCpTextForKelasMapel(kelasId, mapelId);
           }
 
-          const cpObj = CP_BANK_2026[String(mapelId || this.selectedMapel).trim()];
-          const cpText = (cpObj && cpObj[tingkat]) ? cpObj[tingkat] : `memahami dan menerapkan materi pembelajaran kelas ${tingkat} sesuai capaian pembelajaran`;
+          const cleanCp = String(cpText).trim().replace(/\.$/, '');
 
           const templateNarasi = {
-            A: `Menunjukkan penguasaan yang sangat baik dan mendalam dalam ${cpText}.`,
-            B: `Menunjukkan penguasaan yang baik dalam ${cpText}.`,
-            C: `Cukup menguasai dalam ${cpText}, namun perlu pembiasaan dan latihan lebih lanjut agar semakin optimal.`,
-            D: `Perlu bimbingan dan pendampingan khusus dalam ${cpText}.`
+            A: `Menunjukkan penguasaan yang sangat baik dan mendalam dalam ${cleanCp}.`,
+            B: `Menunjukkan penguasaan yang baik dalam ${cleanCp}.`,
+            C: `Cukup menguasai dalam ${cleanCp}, namun perlu pembiasaan dan latihan lebih lanjut agar semakin optimal.`,
+            D: `Perlu bimbingan dan pendampingan khusus dalam ${cleanCp}.`
           };
 
           return { predikat, deskripsi_otomatis: templateNarasi[predikat] };
         },
 
         updatePredikatDanDeskripsi(row) {
-          const res = this.computePredikatDanDeskripsi(row.nilai_akhir, this.selectedMapel, this.selectedKelas);
+          const activeCp = String(this.customCpText || '').trim() || null;
+          const res = this.computePredikatDanDeskripsi(row.nilai_akhir, this.selectedMapel, this.selectedKelas, activeCp);
           row.predikat = res.predikat;
           row.deskripsi_otomatis = res.deskripsi_otomatis;
         },
@@ -2363,7 +2462,6 @@
           return map[p] || '';
         },
 
-        // Helper inti untuk menarik 1 kelas dari API ASAS dan menyimpannya ke DB e-RDA secara paralel (async Promise.all)
         async syncSingleKelasFromASAS(kelasObj, progressPrefix = '') {
           const targetAsasUrl = (this.asasApiUrl || DEFAULT_ASAS_API_URL).trim();
           const selKls = String(kelasObj.id_kelas).trim();
@@ -2499,7 +2597,6 @@
           }
         },
 
-        // FITUR KHUSUS ADMIN & KEPSEK: TARIK DATA NILAI SEMUA KELAS SEKALIGUS
         async tarikNilaiSemuaKelasDariASAS() {
           if (!this.isAdminOrKepsek()) {
             return this.notify('Fitur ini hanya tersedia untuk Admin dan Kepala Sekolah.', 'error');
@@ -2544,17 +2641,32 @@
 
         async saveNilaiIntraBatch() {
           this.loading = true;
-          this.loadingText = 'Menyimpan nilai mata pelajaran...';
+          this.loadingText = 'Menyimpan nilai & capaian kompetensi...';
           try {
             const validRecords = this.formNilaiIntra.filter(r => r.nilai_akhir !== '');
+            const cleanCp = String(this.customCpText || '').trim().replace(/\.$/, '');
+            if (cleanCp) {
+              const cacheKey = this.getCpCacheKey(this.selectedKelas, this.selectedMapel);
+              this.customCpCache[cacheKey] = cleanCp;
+              localStorage.setItem('erda_custom_cp_cache', JSON.stringify(this.customCpCache));
+            }
+
             await this.callApi('SAVE_NILAI_BATCH', {
               tahun_ajaran: this.master.settings.tahun_ajaran,
               semester: this.master.settings.semester,
+              id_kelas: this.selectedKelas,
               id_mapel: this.selectedMapel,
+              custom_cp: cleanCp,
               records: validRecords
             });
+
+            if (cleanCp) {
+              const settingKey = `cp_${String(this.selectedKelas).trim()}_${String(this.selectedMapel).trim()}`;
+              this.master.settings[settingKey] = cleanCp;
+            }
+
             await this.loadNilaiKelas();
-            this.notify('Nilai dan deskripsi otomatis berhasil disimpan!');
+            this.notify('Nilai dan Capaian Kompetensi berhasil disimpan!');
           } catch (err) {
             this.notify(err.message, 'error');
           } finally {
@@ -2865,9 +2977,6 @@
           }
         },
 
-        // =====================================================================
-        // UNDUH LEGGER NILAI RAPOR (PRATINJAU & EKSPOR EXCEL .XLSX)
-        // =====================================================================
         setLeggerMode(mode) {
           this.leggerMode = mode;
           if (mode === 'class') {
@@ -2941,7 +3050,6 @@
             };
           });
 
-          // Hitung peringkat berdasarkan jumlah nilai tertinggi
           const rankedSorted = [...rawRows]
             .filter(r => r.countMapelTerisi > 0)
             .sort((a, b) => b.jumlah - a.jumlah || b.rata - a.rata);
@@ -3015,7 +3123,6 @@
             ]);
           });
 
-          // Tambahkan baris rata-rata per mata pelajaran di bagian bawah
           if (leggerObj.rows.length > 0) {
             const avgRow = ['', '', '', 'RATA-RATA KELAS', ''];
             leggerObj.mapels.forEach(m => {
@@ -3033,22 +3140,21 @@
 
           const ws = XLSX.utils.aoa_to_sheet(aoa);
 
-          // Atur lebar kolom agar rapi saat dibuka di Excel
           const colWidths = [
-            { wch: 5 },  // No
-            { wch: 11 }, // NIS
-            { wch: 14 }, // NISN
-            { wch: 30 }, // Nama
-            { wch: 5 },  // L/P
+            { wch: 5 },
+            { wch: 11 },
+            { wch: 14 },
+            { wch: 30 },
+            { wch: 5 },
             ...leggerObj.mapels.map(() => ({ wch: 12 })),
-            { wch: 13 }, // Jumlah
-            { wch: 11 }, // Rata-rata
-            { wch: 11 }, // Peringkat
-            { wch: 7 },  // Sakit
-            { wch: 7 },  // Izin
-            { wch: 7 },  // Alpa
-            { wch: 16 }, // Pramuka
-            { wch: 22 }  // Keputusan
+            { wch: 13 },
+            { wch: 11 },
+            { wch: 11 },
+            { wch: 7 },
+            { wch: 7 },
+            { wch: 7 },
+            { wch: 16 },
+            { wch: 22 }
           ];
           ws['!cols'] = colWidths;
 
@@ -3129,9 +3235,6 @@
           }
         },
 
-        // =====================================================================
-        // CETAK RAPOR (SATUAN & MASSAL PER KELAS / SEMUA KELAS)
-        // =====================================================================
         setPrintMode(mode) {
           this.printMode = mode;
           this.raporBatchList = [];
