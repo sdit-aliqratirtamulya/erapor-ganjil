@@ -93,7 +93,7 @@
         padding: 0 !important;
         max-width: 100% !important;
         border-radius: 0 !important;
-        font-size: 10pt !important;
+        font-size: 11pt !important;
         line-height: 1.35 !important;
       }
       /* Pemisah halaman antar murid (saat cetak massal) */
@@ -125,8 +125,8 @@
         margin-bottom: 8px !important;
       }
       #print-area .print-kop-logo {
-        width: 72px !important;
-        height: 72px !important;
+        width: 125px !important;
+        height: 125px !important;
       }
       #print-area .print-section-gap {
         margin-bottom: 8px !important;
@@ -134,7 +134,7 @@
       #print-area table.print-table th,
       #print-area table.print-table td {
         padding: 4px 6px !important;
-        font-size: 10pt !important;
+        font-size: 11pt !important;
         line-height: 1.3 !important;
       }
       #print-area .print-ttd-space {
@@ -1052,12 +1052,12 @@
             <div id="print-area" class="space-y-8">
               <template x-for="(raporItem, rIdx) in raporBatchList" :key="raporItem.siswa.id_siswa">
                 <div :class="rIdx > 0 ? 'rapor-page-break' : ''"
-                     class="rapor-sheet-item bg-white text-black p-8 rounded-2xl border border-slate-200 shadow-sm max-w-4xl mx-auto text-[10pt] leading-snug">
+                     class="rapor-sheet-item bg-white text-black p-8 rounded-2xl border border-slate-200 shadow-sm max-w-4xl mx-auto text-[11pt] leading-snug">
                   
                   <!-- KOP SURAT RESMI SEKOLAH -->
                   <div class="print-kop border-b-[3px] border-black pb-2 mb-3">
                     <div class="flex items-center gap-4">
-                      <div class="print-kop-logo w-20 h-20 shrink-0 flex items-center justify-center">
+                      <div class="print-kop-logo w-[125px] h-[125px] shrink-0 flex items-center justify-center">
                         <img x-show="master.settings.logo_sekolah" :src="getLogoUrl()" alt="Logo SDIT Al-Iqra"
                              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
                              class="w-full h-full object-contain">
@@ -1094,21 +1094,25 @@
                   </div>
 
                   <div class="print-section-gap text-center mb-3">
-                    <div class="text-[10.5pt] font-extrabold uppercase tracking-wider underline">LAPORAN HASIL BELAJAR PESERTA DIDIK (RAPOR)</div>
+                    <div class="text-[11.5pt] font-extrabold uppercase tracking-wider underline">LAPORAN HASIL BELAJAR PESERTA DIDIK (RAPOR)</div>
                   </div>
 
-                  <div class="print-section-gap grid grid-cols-2 gap-x-6 gap-y-0.5 mb-3 text-[10pt]">
-                    <div class="flex"><span class="w-28">Nama Murid</span><span class="mr-2">:</span><span class="font-bold uppercase" x-text="raporItem.siswa.nama_siswa"></span></div>
-                    <div class="flex"><span class="w-28">Kelas / Fase</span><span class="mr-2">:</span><span class="font-semibold" x-text="getKelasOnlyName(raporItem.siswa.id_kelas) + ' / Fase ' + getKelasFase(raporItem.siswa.id_kelas)"></span></div>
-                    <div class="flex"><span class="w-28">NIS / NISN</span><span class="mr-2">:</span><span x-text="raporItem.siswa.nis + ' / ' + raporItem.siswa.nisn"></span></div>
-                    <div class="flex"><span class="w-28">Semester</span><span class="mr-2">:</span><span x-text="master.settings.semester"></span></div>
-                    <div class="flex"><span class="w-28">Sekolah</span><span class="mr-2">:</span><span x-text="master.settings.nama_sekolah"></span></div>
-                    <div class="flex"><span class="w-28">Tahun Ajaran</span><span class="mr-2">:</span><span x-text="master.settings.tahun_ajaran"></span></div>
+                  <div class="print-section-gap flex justify-between items-start gap-4 mb-3 text-[11pt]">
+                    <div class="space-y-0.5">
+                      <div class="flex"><span class="w-28 shrink-0">Nama Murid</span><span class="mr-2">:</span><span class="font-bold uppercase" x-text="raporItem.siswa.nama_siswa"></span></div>
+                      <div class="flex"><span class="w-28 shrink-0">NIS / NISN</span><span class="mr-2">:</span><span x-text="raporItem.siswa.nis + ' / ' + raporItem.siswa.nisn"></span></div>
+                      <div class="flex"><span class="w-28 shrink-0">Sekolah</span><span class="mr-2">:</span><span x-text="master.settings.nama_sekolah"></span></div>
+                    </div>
+                    <div class="space-y-0.5 shrink-0">
+                      <div class="flex"><span class="w-28 shrink-0">Kelas / Fase</span><span class="mr-2">:</span><span class="font-semibold" x-text="getKelasOnlyName(raporItem.siswa.id_kelas) + ' / Fase ' + getKelasFase(raporItem.siswa.id_kelas)"></span></div>
+                      <div class="flex"><span class="w-28 shrink-0">Semester</span><span class="mr-2">:</span><span x-text="master.settings.semester"></span></div>
+                      <div class="flex"><span class="w-28 shrink-0">Tahun Ajaran</span><span class="mr-2">:</span><span x-text="master.settings.tahun_ajaran"></span></div>
+                    </div>
                   </div>
 
                   <!-- A. INTRAKURIKULER & MUATAN LOKAL -->
-                  <div class="font-bold uppercase mb-1 text-[10pt]">A. Intrakurikuler &amp; Muatan Lokal</div>
-                  <table class="print-table print-section-gap w-full border-collapse border border-black mb-3 text-[10pt]">
+                  <div class="font-bold uppercase mb-1 text-[11pt]">A. Intrakurikuler &amp; Muatan Lokal</div>
+                  <table class="print-table print-section-gap w-full border-collapse border border-black mb-3 text-[11pt]">
                     <thead class="bg-slate-100">
                       <tr class="bg-slate-100 font-bold text-center">
                         <th class="border border-black px-2 py-1 w-8">No</th>
@@ -1147,8 +1151,8 @@
 
                   <!-- B. KOKURIKULER -->
                   <div class="print-keep-together">
-                    <div class="font-bold uppercase mb-1 text-[10pt]">B. Kokurikuler (Dimensi Profil Lulusan)</div>
-                    <table class="print-table print-section-gap w-full border-collapse border border-black mb-3 text-[10pt]">
+                    <div class="font-bold uppercase mb-1 text-[11pt]">B. Kokurikuler (Dimensi Profil Lulusan)</div>
+                    <table class="print-table print-section-gap w-full border-collapse border border-black mb-3 text-[11pt]">
                       <thead>
                         <tr class="bg-slate-100 font-bold text-center">
                           <th class="border border-black px-2 py-1 w-44">Tema Kokurikuler</th>
@@ -1166,8 +1170,8 @@
 
                   <!-- C. EKSTRAKURIKULER & PRESTASI -->
                   <div class="print-keep-together">
-                    <div class="font-bold uppercase mb-1 text-[10pt]">C. Ekstrakurikuler</div>
-                    <table class="print-table print-section-gap w-full border-collapse border border-black mb-3 text-[10pt]">
+                    <div class="font-bold uppercase mb-1 text-[11pt]">C. Ekstrakurikuler</div>
+                    <table class="print-table print-section-gap w-full border-collapse border border-black mb-3 text-[11pt]">
                       <thead>
                         <tr class="bg-slate-100 font-bold text-center">
                           <th class="border border-black px-2 py-1 w-8">No</th>
@@ -1191,8 +1195,8 @@
 
                   <template x-if="getRaporPrestasiEkskulList(raporItem).length > 0">
                     <div class="print-section-gap print-keep-together mb-3">
-                      <div class="font-bold uppercase mb-1 text-[10pt]">Prestasi Ekstrakurikuler</div>
-                      <table class="print-table w-full border-collapse border border-black text-[10pt]">
+                      <div class="font-bold uppercase mb-1 text-[11pt]">Prestasi Ekstrakurikuler</div>
+                      <table class="print-table w-full border-collapse border border-black text-[11pt]">
                         <thead>
                           <tr class="bg-slate-100 font-bold text-center">
                             <th class="border border-black px-2 py-1 w-8">No</th>
@@ -1216,8 +1220,8 @@
                   <!-- D. KETIDAKHADIRAN & E. CATATAN WALI KELAS -->
                   <div class="print-section-gap print-keep-together grid grid-cols-12 gap-3 mb-3">
                     <div class="col-span-5">
-                      <div class="font-bold uppercase mb-1 text-[10pt]">D. Ketidakhadiran</div>
-                      <table class="print-table w-full border-collapse border border-black text-[10pt]">
+                      <div class="font-bold uppercase mb-1 text-[11pt]">D. Ketidakhadiran</div>
+                      <table class="print-table w-full border-collapse border border-black text-[11pt]">
                         <tr>
                           <td class="border border-black px-2 py-1">Sakit</td>
                           <td class="border border-black px-2 py-1 text-center font-semibold" x-text="(raporItem.dataWali?.sakit || 0) + ' hari'"></td>
@@ -1233,21 +1237,21 @@
                       </table>
                     </div>
                     <div class="col-span-7">
-                      <div class="font-bold uppercase mb-1 text-[10pt]">E. Catatan Wali Kelas</div>
-                      <div class="border border-black p-2 min-h-[64px] text-[10pt] text-justify leading-snug"
+                      <div class="font-bold uppercase mb-1 text-[11pt]">E. Catatan Wali Kelas</div>
+                      <div class="border border-black p-2 min-h-[64px] text-[11pt] text-justify leading-snug"
                            x-text="raporItem.dataWali?.catatan_wali || '-'"></div>
                     </div>
                   </div>
 
                   <template x-if="raporItem.dataWali?.status_naik && raporItem.dataWali.status_naik !== '-'">
-                    <div class="print-section-gap print-keep-together border border-black p-2 mb-3 text-[10pt]">
+                    <div class="print-section-gap print-keep-together border border-black p-2 mb-3 text-[11pt]">
                       <span class="font-bold">Keputusan:</span> Berdasarkan pencapaian seluruh kompetensi, murid dinyatakan:
                       <span class="font-bold uppercase" x-text="raporItem.dataWali.status_naik"></span>
                     </div>
                   </template>
 
                   <!-- TANDA TANGAN -->
-                  <div class="print-keep-together grid grid-cols-3 gap-3 text-center text-[10pt] mt-4">
+                  <div class="print-keep-together grid grid-cols-3 gap-3 text-center text-[11pt] mt-4">
                     <div>
                       <div>Mengetahui,</div>
                       <div>Orang Tua / Wali</div>
@@ -1259,14 +1263,14 @@
                       <div>Wali Kelas <span x-text="getKelasOnlyName(raporItem.siswa.id_kelas)"></span></div>
                       <div class="print-ttd-space h-14"></div>
                       <div class="font-bold underline" x-text="getWaliKelasName(raporItem.siswa.id_kelas)"></div>
-                      <div class="text-[10pt]" x-text="'NIP/NIK. ' + getWaliKelasNip(raporItem.siswa.id_kelas)"></div>
+                      <div class="text-[11pt]" x-text="'NIP/NIK. ' + getWaliKelasNip(raporItem.siswa.id_kelas)"></div>
                     </div>
                     <div>
                       <div x-text="(master.settings.tempat_cetak || 'Tirtamulya') + ', ' + formatTanggalIndo(master.settings.tanggal_rapor)"></div>
                       <div>Kepala Sekolah</div>
                       <div class="print-ttd-space h-14"></div>
                       <div class="font-bold underline" x-text="master.settings.kepala_sekolah || '-'"></div>
-                      <div class="text-[10pt]" x-text="'NIP. ' + (master.settings.nip_kepsek || '-')"></div>
+                      <div class="text-[11pt]" x-text="'NIP. ' + (master.settings.nip_kepsek || '-')"></div>
                     </div>
                   </div>
 
