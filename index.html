@@ -3536,11 +3536,27 @@
 
         getRaporMapelByGroup(groupName, item = null) {
           const target = item || this.raporData;
-          const fase = this.getKelasFase(target?.siswa?.id_kelas);
+          const fase = String(this.getKelasFase(target?.siswa?.id_kelas) || '').trim().toUpperCase();
+          const targetGroup = String(groupName || '').trim().toLowerCase();
+
+          // Kumpulkan ID mapel yang memang sudah memiliki nilai tersimpan untuk murid ini
+          const scoredMapelIds = new Set(
+            (target?.nilaiIntra || [])
+              .filter(n => n.nilai_akhir !== undefined && n.nilai_akhir !== '' && n.nilai_akhir !== null)
+              .map(n => String(n.id_mapel || '').trim())
+          );
+
           return this.master.mapel
             .filter(m => {
-              const berlaku = String(m.fase_berlaku || 'A,B,C').split(',').map(x => x.trim());
-              return String(m.kelompok).trim() === groupName && berlaku.includes(fase);
+              const mId = String(m.id_mapel || '').trim();
+              const mGroup = String(m.kelompok || '').trim().toLowerCase();
+              if (mGroup !== targetGroup) return false;
+
+              const rawFase = String(m.fase_berlaku || 'A,B,C').trim().toUpperCase();
+              const berlaku = rawFase ? rawFase.split(',').map(x => x.trim()) : ['A', 'B', 'C'];
+
+              // Tampilkan jika berlaku di fase kelas INI, ATAU jika murid memiliki nilai tersimpan pada mapel ini (misal PJOK kelas 6)
+              return !fase || berlaku.includes(fase) || berlaku.includes('ALL') || scoredMapelIds.has(mId);
             })
             .sort((a, b) => Number(a.urutan_cetak) - Number(b.urutan_cetak));
         },
