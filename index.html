@@ -67,10 +67,18 @@
       transform: translateY(-1px) scale(0.99);
     }
 
+    /* Tampilan pratinjau halaman rapor di layar (per halaman F4) */
+    .rapor-subpage {
+      min-height: 295mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
     @media print {
       @page {
         size: 215mm 330mm; /* Ukuran Kertas F4 / Folio Portrait */
-        margin: 10mm 13mm 12mm 13mm;
+        margin: 10mm 13mm 11mm 13mm;
       }
       body * { visibility: hidden; }
       #print-area, #print-area * { visibility: visible; }
@@ -96,14 +104,104 @@
         font-size: 11pt !important;
         line-height: 1.35 !important;
       }
-      /* Pemisah halaman antar murid (saat cetak massal) */
+      /* Setiap sub-halaman rapor (Hal 1, Hal 2, Hal 3) tepat 1 halaman F4 */
+      .rapor-subpage {
+      min-height: 295mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Gaya khusus dokumen Sampul & Identitas Rapor (21 Poin) */
+    .sampul-doc-font {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      color: #000000;
+    }
+
+    .f4-sampul-page {
+      width: 215mm;
+      min-height: 330mm;
+      background: #ffffff;
+      color: #000000;
+      padding: 16mm 18mm 16mm 20mm;
+      box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.06);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    @media (max-width: 860px) {
+      .f4-sampul-page {
+        width: 100%;
+        min-height: auto;
+        padding: 1.5rem;
+      }
+    }
+
+    @media print {
+      @page {
+        size: 215mm 330mm; /* Ukuran Kertas F4 / Folio Portrait */
+        margin: 10mm 13mm 11mm 13mm;
+      }
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .rapor-sheet-item {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+        font-size: 11pt !important;
+        line-height: 1.35 !important;
+      }
+      /* Setiap sub-halaman rapor (Hal 1, Hal 2, Hal 3) tepat 1 halaman F4 */
+      .rapor-subpage {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 306mm !important;
+        height: 306mm !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .f4-sampul-page {
+        width: 100% !important;
+        min-height: 306mm !important;
+        height: 306mm !important;
+        padding: 4mm 6mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      /* Pemisah halaman wajib (antar Halaman 1 -> 2 -> 3 & antar murid saat cetak massal) */
       .rapor-page-break {
         page-break-before: always !important;
         break-before: page !important;
         margin-top: 0 !important;
         padding-top: 0 !important;
       }
-      /* Wajib agar header tabel (thead) otomatis terulang saat tabel pindah ke halaman berikutnya */
       #print-area table.print-table {
         border-collapse: collapse !important;
       }
@@ -113,7 +211,6 @@
       #print-area table.print-table tbody {
         display: table-row-group !important;
       }
-      /* Cegah baris tabel atau blok tanda tangan terpotong di tengah saat pindah halaman */
       #print-area tr,
       #print-area .print-keep-together {
         page-break-inside: avoid !important;
@@ -125,8 +222,8 @@
         margin-bottom: 8px !important;
       }
       #print-area .print-kop-logo {
-        width: 125px !important;
-        height: 125px !important;
+        width: 118px !important;
+        height: 118px !important;
       }
       #print-area .print-section-gap {
         margin-bottom: 8px !important;
@@ -134,16 +231,16 @@
       #print-area table.print-table th,
       #print-area table.print-table td {
         padding: 4px 6px !important;
-        font-size: 11pt !important;
-        line-height: 1.3 !important;
+        font-size: 10.8pt !important;
+        line-height: 1.28 !important;
       }
       #print-area .print-ttd-space {
-        height: 50px !important;
+        height: 54px !important;
       }
       #print-area .print-footer {
-        margin-top: 10px !important;
+        margin-top: auto !important;
         padding-top: 5px !important;
-        font-size: 10pt !important;
+        font-size: 9.8pt !important;
       }
       .no-print { display: none !important; }
     }
@@ -527,7 +624,7 @@
                 <li><strong>Kokurikuler (DPL):</strong> Tentukan tema projek dan pilih capaian 4 Dimensi Profil Lulusan (atau gunakan tombol <em>Rekomendasi Lintas Disiplin</em> dari nilai Intra &amp; Mulok).</li>
                 <li><strong>Ekstrakurikuler:</strong> Masukkan predikat Pramuka (wajib), prestasi Pramuka (jika ada), serta kegiatan ekstrakurikuler pilihan murid.</li>
                 <li><strong>Absensi &amp; Catatan Wali:</strong> Isi rekap ketidakhadiran (Sakit, Izin, Alpa), status kenaikan/kelulusan, dan gunakan fitur catatan wali otomatis berbasis peringkat &amp; kehadiran.</li>
-                <li><strong>Cetak Rapor &amp; Unduh Legger:</strong> Cetak rapor PDF (ukuran Kertas F4) atau unduh <strong>Legger Nilai Rapor (.xlsx)</strong> per kelas maupun seluruh sekolah sebagai arsip rekapitulasi nilai.</li>
+                <li><strong>Cetak Rapor &amp; Unduh Legger:</strong> Cetak rapor PDF (ukuran Kertas F4 — 3 halaman per murid) atau unduh <strong>Legger Nilai Rapor (.xlsx)</strong> per kelas maupun seluruh sekolah sebagai arsip rekapitulasi nilai.</li>
               </ol>
             </div>
           </div>
@@ -940,16 +1037,16 @@
         </div>
 
         <!-- =============================================================== -->
-        <!-- TAB 6: CETAK RAPOR PDF (SATUAN & MASSAL PER KELAS / SEMUA KELAS)-->
+        <!-- TAB 6: CETAK RAPOR PDF (3 HALAMAN PER MURID • KERTAS F4)        -->
         <!-- =============================================================== -->
         <div x-show="activeMenu === 'cetak_rapor'" x-cloak class="space-y-4">
           <div class="bg-white dark:bg-slate-900/90 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 no-print">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
               <div>
                 <h2 class="text-base font-bold text-slate-800 dark:text-white flex items-center gap-2">
-                  <i class="fa-solid fa-print text-amber-600 dark:text-amber-400"></i> Cetak Rapor Hasil Belajar (Satuan &amp; Massal • Kertas F4)
+                  <i class="fa-solid fa-print text-amber-600 dark:text-amber-400"></i> Cetak Rapor Hasil Belajar (3 Halaman / Murid • Kertas F4)
                 </h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Pilih mode cetak satuan per murid atau cetak massal sekaligus (per kelas maupun semua kelas).</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Hal 1: Kop, Identitas &amp; Tabel A (Intrakurikuler) • Hal 2: Muatan Lokal &amp; Tabel B • Hal 3: Tabel C, D, E &amp; Tanda Tangan.</p>
               </div>
 
               <div class="inline-flex bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs self-start lg:self-auto">
@@ -1037,7 +1134,7 @@
               <div class="bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-500/30 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-800 dark:text-emerald-200">
                 <div>
                   <i class="fa-solid fa-circle-check mr-1.5 text-emerald-600 dark:text-emerald-400"></i>
-                  Pratinjau siap dicetak (Ukuran Kertas F4): <strong x-text="raporBatchList.length"></strong> rapor murid (<span x-text="printBatchLabel"></span>).
+                  Pratinjau siap dicetak (Ukuran Kertas F4 • 3 Halaman per Murid): <strong x-text="raporBatchList.length"></strong> rapor murid (<span x-text="printBatchLabel"></span>).
                   Nama file PDF otomatis: <strong class="underline" x-text="getSuggestedPdfFilename() + '.pdf'"></strong>.
                 </div>
                 <button type="button" @click="raporBatchList = []; raporData = null;" class="text-red-600 dark:text-rose-400 hover:underline font-semibold">
@@ -1047,237 +1144,309 @@
             </template>
           </div>
 
-          <!-- AREA PRATINJAU & CETAK RAPOR -->
+          <!-- =============================================================== -->
+          <!-- AREA PRATINJAU & CETAK RAPOR (3 HALAMAN TERPISAH PER MURID)     -->
+          <!-- =============================================================== -->
           <template x-if="raporBatchList.length > 0">
             <div id="print-area" class="space-y-8">
               <template x-for="(raporItem, rIdx) in raporBatchList" :key="raporItem.siswa.id_siswa">
-                <div :class="rIdx > 0 ? 'rapor-page-break' : ''"
-                     class="rapor-sheet-item bg-white text-black p-8 rounded-2xl border border-slate-200 shadow-sm max-w-4xl mx-auto text-[11pt] leading-snug">
+                <div class="rapor-sheet-item max-w-4xl mx-auto text-[11pt] leading-snug space-y-6">
                   
-                  <!-- KOP SURAT RESMI SEKOLAH -->
-                  <div class="print-kop border-b-[3px] border-black pb-2 mb-3">
-                    <div class="flex items-center gap-4">
-                      <div class="print-kop-logo w-[125px] h-[125px] shrink-0 flex items-center justify-center">
-                        <img x-show="master.settings.logo_sekolah" :src="getLogoUrl()" alt="Logo SDIT Al-Iqra"
-                             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                             class="w-full h-full object-contain">
-                        <svg :style="master.settings.logo_sekolah ? 'display:none' : 'display:block'" viewBox="0 0 120 120" class="w-full h-full">
-                          <circle cx="60" cy="60" r="56" fill="#064e54" stroke="#eab308" stroke-width="5"/>
-                          <circle cx="60" cy="60" r="41" fill="#ffffff"/>
-                          <circle cx="15" cy="60" r="3" fill="#eab308"/>
-                          <circle cx="105" cy="60" r="3" fill="#eab308"/>
-                          <text x="60" y="15" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="bold" letter-spacing="0.5">SDIT AL-IQRA</text>
-                          <text x="60" y="110" text-anchor="middle" fill="#ffffff" font-size="6.8" font-weight="bold" letter-spacing="0.4">TIRTAMULYA KARAWANG</text>
-                          <path d="M34 62 Q60 54 86 62 L86 66 Q60 58 34 66 Z" fill="#064e54"/>
-                          <path d="M60 32 L65 48 L60 55 L55 48 Z" fill="#064e54"/>
-                          <path d="M44 42 Q55 48 60 56 Q50 54 40 50 Z" fill="#064e54"/>
-                          <path d="M76 42 Q65 48 60 56 Q70 54 80 50 Z" fill="#064e54"/>
-                          <path d="M40 70 A20 20 0 0 0 80 70" fill="none" stroke="#064e54" stroke-width="3.5" stroke-linecap="round"/>
-                          <path d="M46 70 A14 14 0 0 0 74 70" fill="none" stroke="#064e54" stroke-width="3.5" stroke-linecap="round"/>
-                          <path d="M52 70 A8 8 0 0 0 68 70" fill="none" stroke="#064e54" stroke-width="3.5" stroke-linecap="round"/>
-                        </svg>
-                      </div>
+                  <!-- ========================================================= -->
+                  <!-- HALAMAN 1 : KOP SURAT, IDENTITAS SISWA, TABEL A (INTRA)   -->
+                  <!-- ========================================================= -->
+                  <div :class="rIdx > 0 ? 'rapor-page-break' : ''"
+                       class="rapor-subpage bg-white text-black p-8 rounded-2xl border border-slate-200 shadow-sm relative">
+                    
+                    <!-- Indikator Halaman (Hanya Tampil di Layar / Pratinjau) -->
+                    <div class="no-print mb-3 pb-2 border-b border-dashed border-slate-300 flex items-center justify-between text-[11px] font-bold text-blue-800">
+                      <span><i class="fa-regular fa-file-lines mr-1.5"></i> HALAMAN 1 DARI 3 — KOP SURAT, IDENTITAS &amp; TABEL A (INTRAKURIKULER)</span>
+                      <span class="uppercase" x-text="raporItem.siswa.nama_siswa"></span>
+                    </div>
 
-                      <div class="flex-1 text-center leading-tight">
-                        <div class="text-[12pt] font-extrabold uppercase tracking-wide text-black">YAYASAN ADIBA TIRTAMULYA</div>
-                        <div class="text-[12pt] font-extrabold uppercase tracking-wide text-black">SEKOLAH DASAR ISLAM TERPADU (SDIT)</div>
-                        <div class="text-[15pt] font-extrabold uppercase tracking-wide text-black" x-text="master.settings.nama_sekolah || 'SD IT AL-IQRA'"></div>
-                        <div class="text-[12pt] font-extrabold uppercase text-black">STATUS TERAKREDITASI "B"</div>
-                        <div class="text-[10pt] text-black mt-0.5" x-text="master.settings.alamat_sekolah || 'KP. Tangkil, RT/RW. 001/002 Desa. Citarik Kec. Tirtamulya Kab. Karawang 41372'"></div>
-                        <div class="text-[10pt] text-black mt-0.5 flex flex-wrap items-center justify-center gap-x-4">
-                          <span><i class="fa-solid fa-phone mr-1"></i>0813-1136-1023</span>
-                          <span x-text="'NPSN. ' + (master.settings.npsn || '70023556')"></span>
-                          <span><i class="fa-regular fa-envelope mr-1"></i>aliqratirtamulya@gmail.com</span>
+                    <div class="flex-1">
+                      <!-- KOP SURAT RESMI SEKOLAH -->
+                      <div class="print-kop border-b-[3px] border-black pb-2 mb-3">
+                        <div class="flex items-center gap-4">
+                          <div class="print-kop-logo w-[118px] h-[118px] shrink-0 flex items-center justify-center">
+                            <img x-show="master.settings.logo_sekolah" :src="getLogoUrl()" alt="Logo SDIT Al-Iqra"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                                 class="w-full h-full object-contain">
+                            <svg :style="master.settings.logo_sekolah ? 'display:none' : 'display:block'" viewBox="0 0 120 120" class="w-full h-full">
+                              <circle cx="60" cy="60" r="56" fill="#064e54" stroke="#eab308" stroke-width="5"/>
+                              <circle cx="60" cy="60" r="41" fill="#ffffff"/>
+                              <circle cx="15" cy="60" r="3" fill="#eab308"/>
+                              <circle cx="105" cy="60" r="3" fill="#eab308"/>
+                              <text x="60" y="15" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="bold" letter-spacing="0.5">SDIT AL-IQRA</text>
+                              <text x="60" y="110" text-anchor="middle" fill="#ffffff" font-size="6.8" font-weight="bold" letter-spacing="0.4">TIRTAMULYA KARAWANG</text>
+                              <path d="M34 62 Q60 54 86 62 L86 66 Q60 58 34 66 Z" fill="#064e54"/>
+                              <path d="M60 32 L65 48 L60 55 L55 48 Z" fill="#064e54"/>
+                              <path d="M44 42 Q55 48 60 56 Q50 54 40 50 Z" fill="#064e54"/>
+                              <path d="M76 42 Q65 48 60 56 Q70 54 80 50 Z" fill="#064e54"/>
+                              <path d="M40 70 A20 20 0 0 0 80 70" fill="none" stroke="#064e54" stroke-width="3.5" stroke-linecap="round"/>
+                              <path d="M46 70 A14 14 0 0 0 74 70" fill="none" stroke="#064e54" stroke-width="3.5" stroke-linecap="round"/>
+                              <path d="M52 70 A8 8 0 0 0 68 70" fill="none" stroke="#064e54" stroke-width="3.5" stroke-linecap="round"/>
+                            </svg>
+                          </div>
+
+                          <div class="flex-1 text-center leading-tight">
+                            <div class="text-[12pt] font-extrabold uppercase tracking-wide text-black">YAYASAN ADIBA TIRTAMULYA</div>
+                            <div class="text-[12pt] font-extrabold uppercase tracking-wide text-black">SEKOLAH DASAR ISLAM TERPADU (SDIT)</div>
+                            <div class="text-[15pt] font-extrabold uppercase tracking-wide text-black" x-text="master.settings.nama_sekolah || 'SD IT AL-IQRA'"></div>
+                            <div class="text-[12pt] font-extrabold uppercase text-black">STATUS TERAKREDITASI "B"</div>
+                            <div class="text-[10pt] text-black mt-0.5" x-text="master.settings.alamat_sekolah || 'KP. Tangkil, RT/RW. 001/002 Desa. Citarik Kec. Tirtamulya Kab. Karawang 41372'"></div>
+                            <div class="text-[10pt] text-black mt-0.5 flex flex-wrap items-center justify-center gap-x-4">
+                              <span><i class="fa-solid fa-phone mr-1"></i>0813-1136-1023</span>
+                              <span x-text="'NPSN. ' + (master.settings.npsn || '70023556')"></span>
+                              <span><i class="fa-regular fa-envelope mr-1"></i>aliqratirtamulya@gmail.com</span>
+                            </div>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </div>
 
-                  <div class="print-section-gap text-center mb-3">
-                    <div class="text-[11.5pt] font-extrabold uppercase tracking-wider underline">LAPORAN HASIL BELAJAR PESERTA DIDIK (RAPOR)</div>
-                  </div>
+                      <!-- JUDUL LAPORAN -->
+                      <div class="print-section-gap text-center mb-3">
+                        <div class="text-[11.5pt] font-extrabold uppercase tracking-wider underline">LAPORAN HASIL BELAJAR PESERTA DIDIK (RAPOR)</div>
+                      </div>
 
-                  <div class="print-section-gap flex justify-between items-start gap-4 mb-3 text-[11pt]">
-                    <div class="space-y-0.5">
-                      <div class="flex"><span class="w-28 shrink-0">Nama Murid</span><span class="mr-2">:</span><span class="font-bold uppercase" x-text="raporItem.siswa.nama_siswa"></span></div>
-                      <div class="flex"><span class="w-28 shrink-0">NIS / NISN</span><span class="mr-2">:</span><span x-text="raporItem.siswa.nis + ' / ' + raporItem.siswa.nisn"></span></div>
-                      <div class="flex"><span class="w-28 shrink-0">Sekolah</span><span class="mr-2">:</span><span x-text="master.settings.nama_sekolah"></span></div>
-                    </div>
-                    <div class="space-y-0.5 shrink-0">
-                      <div class="flex"><span class="w-28 shrink-0">Kelas / Fase</span><span class="mr-2">:</span><span class="font-semibold" x-text="getKelasOnlyName(raporItem.siswa.id_kelas) + ' / Fase ' + getKelasFase(raporItem.siswa.id_kelas)"></span></div>
-                      <div class="flex"><span class="w-28 shrink-0">Semester</span><span class="mr-2">:</span><span x-text="master.settings.semester"></span></div>
-                      <div class="flex"><span class="w-28 shrink-0">Tahun Ajaran</span><span class="mr-2">:</span><span x-text="master.settings.tahun_ajaran"></span></div>
-                    </div>
-                  </div>
+                      <!-- IDENTITAS PESERTA DIDIK -->
+                      <div class="print-section-gap flex justify-between items-start gap-4 mb-3 text-[11pt]">
+                        <div class="space-y-0.5">
+                          <div class="flex"><span class="w-28 shrink-0">Nama Murid</span><span class="mr-2">:</span><span class="font-bold uppercase" x-text="raporItem.siswa.nama_siswa"></span></div>
+                          <div class="flex"><span class="w-28 shrink-0">NIS / NISN</span><span class="mr-2">:</span><span x-text="raporItem.siswa.nis + ' / ' + raporItem.siswa.nisn"></span></div>
+                          <div class="flex"><span class="w-28 shrink-0">Sekolah</span><span class="mr-2">:</span><span x-text="master.settings.nama_sekolah"></span></div>
+                        </div>
+                        <div class="space-y-0.5 shrink-0">
+                          <div class="flex"><span class="w-28 shrink-0">Kelas / Fase</span><span class="mr-2">:</span><span class="font-semibold" x-text="getKelasOnlyName(raporItem.siswa.id_kelas) + ' / Fase ' + getKelasFase(raporItem.siswa.id_kelas)"></span></div>
+                          <div class="flex"><span class="w-28 shrink-0">Semester</span><span class="mr-2">:</span><span x-text="master.settings.semester"></span></div>
+                          <div class="flex"><span class="w-28 shrink-0">Tahun Ajaran</span><span class="mr-2">:</span><span x-text="master.settings.tahun_ajaran"></span></div>
+                        </div>
+                      </div>
 
-                  <!-- A. INTRAKURIKULER & MUATAN LOKAL -->
-                  <div class="font-bold uppercase mb-1 text-[11pt]">A. Intrakurikuler &amp; Muatan Lokal</div>
-                  <table class="print-table print-section-gap w-full border-collapse border border-black mb-3 text-[11pt]">
-                    <thead class="bg-slate-100">
-                      <tr class="bg-slate-100 font-bold text-center">
-                        <th class="border border-black px-2 py-1 w-8">No</th>
-                        <th class="border border-black px-2 py-1 w-44">Mata Pelajaran</th>
-                        <th class="border border-black px-2 py-1 w-16">Nilai Akhir</th>
-                        <th class="border border-black px-2 py-1">Capaian Kompetensi</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <template x-for="(m, idx) in getRaporMapelByGroup('Intrakurikuler', raporItem)" :key="m.id_mapel">
-                        <tr>
-                          <td class="border border-black px-2 py-1 text-center" x-text="idx + 1"></td>
-                          <td class="border border-black px-2 py-1 font-medium" x-text="m.nama_mapel"></td>
-                          <td class="border border-black px-2 py-1 text-center font-bold" x-text="getNilaiSiswaMapel(m.id_mapel, raporItem)?.nilai_akhir ?? '-'"></td>
-                          <td class="border border-black px-2 py-1 text-justify" x-text="getNilaiSiswaMapel(m.id_mapel, raporItem)?.deskripsi_otomatis || '-'"></td>
-                        </tr>
-                      </template>
-                      <tr class="bg-slate-100 font-bold">
-                        <td colspan="4" class="border border-black px-2 py-1">Muatan Lokal</td>
-                      </tr>
-                      <template x-for="(m, idx) in getRaporMapelByGroup('Mulok', raporItem)" :key="m.id_mapel">
-                        <tr>
-                          <td class="border border-black px-2 py-1 text-center" x-text="idx + 1"></td>
-                          <td class="border border-black px-2 py-1 font-medium" x-text="m.nama_mapel"></td>
-                          <td class="border border-black px-2 py-1 text-center font-bold" x-text="getNilaiSiswaMapel(m.id_mapel, raporItem)?.nilai_akhir ?? '-'"></td>
-                          <td class="border border-black px-2 py-1 text-justify" x-text="getNilaiSiswaMapel(m.id_mapel, raporItem)?.deskripsi_otomatis || '-'"></td>
-                        </tr>
-                      </template>
-                      <tr class="bg-slate-100 font-bold">
-                        <td colspan="2" class="border border-black px-2 py-1 text-right">Jumlah Nilai</td>
-                        <td class="border border-black px-2 py-1 text-center" x-text="getRaporTotalNilai(raporItem)"></td>
-                        <td class="border border-black px-2 py-1"></td>
-                      </tr>
-                    </tbody>
-                  </table>
-
-                  <!-- B. KOKURIKULER -->
-                  <div class="print-keep-together">
-                    <div class="font-bold uppercase mb-1 text-[11pt]">B. Kokurikuler (Dimensi Profil Lulusan)</div>
-                    <table class="print-table print-section-gap w-full border-collapse border border-black mb-3 text-[11pt]">
-                      <thead>
-                        <tr class="bg-slate-100 font-bold text-center">
-                          <th class="border border-black px-2 py-1 w-44">Tema Kokurikuler</th>
-                          <th class="border border-black px-2 py-1">Deskripsi Capaian Dimensi Profil Lulusan</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td class="border border-black px-2 py-1.5 font-semibold align-top" x-text="raporItem.nilaiKokurikuler?.tema_projek || temaKokurikulerGlobal"></td>
-                          <td class="border border-black px-2 py-1.5 text-justify" x-text="raporItem.nilaiKokurikuler?.catatan_kokurikuler || '-'"></td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-
-                  <!-- C. EKSTRAKURIKULER & PRESTASI -->
-                  <div class="print-keep-together">
-                    <div class="font-bold uppercase mb-1 text-[11pt]">C. Ekstrakurikuler</div>
-                    <table class="print-table print-section-gap w-full border-collapse border border-black mb-3 text-[11pt]">
-                      <thead>
-                        <tr class="bg-slate-100 font-bold text-center">
-                          <th class="border border-black px-2 py-1 w-8">No</th>
-                          <th class="border border-black px-2 py-1 w-48">Kegiatan Ekstrakurikuler</th>
-                          <th class="border border-black px-2 py-1 w-24">Predikat</th>
-                          <th class="border border-black px-2 py-1">Keterangan</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <template x-for="(eks, idx) in getRaporEkskulList(raporItem)" :key="idx">
-                          <tr>
-                            <td class="border border-black px-2 py-1 text-center" x-text="idx + 1"></td>
-                            <td class="border border-black px-2 py-1 font-medium" x-text="eks.nama"></td>
-                            <td class="border border-black px-2 py-1 text-center font-semibold" x-text="eks.predikat"></td>
-                            <td class="border border-black px-2 py-1" x-text="eks.keterangan"></td>
-                          </tr>
-                        </template>
-                      </tbody>
-                    </table>
-                  </div>
-
-                  <template x-if="getRaporPrestasiEkskulList(raporItem).length > 0">
-                    <div class="print-section-gap print-keep-together mb-3">
-                      <div class="font-bold uppercase mb-1 text-[11pt]">Prestasi Ekstrakurikuler</div>
+                      <!-- TABEL A. INTRAKURIKULER -->
+                      <div class="font-bold uppercase mb-1 text-[11pt]">A. Intrakurikuler</div>
                       <table class="print-table w-full border-collapse border border-black text-[11pt]">
-                        <thead>
+                        <thead class="bg-slate-100">
                           <tr class="bg-slate-100 font-bold text-center">
                             <th class="border border-black px-2 py-1 w-8">No</th>
-                            <th class="border border-black px-2 py-1 w-48">Jenis Kegiatan</th>
-                            <th class="border border-black px-2 py-1">Keterangan Prestasi</th>
+                            <th class="border border-black px-2 py-1 w-44">Mata Pelajaran</th>
+                            <th class="border border-black px-2 py-1 w-16">Nilai Akhir</th>
+                            <th class="border border-black px-2 py-1">Capaian Kompetensi</th>
                           </tr>
                         </thead>
                         <tbody>
-                          <template x-for="(pr, idx) in getRaporPrestasiEkskulList(raporItem)" :key="idx">
+                          <template x-for="(m, idx) in getRaporMapelByGroup('Intrakurikuler', raporItem)" :key="m.id_mapel">
                             <tr>
                               <td class="border border-black px-2 py-1 text-center" x-text="idx + 1"></td>
-                              <td class="border border-black px-2 py-1 font-medium" x-text="pr.nama"></td>
-                              <td class="border border-black px-2 py-1" x-text="pr.prestasi"></td>
+                              <td class="border border-black px-2 py-1 font-medium" x-text="m.nama_mapel"></td>
+                              <td class="border border-black px-2 py-1 text-center font-bold" x-text="getNilaiSiswaMapel(m.id_mapel, raporItem)?.nilai_akhir ?? '-'"></td>
+                              <td class="border border-black px-2 py-1 text-justify" x-text="getNilaiSiswaMapel(m.id_mapel, raporItem)?.deskripsi_otomatis || '-'"></td>
                             </tr>
                           </template>
                         </tbody>
                       </table>
                     </div>
-                  </template>
 
-                  <!-- D. KETIDAKHADIRAN & E. CATATAN WALI KELAS -->
-                  <div class="print-section-gap print-keep-together grid grid-cols-12 gap-3 mb-3">
-                    <div class="col-span-5">
-                      <div class="font-bold uppercase mb-1 text-[11pt]">D. Ketidakhadiran</div>
-                      <table class="print-table w-full border-collapse border border-black text-[11pt]">
-                        <tr>
-                          <td class="border border-black px-2 py-1">Sakit</td>
-                          <td class="border border-black px-2 py-1 text-center font-semibold" x-text="(raporItem.dataWali?.sakit || 0) + ' hari'"></td>
-                        </tr>
-                        <tr>
-                          <td class="border border-black px-2 py-1">Izin</td>
-                          <td class="border border-black px-2 py-1 text-center font-semibold" x-text="(raporItem.dataWali?.izin || 0) + ' hari'"></td>
-                        </tr>
-                        <tr>
-                          <td class="border border-black px-2 py-1">Tanpa Keterangan</td>
-                          <td class="border border-black px-2 py-1 text-center font-semibold" x-text="(raporItem.dataWali?.alpa || 0) + ' hari'"></td>
-                        </tr>
+                    <!-- FOOTER HALAMAN 1 -->
+                    <div class="print-footer mt-4 pt-1.5 border-t border-slate-400 flex items-center justify-between text-[10pt] text-slate-700">
+                      <div x-text="getRaporFooterLeft()"></div>
+                      <div x-text="getRaporFooterRight(raporItem) + ' • Hal. 1'"></div>
+                    </div>
+                  </div>
+
+                  <!-- ========================================================= -->
+                  <!-- HALAMAN 2 : MUATAN LOKAL & TABEL B (KOKURIKULER)          -->
+                  <!-- ========================================================= -->
+                  <div class="rapor-subpage rapor-page-break bg-white text-black p-8 rounded-2xl border border-slate-200 shadow-sm relative">
+                    
+                    <!-- Indikator Halaman (Hanya Tampil di Layar / Pratinjau) -->
+                    <div class="no-print mb-3 pb-2 border-b border-dashed border-slate-300 flex items-center justify-between text-[11px] font-bold text-indigo-800">
+                      <span><i class="fa-regular fa-file-lines mr-1.5"></i> HALAMAN 2 DARI 3 — MUATAN LOKAL &amp; TABEL B (KOKURIKULER)</span>
+                      <span class="uppercase" x-text="raporItem.siswa.nama_siswa"></span>
+                    </div>
+
+                    <div class="flex-1">
+                      <!-- MUATAN LOKAL (LANJUTAN TABEL A) -->
+                      <div class="font-bold uppercase mb-1 text-[11pt]">Muatan Lokal</div>
+                      <table class="print-table print-section-gap w-full border-collapse border border-black mb-4 text-[11pt]">
+                        <thead class="bg-slate-100">
+                          <tr class="bg-slate-100 font-bold text-center">
+                            <th class="border border-black px-2 py-1 w-8">No</th>
+                            <th class="border border-black px-2 py-1 w-44">Mata Pelajaran</th>
+                            <th class="border border-black px-2 py-1 w-16">Nilai Akhir</th>
+                            <th class="border border-black px-2 py-1">Capaian Kompetensi</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <template x-for="(m, idx) in getRaporMapelByGroup('Mulok', raporItem)" :key="m.id_mapel">
+                            <tr>
+                              <td class="border border-black px-2 py-1 text-center" x-text="idx + 1"></td>
+                              <td class="border border-black px-2 py-1 font-medium" x-text="m.nama_mapel"></td>
+                              <td class="border border-black px-2 py-1 text-center font-bold" x-text="getNilaiSiswaMapel(m.id_mapel, raporItem)?.nilai_akhir ?? '-'"></td>
+                              <td class="border border-black px-2 py-1 text-justify" x-text="getNilaiSiswaMapel(m.id_mapel, raporItem)?.deskripsi_otomatis || '-'"></td>
+                            </tr>
+                          </template>
+                          <tr class="bg-slate-100 font-bold">
+                            <td colspan="2" class="border border-black px-2 py-1.5 text-right">Jumlah Nilai (Intrakurikuler &amp; Muatan Lokal)</td>
+                            <td class="border border-black px-2 py-1.5 text-center" x-text="getRaporTotalNilai(raporItem)"></td>
+                            <td class="border border-black px-2 py-1.5"></td>
+                          </tr>
+                        </tbody>
                       </table>
+
+                      <!-- TABEL B. KOKURIKULER -->
+                      <div class="print-keep-together mt-4">
+                        <div class="font-bold uppercase mb-1 text-[11pt]">B. Kokurikuler (Dimensi Profil Lulusan)</div>
+                        <table class="print-table w-full border-collapse border border-black text-[11pt]">
+                          <thead>
+                            <tr class="bg-slate-100 font-bold text-center">
+                              <th class="border border-black px-2 py-1.5 w-48">Tema Kokurikuler</th>
+                              <th class="border border-black px-2 py-1.5">Deskripsi Capaian Dimensi Profil Lulusan</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td class="border border-black px-2.5 py-2 font-semibold align-top" x-text="raporItem.nilaiKokurikuler?.tema_projek || temaKokurikulerGlobal"></td>
+                              <td class="border border-black px-2.5 py-2 text-justify leading-relaxed" x-text="raporItem.nilaiKokurikuler?.catatan_kokurikuler || '-'"></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
                     </div>
-                    <div class="col-span-7">
-                      <div class="font-bold uppercase mb-1 text-[11pt]">E. Catatan Wali Kelas</div>
-                      <div class="border border-black p-2 min-h-[64px] text-[11pt] text-justify leading-snug"
-                           x-text="raporItem.dataWali?.catatan_wali || '-'"></div>
+
+                    <!-- FOOTER HALAMAN 2 -->
+                    <div class="print-footer mt-4 pt-1.5 border-t border-slate-400 flex items-center justify-between text-[10pt] text-slate-700">
+                      <div x-text="getRaporFooterLeft()"></div>
+                      <div x-text="getRaporFooterRight(raporItem) + ' • Hal. 2'"></div>
                     </div>
                   </div>
 
-                  <template x-if="raporItem.dataWali?.status_naik && raporItem.dataWali.status_naik !== '-'">
-                    <div class="print-section-gap print-keep-together border border-black p-2 mb-3 text-[11pt]">
-                      <span class="font-bold">Keputusan:</span> Berdasarkan pencapaian seluruh kompetensi, murid dinyatakan:
-                      <span class="font-bold uppercase" x-text="raporItem.dataWali.status_naik"></span>
+                  <!-- ========================================================= -->
+                  <!-- HALAMAN 3 : TABEL C, D, E & TANDA TANGAN                  -->
+                  <!-- ========================================================= -->
+                  <div class="rapor-subpage rapor-page-break bg-white text-black p-8 rounded-2xl border border-slate-200 shadow-sm relative">
+                    
+                    <!-- Indikator Halaman (Hanya Tampil di Layar / Pratinjau) -->
+                    <div class="no-print mb-3 pb-2 border-b border-dashed border-slate-300 flex items-center justify-between text-[11px] font-bold text-emerald-800">
+                      <span><i class="fa-regular fa-file-lines mr-1.5"></i> HALAMAN 3 DARI 3 — TABEL C, D, E &amp; TANDA TANGAN</span>
+                      <span class="uppercase" x-text="raporItem.siswa.nama_siswa"></span>
                     </div>
-                  </template>
 
-                  <!-- TANDA TANGAN -->
-                  <div class="print-keep-together grid grid-cols-3 gap-3 text-center text-[11pt] mt-4">
-                    <div>
-                      <div>Mengetahui,</div>
-                      <div>Orang Tua / Wali</div>
-                      <div class="print-ttd-space h-14"></div>
-                      <div class="font-bold underline">(........................................)</div>
-                    </div>
-                    <div>
-                      <div>&nbsp;</div>
-                      <div>Wali Kelas <span x-text="getKelasOnlyName(raporItem.siswa.id_kelas)"></span></div>
-                      <div class="print-ttd-space h-14"></div>
-                      <div class="font-bold underline" x-text="getWaliKelasName(raporItem.siswa.id_kelas)"></div>
-                      <div class="text-[11pt]" x-text="'NIP/NIK. ' + getWaliKelasNip(raporItem.siswa.id_kelas)"></div>
-                    </div>
-                    <div>
-                      <div x-text="(master.settings.tempat_cetak || 'Tirtamulya') + ', ' + formatTanggalIndo(master.settings.tanggal_rapor)"></div>
-                      <div>Kepala Sekolah</div>
-                      <div class="print-ttd-space h-14"></div>
-                      <div class="font-bold underline" x-text="master.settings.kepala_sekolah || '-'"></div>
-                      <div class="text-[11pt]" x-text="'NIP. ' + (master.settings.nip_kepsek || '-')"></div>
-                    </div>
-                  </div>
+                    <div class="flex-1">
+                      <!-- C. EKSTRAKURIKULER -->
+                      <div class="print-keep-together">
+                        <div class="font-bold uppercase mb-1 text-[11pt]">C. Ekstrakurikuler</div>
+                        <table class="print-table print-section-gap w-full border-collapse border border-black mb-4 text-[11pt]">
+                          <thead>
+                            <tr class="bg-slate-100 font-bold text-center">
+                              <th class="border border-black px-2 py-1.5 w-8">No</th>
+                              <th class="border border-black px-2 py-1.5 w-48">Kegiatan Ekstrakurikuler</th>
+                              <th class="border border-black px-2 py-1.5 w-24">Predikat</th>
+                              <th class="border border-black px-2 py-1.5">Keterangan</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <template x-for="(eks, idx) in getRaporEkskulList(raporItem)" :key="idx">
+                              <tr>
+                                <td class="border border-black px-2 py-1.5 text-center" x-text="idx + 1"></td>
+                                <td class="border border-black px-2 py-1.5 font-medium" x-text="eks.nama"></td>
+                                <td class="border border-black px-2 py-1.5 text-center font-semibold" x-text="eks.predikat"></td>
+                                <td class="border border-black px-2 py-1.5" x-text="eks.keterangan"></td>
+                              </tr>
+                            </template>
+                          </tbody>
+                        </table>
+                      </div>
 
-                  <!-- FOOTER TUNGGAL DI AKHIR RAPOR MURID -->
-                  <div class="print-footer print-keep-together mt-4 pt-1.5 border-t border-slate-400 flex items-center justify-between text-[10pt] text-slate-700">
-                    <div x-text="getRaporFooterLeft()"></div>
-                    <div x-text="getRaporFooterRight(raporItem)"></div>
+                      <!-- PRESTASI EKSTRAKURIKULER (JIKA ADA) -->
+                      <template x-if="getRaporPrestasiEkskulList(raporItem).length > 0">
+                        <div class="print-section-gap print-keep-together mb-4">
+                          <div class="font-bold uppercase mb-1 text-[11pt]">Prestasi Ekstrakurikuler</div>
+                          <table class="print-table w-full border-collapse border border-black text-[11pt]">
+                            <thead>
+                              <tr class="bg-slate-100 font-bold text-center">
+                                <th class="border border-black px-2 py-1.5 w-8">No</th>
+                                <th class="border border-black px-2 py-1.5 w-48">Jenis Kegiatan</th>
+                                <th class="border border-black px-2 py-1.5">Keterangan Prestasi</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <template x-for="(pr, idx) in getRaporPrestasiEkskulList(raporItem)" :key="idx">
+                                <tr>
+                                  <td class="border border-black px-2 py-1.5 text-center" x-text="idx + 1"></td>
+                                  <td class="border border-black px-2 py-1.5 font-medium" x-text="pr.nama"></td>
+                                  <td class="border border-black px-2 py-1.5" x-text="pr.prestasi"></td>
+                                </tr>
+                              </template>
+                            </tbody>
+                          </table>
+                        </div>
+                      </template>
+
+                      <!-- D. KETIDAKHADIRAN & E. CATATAN WALI KELAS -->
+                      <div class="print-section-gap print-keep-together grid grid-cols-12 gap-3 mb-4">
+                        <div class="col-span-5">
+                          <div class="font-bold uppercase mb-1 text-[11pt]">D. Ketidakhadiran</div>
+                          <table class="print-table w-full border-collapse border border-black text-[11pt]">
+                            <tr>
+                              <td class="border border-black px-2 py-1.5">Sakit</td>
+                              <td class="border border-black px-2 py-1.5 text-center font-semibold" x-text="(raporItem.dataWali?.sakit || 0) + ' hari'"></td>
+                            </tr>
+                            <tr>
+                              <td class="border border-black px-2 py-1.5">Izin</td>
+                              <td class="border border-black px-2 py-1.5 text-center font-semibold" x-text="(raporItem.dataWali?.izin || 0) + ' hari'"></td>
+                            </tr>
+                            <tr>
+                              <td class="border border-black px-2 py-1.5">Tanpa Keterangan</td>
+                              <td class="border border-black px-2 py-1.5 text-center font-semibold" x-text="(raporItem.dataWali?.alpa || 0) + ' hari'"></td>
+                            </tr>
+                          </table>
+                        </div>
+                        <div class="col-span-7">
+                          <div class="font-bold uppercase mb-1 text-[11pt]">E. Catatan Wali Kelas</div>
+                          <div class="border border-black p-2.5 min-h-[82px] text-[11pt] text-justify leading-snug"
+                               x-text="raporItem.dataWali?.catatan_wali || '-'"></div>
+                        </div>
+                      </div>
+
+                      <!-- KEPUTUSAN KENAIKAN / KELULUSAN (JIKA SEMESTER GENAP) -->
+                      <template x-if="raporItem.dataWali?.status_naik && raporItem.dataWali.status_naik !== '-'">
+                        <div class="print-section-gap print-keep-together border border-black p-2.5 mb-4 text-[11pt]">
+                          <span class="font-bold">Keputusan:</span> Berdasarkan pencapaian seluruh kompetensi, murid dinyatakan:
+                          <span class="font-bold uppercase" x-text="raporItem.dataWali.status_naik"></span>
+                        </div>
+                      </template>
+
+                      <!-- BLOK TANDA TANGAN -->
+                      <div class="print-keep-together grid grid-cols-3 gap-3 text-center text-[11pt] mt-8">
+                        <div>
+                          <div>Mengetahui,</div>
+                          <div>Orang Tua / Wali</div>
+                          <div class="print-ttd-space h-16"></div>
+                          <div class="font-bold underline">(........................................)</div>
+                        </div>
+                        <div>
+                          <div>&nbsp;</div>
+                          <div>Wali Kelas <span x-text="getKelasOnlyName(raporItem.siswa.id_kelas)"></span></div>
+                          <div class="print-ttd-space h-16"></div>
+                          <div class="font-bold underline" x-text="getWaliKelasName(raporItem.siswa.id_kelas)"></div>
+                          <div class="text-[11pt]" x-text="'NIP/NIK. ' + getWaliKelasNip(raporItem.siswa.id_kelas)"></div>
+                        </div>
+                        <div>
+                          <div x-text="(master.settings.tempat_cetak || 'Tirtamulya') + ', ' + formatTanggalIndo(master.settings.tanggal_rapor)"></div>
+                          <div>Kepala Sekolah</div>
+                          <div class="print-ttd-space h-16"></div>
+                          <div class="font-bold underline" x-text="master.settings.kepala_sekolah || '-'"></div>
+                          <div class="text-[11pt]" x-text="'NIP. ' + (master.settings.nip_kepsek || '-')"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- FOOTER HALAMAN 3 -->
+                    <div class="print-footer mt-4 pt-1.5 border-t border-slate-400 flex items-center justify-between text-[10pt] text-slate-700">
+                      <div x-text="getRaporFooterLeft()"></div>
+                      <div x-text="getRaporFooterRight(raporItem) + ' • Hal. 3'"></div>
+                    </div>
                   </div>
 
                 </div>
@@ -1287,7 +1456,7 @@
         </div>
 
         <!-- =============================================================== -->
-        <!-- TAB BARU: UNDUH LEGGER NILAI RAPOR (PER KELAS & SEMUA KELAS)    -->
+          <!-- TAB BARU: UNDUH LEGGER NILAI RAPOR (PER KELAS & SEMUA KELAS)    -->
         <!-- =============================================================== -->
         <div x-show="activeMenu === 'legger_rapor'" x-cloak class="space-y-4">
           <div class="bg-white dark:bg-slate-900/90 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
@@ -1423,6 +1592,585 @@
               </table>
             </div>
           </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- TAB BARU: SAMPUL & IDENTITAS RAPOR (DAPODIK 21 POIN • 3 HAL)    -->
+        <!-- =============================================================== -->
+        <div x-show="activeMenu === 'sampul_rapor'" x-cloak class="space-y-5">
+
+          <!-- HEADER MODUL & SUB-TAB NAVIGASI -->
+          <div class="bg-white dark:bg-slate-900/90 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                  <i class="fa-solid fa-id-card-clip text-purple-600 dark:text-purple-400"></i> Sampul &amp; Identitas Peserta Didik Rapor
+                </h2>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-700">
+                  3 Halaman F4 / Murid
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Import Excel Dapodik (<code class="font-mono">daftar_pd...xlsx</code>), kelola 21 poin identitas siswa, dan cetak Sampul 1, Sampul 2, serta Lembar Identitas.
+              </p>
+            </div>
+
+            <div class="inline-flex bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs self-start lg:self-auto">
+              <button type="button" @click="sampulSubTab = 'siswa'"
+                      :class="sampulSubTab === 'siswa' ? 'bg-purple-700 dark:bg-purple-500 text-white dark:text-slate-950 font-bold shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:dark:text-white font-medium'"
+                      class="px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
+                <i class="fa-solid fa-users"></i>
+                <span>Data Murid</span>
+                <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-black/15 dark:bg-white/15" x-text="sampulSiswaList.length"></span>
+              </button>
+
+              <button type="button" @click="sampulSubTab = 'preview'; updateSampulPrintTarget()"
+                      :class="sampulSubTab === 'preview' ? 'bg-purple-700 dark:bg-purple-500 text-white dark:text-slate-950 font-bold shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:dark:text-white font-medium'"
+                      class="px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
+                <i class="fa-solid fa-print"></i>
+                <span>Pratinjau &amp; Cetak</span>
+              </button>
+
+              <button type="button" @click="sampulSubTab = 'sekolah'"
+                      :class="sampulSubTab === 'sekolah' ? 'bg-purple-700 dark:bg-purple-500 text-white dark:text-slate-950 font-bold shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:dark:text-white font-medium'"
+                      class="px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
+                <i class="fa-solid fa-school"></i>
+                <span>Identitas Sampul</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 1: DATA MURID & IMPORT EXCEL DAPODIK -->
+          <div x-show="sampulSubTab === 'siswa'" class="space-y-5 no-print">
+            <div class="bg-white dark:bg-slate-900/90 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="space-y-1 max-w-2xl">
+                  <div class="text-xs font-bold text-purple-700 dark:text-purple-400">
+                    <i class="fa-solid fa-file-excel mr-1"></i> Import Otomatis File Dapodik (daftar_pd...xlsx)
+                  </div>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Unggah file <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">daftar_pd-SD IT AL-IQRA.xlsx</code>. Seluruh 21 poin identitas siswa, orang tua, wali, dan rombel dipetakan otomatis dan disimpan lokal di browser.
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <button type="button" @click="downloadSampulExcelTemplate()"
+                          class="bg-blue-700 hover:bg-blue-800 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 font-bold px-3.5 py-2.5 rounded-xl text-xs shadow flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-file-arrow-down"></i>
+                    <span>Unduh Template Excel</span>
+                  </button>
+
+                  <label class="cursor-pointer bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 font-bold px-4 py-2.5 rounded-xl text-xs shadow flex items-center gap-2 transition">
+                    <i class="fa-solid fa-upload"></i>
+                    <span>Upload Excel Dapodik (.xlsx)</span>
+                    <input type="file" accept=".xlsx,.xls" @change="handleSampulExcelUpload($event)" class="hidden">
+                  </label>
+
+                  <button type="button" @click="exportSampulBackupJson()" x-show="sampulSiswaList.length > 0"
+                          class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-semibold px-3.5 py-2.5 rounded-xl text-xs flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Backup JSON</span>
+                  </button>
+
+                  <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-semibold px-3.5 py-2.5 rounded-xl text-xs flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>Restore JSON</span>
+                    <input type="file" accept=".json" @change="importSampulBackupJson($event)" class="hidden">
+                  </label>
+                </div>
+              </div>
+
+              <div x-show="sampulSiswaList.length > 0" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+                <div class="bg-slate-50 dark:bg-slate-950/70 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800">
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">Total Peserta Didik</div>
+                  <div class="text-lg font-extrabold text-purple-700 dark:text-purple-300 mt-0.5 tabular-nums" x-text="sampulSiswaList.length + ' Murid'"></div>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-950/70 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800">
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">Jumlah Rombel / Kelas</div>
+                  <div class="text-lg font-extrabold text-blue-700 dark:text-cyan-300 mt-0.5 tabular-nums" x-text="uniqueSampulRombels().length + ' Kelas'"></div>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-950/70 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800">
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">Laki-laki / Perempuan</div>
+                  <div class="text-sm font-extrabold text-slate-800 dark:text-slate-200 mt-1 tabular-nums"
+                       x-text="sampulSiswaList.filter(s => s.jk === 'Laki-laki').length + ' L  •  ' + sampulSiswaList.filter(s => s.jk === 'Perempuan').length + ' P'"></div>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-950/70 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+                  <div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Penyimpanan Lokal</div>
+                    <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">Siap Offline</div>
+                  </div>
+                  <button type="button" @click="askClearSampulData()" title="Hapus Semua Data Sampul"
+                          class="w-8 h-8 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/70 text-rose-600 dark:text-rose-400 flex items-center justify-center transition">
+                    <i class="fa-solid fa-trash-can text-xs"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TABEL PESERTA DIDIK -->
+            <div x-show="sampulSiswaList.length > 0" class="bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs overflow-hidden">
+              <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input type="text" x-model="sampulSearchQuery" placeholder="Cari nama murid, NISN, atau NIPD..."
+                           class="pl-8 pr-3.5 py-2 text-xs border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl w-64 focus:ring-2 focus:ring-purple-600 dark:focus:ring-purple-500/50 focus:outline-none">
+                  </div>
+
+                  <select x-model="sampulFilterRombel"
+                          class="text-xs border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2 font-semibold">
+                    <option value="ALL">Semua Kelas / Rombel</option>
+                    <template x-for="r in uniqueSampulRombels()" :key="r">
+                      <option :value="r" x-text="r"></option>
+                    </template>
+                  </select>
+                </div>
+
+                <button type="button" @click="openSampulBatchByFilter()"
+                        class="bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 font-bold px-4 py-2 rounded-xl text-xs shadow flex items-center gap-2 transition">
+                  <i class="fa-solid fa-layer-group"></i>
+                  <span x-text="sampulFilterRombel === 'ALL' ? 'Cetak Massal Semua (' + filteredSampulSiswa().length + ' Murid)' : 'Cetak Massal ' + sampulFilterRombel + ' (' + filteredSampulSiswa().length + ' Murid)'"></span>
+                </button>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left">
+                  <thead class="bg-blue-900 dark:bg-slate-950 text-white dark:text-cyan-300 uppercase dark:border-b dark:border-slate-800">
+                    <tr>
+                      <th class="px-4 py-3 w-12 text-center">No</th>
+                      <th class="px-4 py-3">Nama Peserta Didik</th>
+                      <th class="px-4 py-3">NIS / NISN</th>
+                      <th class="px-4 py-3">Kelas</th>
+                      <th class="px-4 py-3">Tempat, Tanggal Lahir</th>
+                      <th class="px-4 py-3">Nama Ayah / Ibu</th>
+                      <th class="px-4 py-3 text-center w-40">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                    <template x-for="(s, idx) in filteredSampulSiswa()" :key="s.id">
+                      <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                        <td class="px-4 py-2.5 text-center text-slate-500 font-medium" x-text="idx + 1"></td>
+                        <td class="px-4 py-2.5">
+                          <div class="font-bold text-slate-800 dark:text-white uppercase" x-text="s.nama"></div>
+                          <div class="text-[11px] text-slate-400" x-text="s.jk + ' • NIK: ' + (s.nik || '-')"></div>
+                        </td>
+                        <td class="px-4 py-2.5 font-mono text-slate-600 dark:text-slate-300" x-text="(s.nipd || '-') + ' / ' + (s.nisn || '-')"></td>
+                        <td class="px-4 py-2.5">
+                          <span class="px-2 py-0.5 rounded-lg bg-purple-50 dark:bg-purple-950/70 text-purple-800 dark:text-purple-300 font-bold border border-purple-200 dark:border-purple-500/30" x-text="s.rombel || '-'"></span>
+                        </td>
+                        <td class="px-4 py-2.5 text-slate-600 dark:text-slate-300" x-text="(s.tempat_lahir || '-') + ', ' + (s.tanggal_lahir || '-')"></td>
+                        <td class="px-4 py-2.5 text-slate-600 dark:text-slate-300">
+                          <div x-text="'Ayah: ' + (s.nama_ayah || '-')"></div>
+                          <div class="text-[11px] text-slate-400" x-text="'Ibu: ' + (s.nama_ibu || '-')"></div>
+                        </td>
+                        <td class="px-4 py-2.5 text-center">
+                          <div class="inline-flex items-center gap-1.5">
+                            <button type="button" @click="openSampulEditModal(s)" title="Edit 21 Poin Identitas"
+                                    class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold transition">
+                              <i class="fa-solid fa-pen-to-square"></i> Edit
+                            </button>
+                            <button type="button" @click="openSampulSinglePrint(s)" title="Pratinjau & Cetak 3 Halaman"
+                                    class="px-2.5 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 dark:bg-purple-500 dark:hover:bg-purple-400 text-white dark:text-slate-950 font-bold shadow-xs transition">
+                              <i class="fa-solid fa-print mr-1"></i> Cetak
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    </template>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- EMPTY STATE -->
+            <div x-show="sampulSiswaList.length === 0" class="bg-white dark:bg-slate-900/90 rounded-2xl p-10 border-2 border-dashed border-slate-300 dark:border-slate-700 text-center space-y-3">
+              <div class="w-14 h-14 rounded-2xl bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-400 flex items-center justify-center text-2xl mx-auto">
+                <i class="fa-solid fa-file-arrow-up"></i>
+              </div>
+              <div class="max-w-md mx-auto space-y-1">
+                <h3 class="text-sm font-bold text-slate-800 dark:text-white">Belum Ada Data Excel Dapodik yang Diunggah</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Klik tombol <strong>Upload Excel Dapodik (.xlsx)</strong> di atas dan pilih file <code class="font-mono font-semibold">daftar_pd-SD IT AL-IQRA.xlsx</code> untuk membuat Sampul Depan (Hal. 1 &amp; 2) dan Lembar Identitas (Hal. 3).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 2: PRATINJAU & CETAK 3 HALAMAN F4 -->
+          <div x-show="sampulSubTab === 'preview'" class="space-y-5">
+            <div class="bg-white dark:bg-slate-900/90 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-xs space-y-3 no-print">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-3">
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Mode Cetak Sampul</label>
+                    <div class="inline-flex bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
+                      <button type="button" @click="sampulPrintMode = 'single'; updateSampulPrintTarget()"
+                              :class="sampulPrintMode === 'single' ? 'bg-purple-700 dark:bg-purple-500 text-white dark:text-slate-950 font-bold' : 'text-slate-600 dark:text-slate-400'"
+                              class="px-3 py-1.5 rounded-lg transition">
+                        1. Satuan Murid (3 Hal)
+                      </button>
+                      <button type="button" @click="sampulPrintMode = 'batch'; updateSampulPrintTarget()"
+                              :class="sampulPrintMode === 'batch' ? 'bg-purple-700 dark:bg-purple-500 text-white dark:text-slate-950 font-bold' : 'text-slate-600 dark:text-slate-400'"
+                              class="px-3 py-1.5 rounded-lg transition">
+                        2. Massal Per Kelas
+                      </button>
+                    </div>
+                  </div>
+
+                  <div x-show="sampulPrintMode === 'single'" class="min-w-[250px]">
+                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Pilih Peserta Didik</label>
+                    <select x-model="sampulSelectedSiswaId" @change="updateSampulPrintTarget()"
+                            class="w-full text-xs border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3.5 py-2 font-semibold">
+                      <option value="">-- Pilih Nama Peserta Didik --</option>
+                      <template x-for="s in sampulSiswaList" :key="s.id">
+                        <option :value="s.id" x-text="'[' + (s.rombel || '-') + '] ' + s.nama"></option>
+                      </template>
+                    </select>
+                  </div>
+
+                  <div x-show="sampulPrintMode === 'batch'" class="min-w-[220px]">
+                    <label class="block text-[11px] font-bold uppercase text-slate-400 mb-1">Pilih Kelas / Rombel</label>
+                    <select x-model="sampulPrintRombel" @change="updateSampulPrintTarget()"
+                            class="w-full text-xs border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3.5 py-2 font-semibold">
+                      <option value="ALL">Semua Kelas (<span x-text="sampulSiswaList.length"></span> Murid)</option>
+                      <template x-for="r in uniqueSampulRombels()" :key="r">
+                        <option :value="r" x-text="r"></option>
+                      </template>
+                    </select>
+                  </div>
+                </div>
+
+                <button type="button" @click="triggerSampulPrint()" :disabled="sampulPrintTargetList.length === 0"
+                        :class="sampulPrintTargetList.length === 0 ? 'opacity-50 cursor-not-allowed' : 'hover:bg-amber-700 dark:hover:bg-amber-400'"
+                        class="bg-amber-600 dark:bg-amber-500 text-white dark:text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs shadow flex items-center gap-2 transition self-end lg:self-center">
+                  <i class="fa-solid fa-print text-sm"></i>
+                  <span x-text="'Cetak / Simpan PDF (' + (sampulPrintTargetList.length * 3) + ' Halaman F4)'"></span>
+                </button>
+              </div>
+
+              <div x-show="sampulPrintTargetList.length > 0" class="bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-500/30 rounded-xl px-3.5 py-2 text-xs text-purple-900 dark:text-purple-200">
+                <i class="fa-solid fa-circle-info mr-1.5"></i>
+                Siap dicetak: <strong x-text="sampulPrintTargetList.length"></strong> peserta didik (<strong x-text="sampulPrintTargetList.length * 3"></strong> halaman ukuran F4 / Folio: Sampul 1, Sampul 2, dan Identitas Peserta Didik).
+              </div>
+            </div>
+
+            <!-- AREA CETAK SAMPUL & IDENTITAS (3 HALAMAN PER MURID) -->
+            <div x-show="sampulPrintTargetList.length > 0" id="print-area" class="space-y-10">
+              <template x-for="(murid, mIdx) in sampulPrintTargetList" :key="murid.id">
+                <div class="sampul-doc-font space-y-10">
+
+                  <!-- HALAMAN 1: SAMPUL DEPAN 1 -->
+                  <div :class="mIdx > 0 ? 'rapor-page-break' : ''" class="f4-sampul-page">
+                    <div class="no-print absolute top-3 right-4 text-[10px] font-sans font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-300">
+                      Halaman 1/3 • Sampul Sekolah (<span x-text="murid.nama"></span>)
+                    </div>
+
+                    <div class="text-center pt-4 space-y-6">
+                      <div class="pt-4 pb-2 flex justify-center">
+                        <div class="w-44 h-44 flex items-center justify-center">
+                          <img :src="getTutWuriLogoUrl()"
+                               referrerpolicy="no-referrer"
+                               alt="Logo Tut Wuri Handayani"
+                               onerror="handleTutWuriImgError(this)"
+                               class="w-full h-full object-contain">
+                          <svg style="display:none;" viewBox="0 0 500 500" class="w-full h-full">
+                            <defs>
+                              <path id="erdaTutwuriArc1" d="M 68,185 Q 250,48 432,185" fill="none" />
+                            </defs>
+                            <path d="M 250,14 C 288,36 426,128 476,178 C 464,252 418,396 388,452 C 324,474 176,474 112,452 C 82,396 36,252 24,178 C 74,128 212,36 250,14 Z"
+                                  fill="#1b80c4" stroke="#111827" stroke-width="5" stroke-linejoin="round" />
+                            <text fill="#111827" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="900" letter-spacing="2.2">
+                              <textPath href="#erdaTutwuriArc1" startOffset="50%" text-anchor="middle">TUT WURI HANDAYANI</textPath>
+                            </text>
+                            <g fill="#ffffff" stroke="#111827" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+                              <path d="M 218,225 L 182,135 Q 194,126 212,132 L 232,220 Z" />
+                              <path d="M 230,220 L 210,112 Q 225,104 238,112 L 244,218 Z" />
+                              <path d="M 240,218 L 236,102 Q 250,86 264,102 L 260,218 Z" />
+                              <path d="M 256,218 L 262,112 Q 275,104 290,112 L 270,220 Z" />
+                              <path d="M 268,220 L 288,132 Q 306,126 318,135 L 282,225 Z" />
+                            </g>
+                            <g fill="#ffffff" stroke="#111827" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+                              <path d="M 244,358 C 194,352 138,342 96,314 C 62,288 64,230 92,188 C 88,226 100,256 122,262 C 118,236 130,214 152,208 C 168,204 182,220 186,246 C 190,276 210,296 244,302 Z" />
+                              <path d="M 256,358 C 306,352 362,342 404,314 C 438,288 436,230 408,188 C 412,226 400,256 378,262 C 382,236 370,214 348,208 C 332,204 318,220 314,246 C 310,276 290,296 256,302 Z" />
+                            </g>
+                            <circle cx="250" cy="285" r="54" fill="#ffffff" stroke="#111827" stroke-width="5.5" />
+                            <path d="M 250,178 C 266,196 270,214 250,230 C 230,214 234,196 250,178 Z" fill="#ffffff" stroke="#111827" stroke-width="5.5" stroke-linejoin="round" />
+                            <path d="M 250,228 C 284,254 294,296 274,332 L 250,368 L 226,332 C 206,296 216,254 250,228 Z" fill="#ffffff" stroke="#111827" stroke-width="5.5" stroke-linejoin="round" />
+                            <path d="M 250,236 C 272,262 282,292 268,318 C 260,330 240,330 232,318 C 218,292 228,262 250,236 Z" fill="#f59e0b" stroke="#111827" stroke-width="5" stroke-linejoin="round" />
+                            <path d="M 252,258 C 244,278 258,294 248,314" fill="none" stroke="#111827" stroke-width="4.5" stroke-linecap="round" />
+                            <path d="M 250,332 C 258,342 260,352 250,356 C 240,352 242,342 250,332 Z" fill="#ffffff" stroke="#111827" stroke-width="4.5" />
+                            <g fill="#ffffff" stroke="#111827" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+                              <path d="M 134,378 Q 194,364 250,384 L 250,404 Q 194,384 134,398 Z" />
+                              <path d="M 366,378 Q 306,364 250,384 L 250,404 Q 306,384 366,398 Z" />
+                              <path d="M 126,398 Q 192,384 250,404 Q 308,384 374,398 L 368,412 Q 308,398 250,416 Q 192,398 132,412 Z" />
+                            </g>
+                          </svg>
+                        </div>
+                      </div>
+
+                      <div class="space-y-1.5 pt-2">
+                        <div class="text-[18pt] font-bold tracking-wide uppercase leading-snug">LAPORAN</div>
+                        <div class="text-[18pt] font-bold tracking-wide uppercase leading-snug">HASIL BELAJAR PESERTA DIDIK</div>
+                        <div class="text-[18pt] font-bold tracking-wide uppercase leading-snug">SEKOLAH DASAR</div>
+                        <div class="text-[18pt] font-bold tracking-wide uppercase leading-snug">(SD)</div>
+                      </div>
+                    </div>
+
+                    <div class="w-full max-w-[155mm] mx-auto my-auto pb-10">
+                      <table class="w-full text-[13pt] leading-relaxed">
+                        <tbody>
+                          <tr><td class="w-44 py-2 align-top">Nama Sekolah</td><td class="w-6 py-2 align-top">:</td><td class="py-2 font-bold uppercase" x-text="sampulSekolah.nama_sekolah"></td></tr>
+                          <tr><td class="py-2 align-top">NPSN</td><td class="py-2 align-top">:</td><td class="py-2" x-text="sampulSekolah.npsn"></td></tr>
+                          <tr><td class="py-2 align-top">Alamat</td><td class="py-2 align-top">:</td><td class="py-2" x-text="sampulSekolah.alamat"></td></tr>
+                          <tr><td class="py-2 align-top">Email</td><td class="py-2 align-top">:</td><td class="py-2" x-text="sampulSekolah.email"></td></tr>
+                          <tr><td class="py-2 align-top">Kode Pos</td><td class="py-2 align-top">:</td><td class="py-2" x-text="sampulSekolah.kode_pos"></td></tr>
+                          <tr><td class="py-2 align-top">Kelurahan</td><td class="py-2 align-top">:</td><td class="py-2" x-text="sampulSekolah.kelurahan"></td></tr>
+                          <tr><td class="py-2 align-top">Kecamatan</td><td class="py-2 align-top">:</td><td class="py-2" x-text="sampulSekolah.kecamatan"></td></tr>
+                          <tr><td class="py-2 align-top">Kota</td><td class="py-2 align-top">:</td><td class="py-2" x-text="sampulSekolah.kabupaten"></td></tr>
+                          <tr><td class="py-2 align-top">Provinsi</td><td class="py-2 align-top">:</td><td class="py-2" x-text="sampulSekolah.provinsi"></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <!-- HALAMAN 2: SAMPUL DEPAN 2 -->
+                  <div class="f4-sampul-page rapor-page-break">
+                    <div class="no-print absolute top-3 right-4 text-[10px] font-sans font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-300">
+                      Halaman 2/3 • Sampul Nama (<span x-text="murid.nama"></span>)
+                    </div>
+
+                    <div class="text-center pt-4 space-y-5">
+                      <div class="pt-2 pb-1 flex justify-center">
+                        <div class="w-40 h-40 flex items-center justify-center">
+                          <img :src="getTutWuriLogoUrl()"
+                               referrerpolicy="no-referrer"
+                               alt="Logo Tut Wuri Handayani"
+                               onerror="handleTutWuriImgError(this)"
+                               class="w-full h-full object-contain">
+                          <svg style="display:none;" viewBox="0 0 500 500" class="w-full h-full">
+                            <defs>
+                              <path id="erdaTutwuriArc2" d="M 68,185 Q 250,48 432,185" fill="none" />
+                            </defs>
+                            <path d="M 250,14 C 288,36 426,128 476,178 C 464,252 418,396 388,452 C 324,474 176,474 112,452 C 82,396 36,252 24,178 C 74,128 212,36 250,14 Z"
+                                  fill="#1b80c4" stroke="#111827" stroke-width="5" stroke-linejoin="round" />
+                            <text fill="#111827" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="900" letter-spacing="2.2">
+                              <textPath href="#erdaTutwuriArc2" startOffset="50%" text-anchor="middle">TUT WURI HANDAYANI</textPath>
+                            </text>
+                            <g fill="#ffffff" stroke="#111827" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+                              <path d="M 218,225 L 182,135 Q 194,126 212,132 L 232,220 Z" />
+                              <path d="M 230,220 L 210,112 Q 225,104 238,112 L 244,218 Z" />
+                              <path d="M 240,218 L 236,102 Q 250,86 264,102 L 260,218 Z" />
+                              <path d="M 256,218 L 262,112 Q 275,104 290,112 L 270,220 Z" />
+                              <path d="M 268,220 L 288,132 Q 306,126 318,135 L 282,225 Z" />
+                            </g>
+                            <g fill="#ffffff" stroke="#111827" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+                              <path d="M 244,358 C 194,352 138,342 96,314 C 62,288 64,230 92,188 C 88,226 100,256 122,262 C 118,236 130,214 152,208 C 168,204 182,220 186,246 C 190,276 210,296 244,302 Z" />
+                              <path d="M 256,358 C 306,352 362,342 404,314 C 438,288 436,230 408,188 C 412,226 400,256 378,262 C 382,236 370,214 348,208 C 332,204 318,220 314,246 C 310,276 290,296 256,302 Z" />
+                            </g>
+                            <circle cx="250" cy="285" r="54" fill="#ffffff" stroke="#111827" stroke-width="5.5" />
+                            <path d="M 250,178 C 266,196 270,214 250,230 C 230,214 234,196 250,178 Z" fill="#ffffff" stroke="#111827" stroke-width="5.5" stroke-linejoin="round" />
+                            <path d="M 250,228 C 284,254 294,296 274,332 L 250,368 L 226,332 C 206,296 216,254 250,228 Z" fill="#ffffff" stroke="#111827" stroke-width="5.5" stroke-linejoin="round" />
+                            <path d="M 250,236 C 272,262 282,292 268,318 C 260,330 240,330 232,318 C 218,292 228,262 250,236 Z" fill="#f59e0b" stroke="#111827" stroke-width="5" stroke-linejoin="round" />
+                            <path d="M 252,258 C 244,278 258,294 248,314" fill="none" stroke="#111827" stroke-width="4.5" stroke-linecap="round" />
+                            <path d="M 250,332 C 258,342 260,352 250,356 C 240,352 242,342 250,332 Z" fill="#ffffff" stroke="#111827" stroke-width="4.5" />
+                            <g fill="#ffffff" stroke="#111827" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+                              <path d="M 134,378 Q 194,364 250,384 L 250,404 Q 194,384 134,398 Z" />
+                              <path d="M 366,378 Q 306,364 250,384 L 250,404 Q 306,384 366,398 Z" />
+                              <path d="M 126,398 Q 192,384 250,404 Q 308,384 374,398 L 368,412 Q 308,398 250,416 Q 192,398 132,412 Z" />
+                            </g>
+                          </svg>
+                        </div>
+                      </div>
+
+                      <div class="space-y-1">
+                        <div class="text-[16pt] font-bold tracking-wide uppercase leading-snug">LAPORAN</div>
+                        <div class="text-[16pt] font-bold tracking-wide uppercase leading-snug">HASIL CAPAIAN KOMPETENSI PESERTA DIDIK</div>
+                        <div class="text-[16pt] font-bold tracking-wide uppercase leading-snug">SEKOLAH DASAR</div>
+                        <div class="text-[16pt] font-bold tracking-wide uppercase leading-snug">(SD)</div>
+                      </div>
+
+                      <div class="pt-3 space-y-1 text-[13pt] leading-snug">
+                        <div class="font-bold uppercase" x-text="sampulSekolah.nama_sekolah"></div>
+                        <div>Kp. Tangkil 001/002</div>
+                        <div x-text="'Desa ' + (sampulSekolah.kelurahan || 'Citarik') + ' Kecamatan ' + (sampulSekolah.kecamatan || 'Tirtamulya')"></div>
+                        <div x-text="'Kabupaten ' + (sampulSekolah.kabupaten || 'Karawang')"></div>
+                      </div>
+                    </div>
+
+                    <div class="w-full max-w-[145mm] mx-auto my-auto space-y-5 text-center py-4">
+                      <div class="space-y-1.5">
+                        <div class="text-[12pt] font-semibold">Nama Peserta Didik</div>
+                        <div class="border-[1.5px] border-black py-3 px-5 min-h-[48px] flex items-center justify-center">
+                          <span class="text-[14pt] font-bold uppercase tracking-wide" x-text="murid.nama || '-'"></span>
+                        </div>
+                      </div>
+
+                      <div class="space-y-1.5">
+                        <div class="text-[12pt] font-semibold">NISN/NIS</div>
+                        <div class="border-[1.5px] border-black py-2.5 px-5 min-h-[44px] flex items-center justify-center">
+                          <span class="text-[13pt] font-bold tracking-wider" x-text="(murid.nisn || '-') + '/' + (murid.nipd || '-')"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="text-center pb-4 pt-2 space-y-1">
+                      <div class="text-[13pt] font-bold uppercase tracking-wide">KEMENTRIAN PENDIDIKAN DAN KEBUDAYAAN</div>
+                      <div class="text-[13pt] font-bold uppercase tracking-wide">REPUBLIK INDONESIA</div>
+                    </div>
+                  </div>
+
+                  <!-- HALAMAN 3: IDENTITAS PESERTA DIDIK (21 POIN + FOTO + TTD) -->
+                  <div class="f4-sampul-page rapor-page-break !justify-start">
+                    <div class="no-print absolute top-3 right-4 text-[10px] font-sans font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-300">
+                      Halaman 3/3 • Identitas Peserta Didik (<span x-text="murid.nama"></span>)
+                    </div>
+
+                    <div>
+                      <div class="text-center pt-1 pb-3">
+                        <h2 class="text-[14pt] font-bold uppercase tracking-wider">IDENTITAS PESERTA DIDIK</h2>
+                      </div>
+
+                      <table class="w-full text-[11pt] leading-[1.32]">
+                        <tbody>
+                          <tr><td class="w-7 align-top py-0.5">1.</td><td class="w-56 align-top py-0.5">Nama Lengkap</td><td class="w-4 align-top py-0.5">:</td><td class="align-top py-0.5 font-bold uppercase" x-text="murid.nama || '-'"></td></tr>
+                          <tr><td class="align-top py-0.5">2.</td><td class="align-top py-0.5">NIS / NISN</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="(murid.nipd || '-') + ' / ' + (murid.nisn || '-')"></td></tr>
+                          <tr><td class="align-top py-0.5">3.</td><td class="align-top py-0.5">Jenis Kelamin</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.jk || '-'"></td></tr>
+                          <tr><td class="align-top py-0.5">4.</td><td class="align-top py-0.5">Agama</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.agama || '-'"></td></tr>
+                          <tr><td class="align-top py-0.5">5.</td><td class="align-top py-0.5">Tempat / Tanggal Lahir</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="(murid.tempat_lahir || '-') + ', ' + (murid.tanggal_lahir || '-')"></td></tr>
+                          <tr><td class="align-top py-0.5">6.</td><td class="align-top py-0.5">Alamat Lengkap</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.alamat_lengkap || '-'"></td></tr>
+                          <tr><td class="align-top py-0.5">7.</td><td class="align-top py-0.5">Kode Pos</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.kode_pos || '-'"></td></tr>
+                          <tr><td class="align-top py-0.5">8.</td><td class="align-top py-0.5">Anak Ke</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.anak_ke || '-'"></td></tr>
+                          <tr><td class="align-top py-0.5">9.</td><td class="align-top py-0.5">Jumlah Saudara Kandung</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.jml_saudara !== '' ? murid.jml_saudara : '-'"></td></tr>
+                          <tr><td class="align-top py-0.5">10.</td><td class="align-top py-0.5">Status Dalam Keluarga</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.status_keluarga || 'Anak Kandung'"></td></tr>
+                          <tr><td class="align-top py-0.5">11.</td><td class="align-top py-0.5">No. Akta</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.no_akta || '-'"></td></tr>
+                          <tr><td class="align-top py-0.5">12.</td><td class="align-top py-0.5">NIK</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.nik || '-'"></td></tr>
+
+                          <tr><td class="align-top py-0.5">13.</td><td class="align-top py-0.5">Orang Tua</td><td class="align-top py-0.5"></td><td class="align-top py-0.5"></td></tr>
+                          <tr><td></td><td class="align-top py-0.5 pl-4">a. Ayah</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.nama_ayah || '-'"></td></tr>
+                          <tr><td></td><td class="align-top py-0.5 pl-4">b. Ibu</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.nama_ibu || '-'"></td></tr>
+
+                          <tr><td class="align-top py-0.5">14.</td><td class="align-top py-0.5">Alamat Orang Tua</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.alamat_ortu || murid.alamat_lengkap || '-'"></td></tr>
+                          <tr><td class="align-top py-0.5">15.</td><td class="align-top py-0.5">Nomor Telepon / Whatsapp</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.hp_ortu || '-'"></td></tr>
+
+                          <tr><td class="align-top py-0.5">16.</td><td class="align-top py-0.5">Pekerjaan Orang Tua</td><td class="align-top py-0.5"></td><td class="align-top py-0.5"></td></tr>
+                          <tr><td></td><td class="align-top py-0.5 pl-4">a. Ayah</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.pekerjaan_ayah || '-'"></td></tr>
+                          <tr><td></td><td class="align-top py-0.5 pl-4">b. Ibu</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.pekerjaan_ibu || '-'"></td></tr>
+
+                          <tr><td class="align-top py-0.5">17.</td><td class="align-top py-0.5">Pendidikan Orang Tua</td><td class="align-top py-0.5"></td><td class="align-top py-0.5"></td></tr>
+                          <tr><td></td><td class="align-top py-0.5 pl-4">a. Ayah</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.pendidikan_ayah || '-'"></td></tr>
+                          <tr><td></td><td class="align-top py-0.5 pl-4">b. Ibu</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.pendidikan_ibu || '-'"></td></tr>
+
+                          <tr><td class="align-top py-0.5">18.</td><td class="align-top py-0.5">Nama Wali</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.nama_wali || '-'"></td></tr>
+                          <tr><td class="align-top py-0.5">19.</td><td class="align-top py-0.5">Alamat Wali</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.alamat_wali || '-'"></td></tr>
+                          <tr><td class="align-top py-0.5">20.</td><td class="align-top py-0.5">Nomor Telepon Wali</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.hp_wali || '-'"></td></tr>
+                          <tr><td class="align-top py-0.5">21.</td><td class="align-top py-0.5">Pekerjaan Wali</td><td class="align-top py-0.5">:</td><td class="align-top py-0.5" x-text="murid.pekerjaan_wali || '-'"></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="my-auto pt-4 flex items-end justify-between px-8 text-[11pt]">
+                      <div class="w-[30mm] h-[40mm] border border-black flex flex-col items-center justify-center text-center text-[9.5pt] leading-tight ml-10">
+                        <span>Pas Foto</span>
+                        <span>3 x 4</span>
+                      </div>
+
+                      <div class="w-72 text-left leading-snug">
+                        <div x-text="(sampulSekolah.tempat_penetapan || 'Tirtamulya') + ', ' + (sampulSekolah.tanggal_penetapan || '17 Juli 2026')"></div>
+                        <div x-text="'Kepala ' + (sampulSekolah.nama_sekolah || 'SD IT AL-IQRA')"></div>
+                        <div class="h-16"></div>
+                        <div class="font-bold underline" x-text="sampulSekolah.kepala_sekolah || 'Yohan Abdul Rohman Sahid, S.Pd'"></div>
+                        <div x-show="sampulSekolah.nip_kepsek && sampulSekolah.nip_kepsek !== '-'" x-text="'NIP. ' + sampulSekolah.nip_kepsek"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </template>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 3: IDENTITAS SEKOLAH & KEPALA SEKOLAH PADA SAMPUL -->
+          <div x-show="sampulSubTab === 'sekolah'" class="bg-white dark:bg-slate-900/90 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5 no-print">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+              <div>
+                <h3 class="text-base font-bold text-slate-800 dark:text-white">Pengaturan Identitas Sampul Depan &amp; Penetapan</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Data ini ditampilkan pada Halaman 1 Sampul Depan dan tanda tangan Kepala Sekolah di Halaman 3.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" @click="resetDefaultSampulSekolah()"
+                        class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                  Reset Default Al-Iqra
+                </button>
+                <button type="button" @click="saveSampulSekolahSettings()"
+                        class="px-4 py-2 rounded-xl text-xs font-bold bg-purple-700 hover:bg-purple-800 dark:bg-purple-500 dark:hover:bg-purple-400 text-white dark:text-slate-950 shadow transition">
+                  <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Pengaturan
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div>
+                <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Nama Sekolah</label>
+                <input type="text" x-model="sampulSekolah.nama_sekolah" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3.5 py-2 font-bold">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">NPSN</label>
+                <input type="text" x-model="sampulSekolah.npsn" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3.5 py-2">
+              </div>
+              <div class="md:col-span-2">
+                <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Alamat Sekolah</label>
+                <input type="text" x-model="sampulSekolah.alamat" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3.5 py-2">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">E-mail Sekolah</label>
+                <input type="email" x-model="sampulSekolah.email" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3.5 py-2">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Kode Pos</label>
+                <input type="text" x-model="sampulSekolah.kode_pos" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3.5 py-2">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Kelurahan / Desa</label>
+                <input type="text" x-model="sampulSekolah.kelurahan" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3.5 py-2">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Kecamatan</label>
+                <input type="text" x-model="sampulSekolah.kecamatan" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3.5 py-2">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Kota / Kabupaten</label>
+                <input type="text" x-model="sampulSekolah.kabupaten" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3.5 py-2">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Provinsi</label>
+                <input type="text" x-model="sampulSekolah.provinsi" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3.5 py-2">
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
+              <div>
+                <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Tempat Penetapan</label>
+                <input type="text" x-model="sampulSekolah.tempat_penetapan" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3.5 py-2">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Tanggal Penetapan Rapor</label>
+                <input type="text" x-model="sampulSekolah.tanggal_penetapan" placeholder="Contoh: 17 Juli 2026" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3.5 py-2">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Nama Kepala Sekolah</label>
+                <input type="text" x-model="sampulSekolah.kepala_sekolah" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3.5 py-2 font-bold">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">NIP Kepala Sekolah</label>
+                <input type="text" x-model="sampulSekolah.nip_kepsek" placeholder="Isi - jika tidak ada" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3.5 py-2">
+              </div>
+              <div class="md:col-span-4">
+                <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Link Google Drive Logo Tut Wuri Handayani</label>
+                <input type="text" x-model="sampulSekolah.logo_tutwuri_url" placeholder="https://drive.google.com/file/d/..." class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3.5 py-2 font-mono">
+              </div>
+            </div>
+          </div>
+
         </div>
 
         <!-- =============================================================== -->
@@ -1606,158 +2354,265 @@
     </div>
   </template>
 
+  <!-- MODAL KONFIRMASI HAPUS DATA SAMPUL (TANPA CONFIRM() BAWAAN) -->
+  <div x-show="sampulConfirmModal.show" x-cloak class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xl mb-4">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 class="text-base font-bold text-slate-800 dark:text-white" x-text="sampulConfirmModal.title"></h3>
+      <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed" x-text="sampulConfirmModal.message"></p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button type="button" @click="sampulConfirmModal.show = false"
+                class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          Batal
+        </button>
+        <button type="button" @click="executeSampulConfirmAction()"
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow transition">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT IDENTITAS PESERTA DIDIK (21 POIN RAPOR) -->
+  <div x-show="sampulEditModal && sampulEditModal.show" x-cloak class="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto no-print">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 my-8 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
+        <div>
+          <h3 class="text-base font-bold text-slate-800 dark:text-white">Edit Identitas Peserta Didik (21 Poin Rapor)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Perubahan otomatis tersimpan permanen di browser Anda.</p>
+        </div>
+        <button type="button" @click="sampulEditModal.show = false" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-500">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div x-show="sampulEditModal && sampulEditModal.data" class="overflow-y-auto py-4 pr-1 space-y-4 text-xs flex-1">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">1. Nama Lengkap</label>
+            <input type="text" :value="sampulEditModal?.data?.nama || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.nama = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2 font-semibold">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">2a. NIS / NIPD</label>
+            <input type="text" :value="sampulEditModal?.data?.nipd || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.nipd = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">2b. NISN</label>
+            <input type="text" :value="sampulEditModal?.data?.nisn || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.nisn = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">Kelas / Rombel</label>
+            <input type="text" :value="sampulEditModal?.data?.rombel || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.rombel = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2 font-semibold">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">3. Jenis Kelamin</label>
+            <select :value="sampulEditModal?.data?.jk || 'Laki-laki'" @change="if(sampulEditModal?.data) sampulEditModal.data.jk = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+              <option value="Laki-laki">Laki-laki</option>
+              <option value="Perempuan">Perempuan</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">4. Agama</label>
+            <input type="text" :value="sampulEditModal?.data?.agama || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.agama = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">12. NIK Siswa</label>
+            <input type="text" :value="sampulEditModal?.data?.nik || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.nik = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">5a. Tempat Lahir</label>
+            <input type="text" :value="sampulEditModal?.data?.tempat_lahir || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.tempat_lahir = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">5b. Tanggal Lahir (Teks Rapor)</label>
+            <input type="text" :value="sampulEditModal?.data?.tanggal_lahir || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.tanggal_lahir = $event.target.value" placeholder="Contoh: 12 Mei 2016" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <div class="md:col-span-3">
+            <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">6. Alamat Lengkap Siswa</label>
+            <input type="text" :value="sampulEditModal?.data?.alamat_lengkap || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.alamat_lengkap = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">7. Kode Pos</label>
+            <input type="text" :value="sampulEditModal?.data?.kode_pos || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.kode_pos = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">8. Anak Ke</label>
+            <input type="text" :value="sampulEditModal?.data?.anak_ke || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.anak_ke = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">9. Jml Saudara Kandung</label>
+            <input type="text" :value="sampulEditModal?.data?.jml_saudara || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.jml_saudara = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">10. Status Dalam Keluarga</label>
+            <input type="text" :value="sampulEditModal?.data?.status_keluarga || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.status_keluarga = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">11. No. Akta Lahir</label>
+            <input type="text" :value="sampulEditModal?.data?.no_akta || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.no_akta = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div class="font-bold text-blue-800 dark:text-cyan-400 mb-2">Data Orang Tua (Poin 13 – 17)</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">13a. Nama Ayah</label>
+              <input type="text" :value="sampulEditModal?.data?.nama_ayah || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.nama_ayah = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">13b. Nama Ibu</label>
+              <input type="text" :value="sampulEditModal?.data?.nama_ibu || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.nama_ibu = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">14. Alamat Orang Tua</label>
+              <input type="text" :value="sampulEditModal?.data?.alamat_ortu || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.alamat_ortu = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">15. Nomor Telepon / Whatsapp</label>
+              <input type="text" :value="sampulEditModal?.data?.hp_ortu || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.hp_ortu = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">16a. Pekerjaan Ayah</label>
+              <input type="text" :value="sampulEditModal?.data?.pekerjaan_ayah || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.pekerjaan_ayah = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">16b. Pekerjaan Ibu</label>
+              <input type="text" :value="sampulEditModal?.data?.pekerjaan_ibu || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.pekerjaan_ibu = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">17a. Pendidikan Ayah</label>
+              <input type="text" :value="sampulEditModal?.data?.pendidikan_ayah || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.pendidikan_ayah = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">17b. Pendidikan Ibu</label>
+              <input type="text" :value="sampulEditModal?.data?.pendidikan_ibu || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.pendidikan_ibu = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div class="font-bold text-indigo-800 dark:text-indigo-400 mb-2">Data Wali Peserta Didik (Poin 18 – 21)</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">18. Nama Wali</label>
+              <input type="text" :value="sampulEditModal?.data?.nama_wali || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.nama_wali = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">19. Alamat Wali</label>
+              <input type="text" :value="sampulEditModal?.data?.alamat_wali || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.alamat_wali = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">20. Nomor Telepon Wali</label>
+              <input type="text" :value="sampulEditModal?.data?.hp_wali || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.hp_wali = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 dark:text-slate-300 mb-1">21. Pekerjaan Wali</label>
+              <input type="text" :value="sampulEditModal?.data?.pekerjaan_wali || ''" @input="if(sampulEditModal?.data) sampulEditModal.data.pekerjaan_wali = $event.target.value" class="w-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 rounded-xl px-3 py-2">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2.5 shrink-0">
+        <button type="button" @click="sampulEditModal.show = false"
+                class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200">
+          Batal
+        </button>
+        <button type="button" @click="saveEditedSampulSiswa()"
+                class="px-5 py-2 rounded-xl text-xs font-bold bg-purple-700 hover:bg-purple-800 dark:bg-purple-500 dark:hover:bg-purple-400 text-white dark:text-slate-950 shadow">
+          <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Perubahan
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ===================================================================== -->
   <!-- LOGIKA JAVASCRIPT, LAUNCHER GRID & BANK CP 2025/2026                  -->
   <!-- ===================================================================== -->
   <script>
     const DEFAULT_ERDA_API_URL = "https://script.google.com/macros/s/AKfycbzCYpQ84Q5-5bDvBMC8t5cGJBw0swKw4HUViRZVgogSH2CPXN7pOz5LTLOZ_VxGPmJBXQ/exec";
     const DEFAULT_ASAS_API_URL = "https://script.google.com/macros/s/AKfycbyt60gxdqFm2zF0gHXHo3pQ24ODuiQ-F4LBWQZQMgXWEUzyPQGG1wSHokuASw-73bN7/exec";
+    const STORAGE_KEY_SAMPUL_SEKOLAH = 'erda_offline_sekolah_v1';
+    const STORAGE_KEY_SAMPUL_SISWA = 'erda_offline_siswa_list_v1';
+
+    const DEFAULT_SAMPUL_SEKOLAH = {
+      nama_sekolah: 'SD IT AL-IQRA',
+      npsn: '70023556',
+      alamat: 'Kp. Tangkil Rt. 001 Rw. 002',
+      email: 'aliqratirtamulya@gmail.com',
+      kode_pos: '41372',
+      kelurahan: 'Citarik',
+      kecamatan: 'Tirtamulya',
+      kabupaten: 'Karawang',
+      provinsi: 'Jawa Barat',
+      tempat_penetapan: 'Tirtamulya',
+      tanggal_penetapan: '17 Juli 2026',
+      kepala_sekolah: 'Yohan Abdul Rohman Sahid, S.Pd',
+      nip_kepsek: '-',
+      logo_tutwuri_url: 'https://drive.google.com/file/d/1o7yon4WjQsrgLk7WGntsIae2-QHSrGYl/view?usp=drive_link'
+    };
+
+    function handleTutWuriImgError(imgEl) {
+      const currentSrc = imgEl.getAttribute('src') || '';
+      const idMatch = currentSrc.match(/id=([a-zA-Z0-9_-]+)/);
+      if (idMatch && idMatch[1] && !imgEl.dataset.triedLh3) {
+        imgEl.dataset.triedLh3 = '1';
+        imgEl.src = `https://lh3.googleusercontent.com/d/${idMatch[1]}`;
+        return;
+      }
+      imgEl.style.display = 'none';
+      if (imgEl.nextElementSibling) {
+        imgEl.nextElementSibling.style.display = 'block';
+      }
+    }
 
     const MAPEL_ASAS_TO_ERDA = {
-      "pendidikan agama islam & budi pekerti": "MPL_PAI",
-      "pendidikan pancasila": "MPL_PPKN",
-      "pendidikan pancasila & kewarganegaraan": "MPL_PPKN",
-      "bahasa indonesia": "MPL_BINDO",
-      "matematika": "MPL_MTK",
-      "ipas": "MPL_IPAS",
-      "ilmu pengetahuan alam dan sosial": "MPL_IPAS",
-      "bahasa inggris": "MPL_BING",
-      "seni budaya": "MPL_SBDP",
-      "seni budaya dan prakarya": "MPL_SBDP",
-      "pjok": "MPL_PJOK",
-      "pendidikan jasmani olahraga dan kesehatan": "MPL_PJOK",
-      "bahasa sunda": "MPL_SUNDA",
-      "al qur'an hadits": "MPL_QH",
-      "al-qur'an hadits": "MPL_QH",
-      "akidah akhlak": "MPL_AA",
-      "fikih": "MPL_FIKIH",
-      "bahasa arab": "MPL_BARAB",
-      "baca tulis al-qur'an": "MPL_BTQ",
-      "baca tulis al qur'an": "MPL_BTQ",
-      "tahfidz al-qur'an": "MPL_TAHFIZH",
-      "tahfizh": "MPL_TAHFIZH"
+      'pendidikan agama islam dan budi pekerti': 'MPL_PAI',
+      'pai': 'MPL_PAI',
+      'pendidikan pancasila': 'MPL_PPKN',
+      'ppkn': 'MPL_PPKN',
+      'bahasa indonesia': 'MPL_BINDO',
+      'matematika': 'MPL_MTK',
+      'ilmu pengetahuan alam dan sosial': 'MPL_IPAS',
+      'ipas': 'MPL_IPAS',
+      'pendidikan jasmani, olahraga, dan kesehatan': 'MPL_PJOK',
+      'pjok': 'MPL_PJOK',
+      'seni budaya dan prakarya': 'MPL_SBDP',
+      'sbdp': 'MPL_SBDP',
+      'bahasa inggris': 'MPL_BING',
+      'bahasa sunda': 'MPL_SUNDA',
+      'al-qur\'an hadits': 'MPL_QH',
+      'akidah akhlak': 'MPL_AA',
+      'fikih': 'MPL_FIKIH',
+      'bahasa arab': 'MPL_BARAB',
+      'baca tulis al-qur\'an': 'MPL_BTQ',
+      'btq': 'MPL_BTQ',
+      'tahfizh': 'MPL_TAHFIZH'
     };
 
     const CP_BANK_2026 = {
       MPL_PAI: {
-        1: 'mengenal huruf hijaiah dan harakatnya secara sederhana, melafalkan Surah al-Fatihah dan Surah al-Ikhlas, mengenal rukun iman dan rukun Islam, membiasakan perilaku jujur dan kasih sayang, mengenal tata cara bersuci (wudu), serta mengenal kisah keteladanan Nabi Muhammad saw. dan nabi terdahulu',
-        2: 'membaca dan membedakan huruf hijaiah berharakat serta bersambung, menghafal beberapa surah pendek pilihan, meyakini asmaulhusna pilihan, menerapkan akhlak terpuji kepada orang tua dan sesama, mempraktikkan gerakan dan bacaan salat fardu, serta menceritakan kisah keteladanan nabi dan rasul',
-        3: 'membaca dan menulis huruf hijaiah bersambung dengan tartil, menghafal surah pendek serta hadis kewajiban salat, meyakini sifat-sifat wajib Allah Swt., menerapkan perilaku hormat dan patuh kepada orang tua serta guru, menerapkan ketentuan salat berjamaah, serta menceritakan kisah Nabi Muhammad saw. masa kanak-kanak hingga remaja',
-        4: 'membaca dan menjelaskan kandungan surah pendek serta hadis tentang keragaman dan silaturahmi, meyakini iman kepada malaikat dan rasul-rasul Allah Swt., menerapkan akhlak santun dan menghargai teman, menerapkan salat sunah serta ketentuan tanda-tanda balig, serta menceritakan kisah Nabi Muhammad saw. periode Makkah',
-        5: 'membaca dan menjelaskan makna surah pendek serta hadis menyayangi anak yatim, meyakini asmaulhusna dan iman kepada hari akhir, menerapkan akhlak terpuji dalam berteman dan bermasyarakat, menerapkan ketentuan zakat fitrah, infak, sedekah, serta ibadah haji/kurban, dan menceritakan kisah Nabi Muhammad saw. periode Madinah',
-        6: 'membaca dan menjelaskan pesan pokok surah pendek serta hadis berbuat baik kepada sesama, meyakini iman kepada qada dan qadar, menerapkan sikap bertawakal, peduli lingkungan, dan toleransi, menerapkan ketentuan puasa, makanan dan minuman halal-haram, serta menceritakan kisah keteladanan Khulafaurasyidin'
-      },
-      MPL_PPKN: {
-        1: 'mengenal bendera negara, lagu kebangsaan Indonesia Raya, simbol dan sila-sila Pancasila, mengenal identitas diri serta anggota keluarga, dan mematuhi aturan sederhana di lingkungan keluarga',
-        2: 'menerapkan nilai-nilai sila Pancasila di lingkungan keluarga dan sekolah, menghargai perbedaan identitas teman dalam bingkai Bhinneka Tunggal Ika, mematuhi aturan di sekolah, serta bekerja sama menjaga kebersihan lingkungan sekitar',
-        3: 'mengidentifikasi makna sila-sila Pancasila dan karakter para perumusnya, mengenal identitas diri, keluarga, serta teman sesuai budaya dan agamanya, serta melaksanakan aturan di lingkungan sekolah dan tempat tinggal',
-        4: 'menerapkan nilai-nilai Pancasila dalam kehidupan bermasyarakat, melaksanakan hak dan kewajiban sebagai warga sekolah dan warga negara secara seimbang, menghargai keragaman budaya daerah, serta bekerja sama dalam keberagaman di lingkungan wilayahnya',
-        5: 'memahami kronologi sejarah kelahiran Pancasila dan menerapkannya dalam kehidupan sehari-hari, mematuhi norma dan aturan di lingkungan masyarakat, serta melestarikan keberagaman budaya daerah dalam bingkai Bhinneka Tunggal Ika',
-        6: 'mengimplementasikan Pancasila sebagai satu kesatuan yang utuh, mempraktikkan musyawarah untuk mufakat dalam mengambil keputusan bersama, menghormati hak asasi dan keberagaman suku bangsa, serta bergotong royong menjaga persatuan NKRI'
-      },
-      MPL_BINDO: {
-        1: 'menyimak informasi sederhana dari teks aural tentang diri dan keluarga, melafalkan bunyi huruf serta membaca suku kata dan kata sederhana dengan fasih, berbicara santun, dan menulis permulaan huruf serta kata dengan benar',
-        2: 'memahami informasi dari teks aural maupun bacaan sederhana, membaca kalimat dan teks pendek dengan intonasi yang tepat, menceritakan pengalaman secara lisan dengan santun, serta menulis kalimat sederhana menggunakan huruf kapital dan tanda baca dasar',
-        3: 'memahami ide pokok dari teks aural dan bacaan cetak, membaca teks narasi dan deskripsi sederhana dengan lancar, menyampaikan pendapat dalam diskusi kelompok dengan santun, serta menulis paragraf sederhana menggunakan ejaan yang sesuai',
-        4: 'menganalisis ide pokok dan ide pendukung dari teks aural maupun bacaan cetak/elektronik, menyampaikan gagasan dengan pilihan kata dan intonasi yang tepat, serta menulis berbagai tipe teks (narasi, prosedur, dan deskripsi) sesuai kaidah kebahasaan',
-        5: 'memahami dan menyimpulkan informasi dari teks aural, visual, dan audiovisual, mempresentasikan gagasan secara runtut dan santun, serta menulis teks eksplanasi, laporan pengamatan, dan surat sederhana dengan kosakata yang tepat',
-        6: 'menganalisis dan mengevaluasi informasi dari berbagai sumber teks, berdiskusi dan mempresentasikan gagasan secara kritis dan persuasif, serta menulis berbagai tipe teks secara kreatif dengan memadukan makna denotatif dan konotatif'
-      },
-      MPL_MTK: {
-        1: 'membilang dan memahami bilangan cacah sampai 20, melakukan penjumlahan dan pengurangan bilangan sampai 20, membandingkan panjang dan berat benda secara langsung, mengenal bangun datar dan bangun ruang sederhana, serta mengelompokkan data benda',
-        2: 'memahami bilangan cacah sampai 100, melakukan penjumlahan dan pengurangan sampai 100, mengenal pecahan setengah dan seperempat, mengukur panjang dan berat dengan satuan tidak baku, mengenal ciri bangun datar, serta menyajikan data dengan piktogram',
-        3: 'memahami bilangan cacah sampai 1.000, melakukan operasi penjumlahan, pengurangan, perkalian, dan pembagian dasar, mengenal pecahan sederhana, mengukur panjang dan berat dengan satuan baku, serta membaca data pada tabel dan diagram gambar',
-        4: 'memahami bilangan cacah sampai 10.000, menyelesaikan operasi hitung campuran, menerapkan pecahan senilai dan desimal, mengukur keliling, luas, dan volume dengan satuan baku, mendeskripsikan ciri bangun datar, serta menginterpretasi diagram batang',
-        5: 'memahami bilangan cacah sampai 100.000 serta menentukan KPK dan FPB, melakukan operasi hitung pecahan dan desimal, menghitung keliling dan luas bangun datar serta sudut, mengkonstruksi jaring-jaring kubus dan balok, serta menganalisis data',
-        6: 'memahami bilangan cacah sampai 1.000.000 dan bilangan negatif, bernalar proporsional tentang rasio dan persentase, menghitung luas permukaan dan volume bangun ruang sederhana, membaca lokasi pada sistem berpetak, serta menganalisis data dan peluang'
-      },
-      MPL_IPAS: {
-        1: '',
-        2: '',
-        3: 'memahami fungsi pancaindra, siklus hidup makhluk hidup dan pelestariannya, mengenal wujud zat dan perubahannya, mengidentifikasi sumber energi di sekitar, serta mengenal denah dan bentang alam lingkungan tempat tinggal',
-        4: 'memahami hubungan bentuk dan fungsi bagian tubuh tumbuhan/hewan, menganalisis gaya dan perubahan energi dalam kehidupan sehari-hari, mengenal keragaman budaya dan kearifan lokal daerah, serta memahami peran dan tanggung jawab di masyarakat',
-        5: 'menganalisis sistem pernapasan, pencernaan, dan peredaran darah manusia, memahami ekosistem dan jaring-jaring makanan, sifat gelombang bunyi dan cahaya, serta mengenal kondisi geografis dan sejarah perjuangan bangsa Indonesia',
-        6: 'menganalisis sistem gerak dan saraf manusia, memahami krisis energi dan pelestarian lingkungan, mengenal sistem tata surya dan rotasi-revolusi bumi, serta menganalisis kegiatan ekonomi dan peran Indonesia di lingkup global'
-      },
-      MPL_BING: {
-        1: 'mengenal dan mengucapkan kosakata dasar bahasa Inggris terkait sapaan, perkenalan diri, angka 1–10, dan warna dengan percaya diri',
-        2: 'mengenal kosakata bahasa Inggris terkait anggota keluarga, benda di kelas, hewan, dan buah-buahan serta merespons instruksi sederhana secara lisan',
-        3: 'memahami dan merespons teks lisan maupun tulis pendek sederhana tentang aktivitas sehari-hari, waktu, dan makanan dengan pelafalan yang baik',
-        4: 'memahami dan mengomunikasikan gagasan sederhana dalam teks lisan, tulis pendek, dan multimodal terkait hobi, lingkungan sekolah, dan kegiatan sehari-hari sesuai konteks',
-        5: 'memahami informasi spesifik dari teks pendek maupun multimodal tentang pengalaman pribadi dan deskripsi orang/benda serta mengungkapkannya secara lisan dan tertulis',
-        6: 'memahami alur informasi secara keseluruhan dari beragam teks pendek maupun multimodal tentang topik kehidupan sehari-hari serta mengomunikasikan ide dan pengalaman secara runtut'
-      },
-      MPL_SBDP: {
-        1: 'mengenal unsur rupa (titik, garis, warna), bunyi ritmis, dan gerak sederhana melalui pengamatan lingkungan sekitar serta mengekspresikannya secara gembira',
-        2: 'membuat karya seni rupa dua/tiga dimensi sederhana, menyanyikan lagu anak dengan irama yang tepat, serta memperagakan gerak tari sederhana dengan penuh percaya diri',
-        3: 'memahami prinsip dasar komposisi warna, pola irama sederhana, dan gerak tari daerah dalam menciptakan karya seni rupa maupun pertunjukan sederhana',
-        4: 'menerapkan teknik dasar seni rupa, musik, tari, atau teater untuk menciptakan karya kreatif yang mencerminkan kepekaan estetis dan budaya lokal daerah',
-        5: 'mengeksplorasi berbagai teknik dan bahan alam maupun buatan dalam menciptakan karya seni rupa, musik, atau prakarya yang bernilai estetis dan fungsional',
-        6: 'menciptakan dan menyajikan karya seni budaya dan prakarya secara mandiri maupun kolaboratif dengan memadukan teknik, inovasi, dan nilai kearifan lokal'
-      },
-      MPL_PJOK: {
-        1: 'mengenal dan mempraktikkan pola gerak dasar lokomotor (berjalan, berlari, melompat) dan non-lokomotor dalam permainan sederhana serta membiasakan kebersihan diri',
-        2: 'mempraktikkan kombinasi pola gerak dasar lokomotor, non-lokomotor, dan manipulatif dalam permainan sederhana serta membiasakan perilaku hidup bersih dan sehat',
-        3: 'menerapkan variasi pola gerak dasar dalam aktivitas permainan bola kecil/besar, senam lantai dasar, dan gerak berirama dengan menjunjung sportivitas',
-        4: 'menerapkan variasi dan kombinasi pola gerak dasar dalam berbagai permainan olahraga dan aktivitas kebugaran jasmani serta menjaga kebersihan alat reproduksi dan lingkungan',
-        5: 'mempraktikkan keterampilan gerak spesifik cabang olahraga permainan, atletik, dan senam ketangkasan serta memahami bahaya merokok dan zat adiktif bagi kesehatan',
-        6: 'mempraktikkan keterampilan gerak spesifik berbagai cabang olahraga, aktivitas kebugaran jasmani, serta menerapkan pola hidup sehat, keselamatan diri, dan pencegahan cedera secara mandiri'
-      },
-      MPL_SUNDA: {
-        1: 'ngaregepkeun sareng ngucapkeun kecap katut kalimah basajan ngeunaan ngawanohkeun diri sareng anggota kulawarga nganggo basa Sunda anu sopan',
-        2: 'nyangkem eusi carita pondok sareng kakawihan barudak Sunda, sarta ngagunakeun tatakrama basa Sunda anu merenah dina paguneman sapopoe',
-        3: 'maca sareng maham eusi dongéng atanapi pupuh Sunda, sarta nyaritakeun pangalaman sapopoe nganggo pilihan kecap basa Sunda anu luyu',
-        4: 'maham rupa-rupa téks carita pondok jeung kawih Sunda, sarta nulis kalimah maké éjahan sareng tatakrama basa Sunda anu merenah',
-        5: 'nganalisis eusi téks biantara jeung carita rayat Sunda, sarta nyarita dina sawala kelompok maké undak-usuk basa Sunda anu sopan',
-        6: 'nganalisis rupa-rupa téks sastra jeung nonsastra basa Sunda, biantara kalayan percaya diri, sarta ngamumulé budaya jeung kearifan lokal Sunda'
-      },
-      MPL_QH: {
-        1: 'mengenal dan melafalkan huruf hijaiah berharakat fathah, kasrah, dan dammah secara tartil, menghafal Surah al-Fatihah dan Surah an-Nas sampai al-Lahab, serta mengenal hadis kebersihan',
-        2: 'membaca dan menulis huruf hijaiah bersambung dengan tartil, menghafal Surah an-Nasr sampai al-Ma\'un, serta memahami kandungan hadis tentang mencintai Al-Qur\'an dan berbakti kepada orang tua',
-        3: 'membaca dan menerapkan hukum bacaan mad thabi\'i dan qalqalah pada surah-surah pendek pilihan (Surah al-Quraisy sampai at-Takasur), serta menghafal hadis tentang salat berjamaah dan persaudaraan',
-        4: 'membaca, menulis, dan menerapkan hukum bacaan idzhar dan ikhfa pada surah-surah pendek pilihan (Surah al-Qari\'ah sampai az-Zalzalah), serta mengamalkan hadis tentang niat dan silaturahmi',
-        5: 'membaca Al-Qur\'an dengan menerapkan hukum bacaan idgham dan iqlab secara fasih, menghafal dan memahami kandungan Surah al-Bayyinah sampai at-Tin, serta mengamalkan hadis tentang menyayangi anak yatim',
-        6: 'membaca Al-Qur\'an dengan memperhatikan hukum tajwid secara tartil, menghafal dan memahami pesan pokok Surah al-Insyirah sampai ad-Duha, serta mengamalkan hadis tentang berbuat baik kepada sesama dan amal saleh'
-      },
-      MPL_AA: {
-        1: 'mengenal dua kalimat syahadat, rukun iman, dan kalimat tayyibah (basmalah dan hamdalah), serta membiasakan akhlak terpuji jujur, bersih, dan santun kepada orang tua serta guru',
-        2: 'meyakini sifat-sifat Allah Swt. melalui asmaulhusna pilihan, mengenal tugas malaikat Allah, serta membiasakan sikap disiplin, rendah hati, dan menghindari sifat tercela dalam pergaulan',
-        3: 'meyakini asmaulhusna pilihan dan iman kepada kitab-kitab Allah Swt., serta membiasakan sikap bersyukur, pantang menyerah, dan menghormati orang tua serta guru',
-        4: 'meyakini iman kepada rasul-rasul Allah Swt. dan sifat-sifat mulianya, serta membiasakan sikap amanah, berbaik sangka, santun kepada teman, dan menjauhi sifat munafik',
-        5: 'meyakini asmaulhusna dan iman kepada hari akhir, serta menerapkan akhlak terpuji dermawan, tanggung jawab, dan menjaga adab bertamu serta berteman',
-        6: 'meyakini asmaulhusna serta iman kepada qada dan qadar Allah Swt., dan menerapkan akhlak berdoa, bertawakal, toleransi terhadap sesama, serta peduli terhadap hewan dan tumbuhan'
-      },
-      MPL_FIKIH: {
-        1: 'memahami rukun Islam, melafalkan syahadatain, mempraktikkan tata cara bersuci dari najis dan berwudu dengan tertib, serta mengenal bilangan rakaat salat fardu',
-        2: 'memahami dan mempraktikkan tata cara tayamum, gerakan dan bacaan salat fardu secara tertib, serta membiasakan zikir dan doa setelah salat fardu',
-        3: 'memahami dan menerapkan ketentuan salat sunah rawatib, ketentuan puasa Ramadan secara dasar, serta tata cara salat bagi orang yang sakit',
-        4: 'memahami dan menerapkan ketentuan azan dan ikamah, salat berjamaah, salat Jumat, salat sunah duha dan idain, serta memahami tanda-tanda balig dan kewajiban taklif',
-        5: 'memahami dan menerapkan ketentuan zakat fitrah, infak, sedekah, serta tata cara pelaksanaan kurban dan ibadah haji secara sederhana',
-        6: 'memahami dan menerapkan ketentuan puasa wajib dan puasa sunah, membedakan makanan dan minuman yang halal dan haram, serta memahami ketentuan jual beli dan pinjam-meminjam'
-      },
-      MPL_BARAB: {
-        1: 'menyimak, menirukan, dan melafalkan mufradat (kosakata) bahasa Arab sederhana tentang perkenalan diri, anggota keluarga, dan alat tulis sekolah',
-        2: 'melafalkan mufradat bahasa Arab terkait benda di rumah, nama-nama hari, dan warna serta menyalin huruf hijaiah terpisah maupun bersambung dengan benar',
-        3: 'memahami dan mempraktikkan hiwar (percakapan) sederhana terkait aktivitas di madrasah/sekolah dan nama-nama pelajaran dalam bahasa Arab',
-        4: 'memahami dan mempraktikkan hiwar sederhana terkait anggota tubuh, profesi, dan alamat rumah serta menulis kalimat pendek berbahasa Arab dengan struktur dasar',
-        5: 'memahami teks bacaan sederhana berbahasa Arab tentang kegiatan sehari-hari dan kegemaran serta melakukan tanya jawab lisan dengan pelafalan yang tepat',
-        6: 'memahami teks bacaan berbahasa Arab tentang waktu, wisata, dan lingkungan sekitar serta menyusun kalimat sederhana sesuai kaidah bahasa Arab dasar'
-      },
-      MPL_BTQ: {
-        1: 'mengenal bentuk dan makhraj huruf hijaiah tunggal berharakat fathah, kasrah, dan dammah serta menyalin huruf hijaiah tunggal dengan rapi',
-        2: 'membedakan bacaan harakat tanwin, sukun, dan tasydid serta menyalin huruf hijaiah bersambung awal, tengah, dan akhir dengan tepat',
-        3: 'membaca rangkaian ayat Al-Qur\'an dengan makhraj yang jelas, menerapkan kaidah mad thabi\'i dan ghunnah, serta menulis kata dan kalimat Al-Qur\'an dengan benar',
-        4: 'membaca ayat-ayat Al-Qur\'an dengan menerapkan kaidah qalqalah dan hukum nun sukun/tanwin (idzhar, idgham, iqlab, ikhfa) secara tartil',
-        5: 'membaca Al-Qur\'an secara tartil dengan menerapkan hukum mim sukun (ikhfa syafawi, idgham mimi, idzhar syafawi) dan lam ta\'rif, serta menulis ayat Al-Qur\'an dengan rapi',
-        6: 'membaca Al-Qur\'an secara fasih dan tartil dengan menerapkan hukum mad far\'i serta tanda-tanda waqaf secara tepat, dan menyalin ayat Al-Qur\'an sesuai kaidah khat dasar'
-      },
-      MPL_TAHFIZH: {
-        1: 'menghafal surah-surah pendek pilihan dalam Juz 30 (Surah an-Nas sampai al-Fil) dengan pelafalan makhraj yang jelas dan adab tilawah yang baik',
-        2: 'menghafal dan menjaga kelancaran hafalan surah-surah pendek dalam Juz 30 (Surah al-Humazah sampai al-Zalzalah) dengan bacaan yang jelas dan tartil',
-        3: 'menghafal dan memurojaah surah-surah dalam Juz 30 (Surah al-Bayyinah sampai ad-Duha) secara tartil sesuai kaidah tajwid dasar',
-        4: 'menghafal dan menjaga kelancaran hafalan surah-surah dalam Juz 30 (Surah al-Lail sampai al-Buruj) dengan ketepatan makhraj dan hukum tajwid yang konsisten',
-        5: 'menghafal dan memurojaah surah-surah dalam Juz 30 (Surah al-Insyiqaq sampai an-Naba\') secara tartil, fasih, dan lancar',
-        6: 'menghafal dan menjaga kelancaran hafalan Juz 30 secara utuh serta surah-surah pilihan pada Juz 29 dengan bacaan yang tartil dan sesuai kaidah ilmu tajwid'
+        1: 'mengenal rukun iman, rukun Islam, huruf hijaiyah berharakat, serta membiasakan doa harian dan perilaku terpuji',
+        2: 'memahami pesan pokok surah-surah pendek, asmaulhusna, tata cara wudu dan salat fardu, serta akhlak terpuji',
+        3: 'memahami makna surah pendek pilihan, sifat wajib Allah, tata cara salat berjamaah, serta kisah keteladanan nabi',
+        4: 'memahami hukum bacaan tajwid dasar, iman kepada rasul, ketentuan zakat dan infak, serta sikap toleransi',
+        5: 'memahami kandungan surah pilihan, iman kepada hari akhir, ketentuan ibadah puasa dan zakat, serta keteladanan sahabat',
+        6: 'menganalisis makna surah pilihan, iman kepada qada dan qadar, ketentuan halal-haram, serta meneladani perjuangan Rasulullah'
       }
     };
 
@@ -1801,46 +2656,46 @@
         selectedKelas: '',
         selectedMapel: '',
         kelasData: { nilaiIntra: [], nilaiKokurikuler: [], dataWali: [] },
-        formNilaiIntra: [],
         customCpText: '',
         customCpCache: JSON.parse(localStorage.getItem('erda_custom_cp_cache') || '{}'),
-        formKokurikuler: [],
-        formWali: [],
-        temaKokurikulerGlobal: 'Projek Penguatan Dimensi Profil Lulusan & Pembiasaan Karakter',
-
+        formNilaiIntra: [],
+        temaKokurikulerGlobal: 'Aku Cinta Lingkungan dan Budaya Islami',
         dimensiList: [
-          { key: 'keimanan', label: '1. Keimanan & Ketakwaan thd Tuhan YME' },
+          { key: 'keimanan', label: '1. Keimanan & Ketakwaan' },
           { key: 'penalaran_kritis', label: '2. Penalaran Kritis' },
           { key: 'kreativitas', label: '3. Kreativitas' },
           { key: 'kemandirian', label: '4. Kemandirian' }
         ],
+        formKokurikuler: [],
+        ekskulPilihanList: ['Tahfizh', 'Futsal', 'Panahan', 'Pencak Silat', 'Kaligrafi', 'Dokter Kecil', 'English Club'],
+        formWali: [],
 
-        ekskulPilihanList: [
-          'Tahfizh',
-          'English Club',
-          'Calistung',
-          'Taekwondo',
-          'Futsal',
-          'Volly',
-          'Hadroh/Marawis'
-        ],
-
+        printMode: 'single',
         selectedSiswaPrint: '',
         raporData: null,
-        printMode: 'single',
         raporBatchList: [],
         printBatchLabel: '',
 
         leggerMode: 'class',
-        leggerPreview: {
-          mapels: [],
-          rows: []
-        },
+        leggerPreview: { mapels: [], rows: [] },
 
         adminStats: {
           kelasStats: [],
           guruStats: []
         },
+
+        // State Modul Sampul & Identitas Rapor (21 Poin Dapodik)
+        sampulSubTab: 'siswa',
+        sampulSekolah: { ...DEFAULT_SAMPUL_SEKOLAH },
+        sampulSiswaList: [],
+        sampulSearchQuery: '',
+        sampulFilterRombel: 'ALL',
+        sampulPrintMode: 'single',
+        sampulSelectedSiswaId: '',
+        sampulPrintRombel: 'ALL',
+        sampulPrintTargetList: [],
+        sampulConfirmModal: { show: false, title: '', message: '', action: null },
+        sampulEditModal: { show: false, data: null },
 
         isAdminOrKepsek() {
           if (!this.user) return false;
@@ -1850,11 +2705,34 @@
 
         async initApp() {
           this.startClock();
+          this.initSampulStorage();
           if (this.user && this.apiUrl) {
             await this.refreshMasterData();
             if (this.isAdminOrKepsek()) {
               await this.loadAdminStats();
             }
+          }
+        },
+
+        initSampulStorage() {
+          const savedSekolah = localStorage.getItem(STORAGE_KEY_SAMPUL_SEKOLAH);
+          if (savedSekolah) {
+            try {
+              this.sampulSekolah = { ...DEFAULT_SAMPUL_SEKOLAH, ...JSON.parse(savedSekolah) };
+            } catch (e) {}
+          }
+          const savedSiswa = localStorage.getItem(STORAGE_KEY_SAMPUL_SISWA);
+          if (savedSiswa) {
+            try {
+              const parsed = JSON.parse(savedSiswa);
+              if (Array.isArray(parsed)) {
+                this.sampulSiswaList = parsed;
+                if (this.sampulSiswaList.length > 0) {
+                  this.sampulSelectedSiswaId = this.sampulSiswaList[0].id;
+                  this.updateSampulPrintTarget();
+                }
+              }
+            } catch (e) {}
           }
         },
 
@@ -1933,16 +2811,16 @@
               },
               {
                 id: 'cetak_rapor',
-                title: '5. Cetak Rapor PDF',
+                title: '5. Cetak Rapor (PDF F4)',
                 shortTitle: 'Cetak Rapor',
-                desc: 'Pratinjau & cetak rapor satuan murid maupun massal (per kelas / semua kelas) siap simpan PDF.',
+                desc: 'Pratinjau & cetak Laporan Hasil Belajar peserta didik (3 halaman F4/murid) satuan maupun massal.',
                 icon: 'fa-solid fa-print',
                 iconBg: 'bg-gradient-to-br from-amber-500 to-orange-600',
                 glowBg: 'bg-amber-500',
-                badgeText: 'Satuan & Massal',
+                badgeText: 'Cetak PDF F4',
                 badgeClass: 'bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800',
                 progress: null,
-                footerHint: 'Siap Cetak PDF (F4)'
+                footerHint: '3 Halaman / Murid'
               },
               {
                 id: 'legger_rapor',
@@ -1956,6 +2834,19 @@
                 badgeClass: 'bg-green-50 dark:bg-green-950 text-green-700 dark:text-green-300 border-green-200 dark:border-green-800',
                 progress: null,
                 footerHint: 'Per Kelas & Semua Kelas'
+              },
+              {
+                id: 'sampul_rapor',
+                title: '7. Sampul & Identitas Rapor',
+                shortTitle: 'Sampul Rapor',
+                desc: 'Upload Excel Dapodik (daftar_pd), kelola 21 poin identitas siswa, dan cetak Sampul & Identitas (3 Hal F4).',
+                icon: 'fa-solid fa-id-card-clip',
+                iconBg: 'bg-gradient-to-br from-purple-600 to-indigo-800',
+                glowBg: 'bg-purple-600',
+                badgeText: 'Dapodik 21 Poin',
+                badgeClass: 'bg-purple-50 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800',
+                progress: null,
+                footerHint: this.sampulSiswaList.length > 0 ? `${this.sampulSiswaList.length} Murid Tersimpan` : 'Import Excel Dapodik'
               }
             );
           }
@@ -1978,7 +2869,7 @@
               },
               {
                 id: 'statistik_admin',
-                title: '7. Statistik Progres Sekolah',
+                title: '8. Statistik Progres Sekolah',
                 shortTitle: 'Statistik Sekolah',
                 desc: 'Monitoring persentase kelengkapan penginputan nilai oleh seluruh Wali Kelas dan Guru Mapel.',
                 icon: 'fa-solid fa-chart-pie',
@@ -1991,7 +2882,7 @@
               },
               {
                 id: 'referensi',
-                title: '8. Data Referensi Sekolah',
+                title: '9. Data Referensi Sekolah',
                 shortTitle: 'Data Referensi',
                 desc: 'Informasi identitas sekolah, Kepala Sekolah, NPSN, tahun ajaran, dan pengaturan cetak rapor.',
                 icon: 'fa-solid fa-school',
@@ -2038,6 +2929,8 @@
             this.loadAdminStats();
           } else if (id === 'legger_rapor') {
             this.buildLeggerPreviewCurrentClass();
+          } else if (id === 'sampul_rapor') {
+            this.updateSampulPrintTarget();
           }
         },
 
@@ -2339,18 +3232,15 @@
 
         loadCustomCpForSelectedMapel() {
           const key = this.getCpCacheKey(this.selectedKelas, this.selectedMapel);
-          // 1. Cek dari setting database (jika tersimpan di Settings dengan prefix cp_)
           const settingKey = `cp_${String(this.selectedKelas).trim()}_${String(this.selectedMapel).trim()}`;
           if (this.master.settings && this.master.settings[settingKey]) {
             this.customCpText = this.master.settings[settingKey];
             return;
           }
-          // 2. Cek dari cache browser lokal
           if (this.customCpCache[key]) {
             this.customCpText = this.customCpCache[key];
             return;
           }
-          // 3. Cek dari deskripsi siswa pertama yang sudah pernah diedit sebelumnya
           const firstWithDesc = this.formNilaiIntra.find(r => r.deskripsi_otomatis && String(r.deskripsi_otomatis).trim() !== '');
           if (firstWithDesc) {
             const parsedCp = this.extractCpFromExistingDescription(firstWithDesc.deskripsi_otomatis);
@@ -2359,7 +3249,6 @@
               return;
             }
           }
-          // 4. Fallback ke bank CP bawaan
           this.customCpText = this.getDefaultCpTextForKelasMapel(this.selectedKelas, this.selectedMapel);
         },
 
@@ -3447,11 +4336,27 @@
 
         getRaporMapelByGroup(groupName, item = null) {
           const target = item || this.raporData;
-          const fase = this.getKelasFase(target?.siswa?.id_kelas);
+          const fase = String(this.getKelasFase(target?.siswa?.id_kelas) || '').trim().toUpperCase();
+          const targetGroup = String(groupName || '').trim().toLowerCase();
+
+          // Kumpulkan ID mapel yang memang sudah memiliki nilai tersimpan untuk murid ini
+          const scoredMapelIds = new Set(
+            (target?.nilaiIntra || [])
+              .filter(n => n.nilai_akhir !== undefined && n.nilai_akhir !== '' && n.nilai_akhir !== null)
+              .map(n => String(n.id_mapel || '').trim())
+          );
+
           return this.master.mapel
             .filter(m => {
-              const berlaku = String(m.fase_berlaku || 'A,B,C').split(',').map(x => x.trim());
-              return String(m.kelompok).trim() === groupName && berlaku.includes(fase);
+              const mId = String(m.id_mapel || '').trim();
+              const mGroup = String(m.kelompok || '').trim().toLowerCase();
+              if (mGroup !== targetGroup) return false;
+
+              const rawFase = String(m.fase_berlaku || 'A,B,C').trim().toUpperCase();
+              const berlaku = rawFase ? rawFase.split(',').map(x => x.trim()) : ['A', 'B', 'C'];
+
+              // Tampilkan jika berlaku di fase kelas INI, ATAU jika murid memiliki nilai tersimpan pada mapel ini (misal PJOK kelas 6)
+              return !fase || berlaku.includes(fase) || berlaku.includes('ALL') || scoredMapelIds.has(mId);
             })
             .sort((a, b) => Number(a.urutan_cetak) - Number(b.urutan_cetak));
         },
@@ -3578,6 +4483,469 @@
           const total = Math.round((intra + kokurikuler + wali) / 3);
 
           return { total, intra, kokurikuler, wali };
+        },
+
+        // ===================================================================
+        // LOGIKA MODUL SAMPUL & IDENTITAS RAPOR (DAPODIK 21 POIN)
+        // ===================================================================
+        getTutWuriLogoUrl() {
+          const raw = String(this.sampulSekolah.logo_tutwuri_url || DEFAULT_SAMPUL_SEKOLAH.logo_tutwuri_url || '').trim();
+          const match = raw.match(/\/d\/([a-zA-Z0-9_-]+)/) || raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+          if (raw.includes('drive.google.com') && match && match[1]) {
+            return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+          }
+          return raw;
+        },
+
+        saveSampulSekolahSettings() {
+          localStorage.setItem(STORAGE_KEY_SAMPUL_SEKOLAH, JSON.stringify(this.sampulSekolah));
+          this.notify('Pengaturan identitas sampul sekolah berhasil disimpan!');
+        },
+
+        resetDefaultSampulSekolah() {
+          this.sampulSekolah = { ...DEFAULT_SAMPUL_SEKOLAH };
+          this.saveSampulSekolahSettings();
+        },
+
+        saveSampulSiswaToStorage() {
+          localStorage.setItem(STORAGE_KEY_SAMPUL_SISWA, JSON.stringify(this.sampulSiswaList));
+        },
+
+        downloadSampulExcelTemplate() {
+          if (typeof XLSX === 'undefined') {
+            return this.notify('Library Excel belum siap, silakan muat ulang halaman.', 'error');
+          }
+
+          const wb = XLSX.utils.book_new();
+          const wsData = [
+            ['DAFTAR PESERTA DIDIK - TEMPLATE SAMPUL & IDENTITAS RAPOR'],
+            ['Sekolah: ' + (this.sampulSekolah.nama_sekolah || 'SD IT AL-IQRA')],
+            ['Petunjuk: Jangan mengubah nama kolom pada Baris 5 dan Baris 6. Isi data murid mulai Baris 7.'],
+            [],
+            [
+              'No', 'Nama', 'NIPD', 'JK', 'NISN', 'Tempat Lahir', 'Tanggal Lahir',
+              'NIK', 'Agama', 'Alamat', 'RT', 'RW', 'Dusun', 'Kelurahan',
+              'Kecamatan', 'Kode Pos', 'Telepon', 'HP',
+              'Data Ayah', '', '',
+              'Data Ibu', '', '',
+              'Data Wali', '',
+              'Rombel Saat Ini', 'No Registrasi Akta Lahir', 'Anak ke-berapa', 'Jml. Saudara Kandung'
+            ],
+            [
+              '', '', '', '', '', '', '',
+              '', '', '', '', '', '', '',
+              '', '', '', '',
+              'Nama', 'Jenjang Pendidikan', 'Pekerjaan',
+              'Nama', 'Jenjang Pendidikan', 'Pekerjaan',
+              'Nama', 'Pekerjaan',
+              '', '', '', ''
+            ],
+            [
+              '1', 'MUHAMMAD AL-FATIH', '262701001', 'L', '0154829102', 'Karawang', '2016-05-12',
+              '3215141205160001', 'Islam', 'Kp. Tangkil', '001', '002', 'Tangkil', 'Citarik',
+              'Tirtamulya', '41372', '', '081234567890',
+              'Ahmad Fauzi', 'S1', 'Wiraswasta',
+              'Siti Aminah', 'SMA / sederajat', 'Mengurus Rumah Tangga',
+              '', '',
+              'Kelas 1A', '3215-LU-15062016-0001', '1', '2'
+            ],
+            [
+              '2', 'AISYAH HUMAIRA', '262701002', 'P', '0159384712', 'Karawang', '2016-08-20',
+              '3215146008160002', 'Islam', 'Kp. Krajan', '003', '001', 'Krajan', 'Citarik',
+              'Tirtamulya', '41372', '', '085712345678',
+              'Budi Santoso', 'D3', 'Karyawan Swasta',
+              'Nurul Hidayah', 'S1', 'Guru',
+              '', '',
+              'Kelas 1A', '3215-LU-10092016-0005', '2', '1'
+            ]
+          ];
+
+          const ws = XLSX.utils.aoa_to_sheet(wsData);
+
+          // Merge header grup Data Ayah, Data Ibu, dan Data Wali agar persis struktur Dapodik
+          ws['!merges'] = [
+            { s: { r: 4, c: 18 }, e: { r: 4, c: 20 } }, // Data Ayah (Kolom S - U)
+            { s: { r: 4, c: 21 }, e: { r: 4, c: 23 } }, // Data Ibu (Kolom V - X)
+            { s: { r: 4, c: 24 }, e: { r: 4, c: 25 } }  // Data Wali (Kolom Y - Z)
+          ];
+
+          ws['!cols'] = [
+            { wch: 5 },  // No
+            { wch: 26 }, // Nama
+            { wch: 13 }, // NIPD
+            { wch: 6 },  // JK
+            { wch: 14 }, // NISN
+            { wch: 16 }, // Tempat Lahir
+            { wch: 15 }, // Tanggal Lahir
+            { wch: 19 }, // NIK
+            { wch: 10 }, // Agama
+            { wch: 22 }, // Alamat
+            { wch: 6 },  // RT
+            { wch: 6 },  // RW
+            { wch: 15 }, // Dusun
+            { wch: 15 }, // Kelurahan
+            { wch: 15 }, // Kecamatan
+            { wch: 10 }, // Kode Pos
+            { wch: 14 }, // Telepon
+            { wch: 15 }, // HP
+            { wch: 22 }, // Ayah Nama
+            { wch: 18 }, // Ayah Pendidikan
+            { wch: 18 }, // Ayah Pekerjaan
+            { wch: 22 }, // Ibu Nama
+            { wch: 18 }, // Ibu Pendidikan
+            { wch: 18 }, // Ibu Pekerjaan
+            { wch: 20 }, // Wali Nama
+            { wch: 18 }, // Wali Pekerjaan
+            { wch: 14 }, // Rombel
+            { wch: 24 }, // No Akta
+            { wch: 14 }, // Anak ke
+            { wch: 20 }  // Jml Saudara
+          ];
+
+          XLSX.utils.book_append_sheet(wb, ws, 'Daftar PD');
+          XLSX.writeFile(wb, 'Template_Dapodik_Sampul_Rapor_eRDA.xlsx');
+          this.notify('Template Excel Sampul & Identitas Rapor berhasil diunduh!');
+        },
+
+        handleSampulExcelUpload(event) {
+          const file = event.target.files[0];
+          if (!file) return;
+
+          if (typeof XLSX === 'undefined') {
+            this.notify('Library Excel belum siap, silakan muat ulang halaman.', 'error');
+            event.target.value = '';
+            return;
+          }
+
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            try {
+              const data = new Uint8Array(e.target.result);
+              const workbook = XLSX.read(data, { type: 'array' });
+              const sheetName = workbook.SheetNames[0];
+              const sheet = workbook.Sheets[sheetName];
+              const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: false });
+
+              if (!rows || rows.length < 6) {
+                throw new Error('Format file Excel tidak sesuai dengan format Daftar PD Dapodik.');
+              }
+
+              let headerRowIdx = -1;
+              for (let r = 0; r < Math.min(15, rows.length); r++) {
+                const rowLower = rows[r].map(c => String(c || '').trim().toLowerCase());
+                if (rowLower.includes('nama') && (rowLower.includes('nisn') || rowLower.includes('nipd'))) {
+                  headerRowIdx = r;
+                  break;
+                }
+              }
+
+              if (headerRowIdx === -1) {
+                throw new Error('Header tabel Dapodik (Nama, NIPD, NISN) tidak ditemukan di file Excel.');
+              }
+
+              const mainHeaders = rows[headerRowIdx].map(c => String(c || '').trim());
+              const subHeaders = (rows[headerRowIdx + 1] || []).map(c => String(c || '').trim());
+
+              const hasSubHeader = subHeaders.some(s =>
+                ['nama', 'tahun lahir', 'jenjang pendidikan', 'pekerjaan', 'penghasilan', 'nik'].includes(s.toLowerCase())
+              );
+              const dataStartIdx = hasSubHeader ? headerRowIdx + 2 : headerRowIdx + 1;
+
+              let currentParentGroup = '';
+              const colIdx = {
+                nama: -1, nipd: -1, jk: -1, nisn: -1, tempat_lahir: -1, tanggal_lahir: -1,
+                nik: -1, agama: -1, alamat: -1, rt: -1, rw: -1, dusun: -1, kelurahan: -1,
+                kecamatan: -1, kode_pos: -1, telepon: -1, hp: -1,
+                ayah_nama: -1, ayah_pendidikan: -1, ayah_pekerjaan: -1,
+                ibu_nama: -1, ibu_pendidikan: -1, ibu_pekerjaan: -1,
+                wali_nama: -1, wali_pekerjaan: -1,
+                rombel: -1, no_akta: -1, anak_ke: -1, jml_saudara: -1
+              };
+
+              for (let c = 0; c < mainHeaders.length; c++) {
+                const mh = mainHeaders[c].toLowerCase();
+                const sh = (subHeaders[c] || '').toLowerCase();
+
+                if (mh.includes('data ayah')) currentParentGroup = 'ayah';
+                else if (mh.includes('data ibu')) currentParentGroup = 'ibu';
+                else if (mh.includes('data wali')) currentParentGroup = 'wali';
+                else if (mh !== '' && !hasSubHeader) currentParentGroup = '';
+                else if (mh !== '' && sh === '') currentParentGroup = '';
+
+                if (currentParentGroup === 'ayah') {
+                  if (sh === 'nama') colIdx.ayah_nama = c;
+                  else if (sh.includes('pendidikan')) colIdx.ayah_pendidikan = c;
+                  else if (sh.includes('pekerjaan')) colIdx.ayah_pekerjaan = c;
+                } else if (currentParentGroup === 'ibu') {
+                  if (sh === 'nama') colIdx.ibu_nama = c;
+                  else if (sh.includes('pendidikan')) colIdx.ibu_pendidikan = c;
+                  else if (sh.includes('pekerjaan')) colIdx.ibu_pekerjaan = c;
+                } else if (currentParentGroup === 'wali') {
+                  if (sh === 'nama') colIdx.wali_nama = c;
+                  else if (sh.includes('pekerjaan')) colIdx.wali_pekerjaan = c;
+                } else {
+                  if (mh === 'nama') colIdx.nama = c;
+                  else if (mh === 'nipd') colIdx.nipd = c;
+                  else if (mh === 'jk') colIdx.jk = c;
+                  else if (mh === 'nisn') colIdx.nisn = c;
+                  else if (mh === 'tempat lahir') colIdx.tempat_lahir = c;
+                  else if (mh === 'tanggal lahir') colIdx.tanggal_lahir = c;
+                  else if (mh === 'nik') colIdx.nik = c;
+                  else if (mh === 'agama') colIdx.agama = c;
+                  else if (mh === 'alamat') colIdx.alamat = c;
+                  else if (mh === 'rt') colIdx.rt = c;
+                  else if (mh === 'rw') colIdx.rw = c;
+                  else if (mh === 'dusun') colIdx.dusun = c;
+                  else if (mh === 'kelurahan') colIdx.kelurahan = c;
+                  else if (mh === 'kecamatan') colIdx.kecamatan = c;
+                  else if (mh === 'kode pos') colIdx.kode_pos = c;
+                  else if (mh === 'telepon') colIdx.telepon = c;
+                  else if (mh === 'hp') colIdx.hp = c;
+                  else if (mh.includes('rombel')) colIdx.rombel = c;
+                  else if (mh.includes('akta lahir')) colIdx.no_akta = c;
+                  else if (mh.includes('anak ke')) colIdx.anak_ke = c;
+                  else if (mh.includes('saudara kandung')) colIdx.jml_saudara = c;
+                }
+              }
+
+              const parsedSiswa = [];
+              for (let r = dataStartIdx; r < rows.length; r++) {
+                const row = rows[r];
+                const rawNama = String(row[colIdx.nama] || '').trim();
+                if (!rawNama) continue;
+
+                const cleanCell = (idx) => idx >= 0 ? String(row[idx] || '').trim() : '';
+
+                const rawJk = cleanCell(colIdx.jk).toUpperCase();
+                const jk = rawJk === 'L' ? 'Laki-laki' : (rawJk === 'P' ? 'Perempuan' : rawJk);
+                const tglLahirIndo = this.formatTanggalIndo(cleanCell(colIdx.tanggal_lahir));
+
+                const alamatJalan = cleanCell(colIdx.alamat);
+                const rt = cleanCell(colIdx.rt);
+                const rw = cleanCell(colIdx.rw);
+                const dusun = cleanCell(colIdx.dusun);
+                const kel = cleanCell(colIdx.kelurahan);
+                const kec = cleanCell(colIdx.kecamatan);
+
+                const bagianAlamat = [];
+                if (alamatJalan) bagianAlamat.push(alamatJalan);
+                if (rt || rw) {
+                  const rtPad = rt ? rt.padStart(3, '0') : '000';
+                  const rwPad = rw ? rw.padStart(3, '0') : '000';
+                  bagianAlamat.push(`RT ${rtPad}/RW ${rwPad}`);
+                }
+                if (dusun && dusun.toLowerCase() !== alamatJalan.toLowerCase()) {
+                  bagianAlamat.push(`Dusun ${dusun}`);
+                }
+                if (kel) bagianAlamat.push(`Kel. ${this.formatTitleCase(kel)}`);
+                if (kec) bagianAlamat.push(`Kec. ${this.formatTitleCase(kec.replace(/^kec\.?\s*/i, ''))}`);
+
+                const alamatLengkap = bagianAlamat.join(', ') || '-';
+                const hp = cleanCell(colIdx.hp) || cleanCell(colIdx.telepon) || '-';
+                const namaWali = cleanCell(colIdx.wali_nama) || '-';
+                const pekerjaanWali = cleanCell(colIdx.wali_pekerjaan) || '-';
+
+                parsedSiswa.push({
+                  id: 'PD_' + (cleanCell(colIdx.nisn) || cleanCell(colIdx.nipd) || r) + '_' + r,
+                  nama: rawNama.toUpperCase(),
+                  nipd: cleanCell(colIdx.nipd) || '-',
+                  nisn: cleanCell(colIdx.nisn) || '-',
+                  jk: jk || '-',
+                  agama: this.formatTitleCase(cleanCell(colIdx.agama)) || 'Islam',
+                  tempat_lahir: this.formatTitleCase(cleanCell(colIdx.tempat_lahir)) || '-',
+                  tanggal_lahir: tglLahirIndo || '-',
+                  alamat_lengkap: alamatLengkap,
+                  kode_pos: cleanCell(colIdx.kode_pos) || '41372',
+                  anak_ke: cleanCell(colIdx.anak_ke) || '1',
+                  jml_saudara: cleanCell(colIdx.jml_saudara) !== '' ? cleanCell(colIdx.jml_saudara) : '0',
+                  status_keluarga: 'Anak Kandung',
+                  no_akta: cleanCell(colIdx.no_akta) || '-',
+                  nik: cleanCell(colIdx.nik) || '-',
+                  nama_ayah: this.formatTitleCase(cleanCell(colIdx.ayah_nama)) || '-',
+                  nama_ibu: this.formatTitleCase(cleanCell(colIdx.ibu_nama)) || '-',
+                  alamat_ortu: alamatLengkap,
+                  hp_ortu: hp,
+                  pekerjaan_ayah: this.formatTitleCase(cleanCell(colIdx.ayah_pekerjaan)) || '-',
+                  pekerjaan_ibu: this.formatTitleCase(cleanCell(colIdx.ibu_pekerjaan)) || '-',
+                  pendidikan_ayah: cleanCell(colIdx.ayah_pendidikan) || '-',
+                  pendidikan_ibu: cleanCell(colIdx.ibu_pendidikan) || '-',
+                  nama_wali: namaWali !== '-' ? this.formatTitleCase(namaWali) : '-',
+                  alamat_wali: '-',
+                  hp_wali: '-',
+                  pekerjaan_wali: pekerjaanWali !== '-' ? this.formatTitleCase(pekerjaanWali) : '-',
+                  rombel: cleanCell(colIdx.rombel) || 'Umum'
+                });
+              }
+
+              if (parsedSiswa.length === 0) {
+                throw new Error('Tidak ada baris data peserta didik yang terbaca dari file Excel.');
+              }
+
+              this.sampulSiswaList = parsedSiswa;
+              this.saveSampulSiswaToStorage();
+              this.sampulFilterRombel = 'ALL';
+              this.sampulSelectedSiswaId = this.sampulSiswaList[0].id;
+              this.updateSampulPrintTarget();
+              this.notify(`Berhasil mengimpor ${parsedSiswa.length} data peserta didik ke modul Sampul Rapor!`);
+            } catch (err) {
+              this.notify(err.message || 'Gagal membaca file Excel Dapodik.', 'error');
+            } finally {
+              event.target.value = '';
+            }
+          };
+          reader.readAsArrayBuffer(file);
+        },
+
+        uniqueSampulRombels() {
+          const set = new Set(this.sampulSiswaList.map(s => s.rombel).filter(Boolean));
+          return Array.from(set).sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
+        },
+
+        filteredSampulSiswa() {
+          const q = (this.sampulSearchQuery || '').trim().toLowerCase();
+          return this.sampulSiswaList.filter(s => {
+            const matchRombel = this.sampulFilterRombel === 'ALL' || s.rombel === this.sampulFilterRombel;
+            if (!matchRombel) return false;
+            if (!q) return true;
+            return (
+              String(s.nama || '').toLowerCase().includes(q) ||
+              String(s.nisn || '').toLowerCase().includes(q) ||
+              String(s.nipd || '').toLowerCase().includes(q)
+            );
+          });
+        },
+
+        openSampulEditModal(siswaObj) {
+          this.sampulEditModal = {
+            show: true,
+            data: JSON.parse(JSON.stringify(siswaObj))
+          };
+        },
+
+        saveEditedSampulSiswa() {
+          if (!this.sampulEditModal || !this.sampulEditModal.data) return;
+          const idx = this.sampulSiswaList.findIndex(s => s.id === this.sampulEditModal.data.id);
+          if (idx !== -1) {
+            this.sampulEditModal.data.nama = String(this.sampulEditModal.data.nama || '').toUpperCase();
+            this.sampulSiswaList[idx] = { ...this.sampulEditModal.data };
+            this.saveSampulSiswaToStorage();
+            this.updateSampulPrintTarget();
+            this.notify('Data identitas ' + this.sampulEditModal.data.nama + ' berhasil diperbarui!');
+          }
+          this.sampulEditModal.show = false;
+        },
+
+        openSampulSinglePrint(siswaObj) {
+          this.sampulPrintMode = 'single';
+          this.sampulSelectedSiswaId = siswaObj.id;
+          this.updateSampulPrintTarget();
+          this.sampulSubTab = 'preview';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        openSampulBatchByFilter() {
+          this.sampulPrintMode = 'batch';
+          this.sampulPrintRombel = this.sampulFilterRombel;
+          this.updateSampulPrintTarget();
+          this.sampulSubTab = 'preview';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+
+        updateSampulPrintTarget() {
+          if (this.sampulSiswaList.length === 0) {
+            this.sampulPrintTargetList = [];
+            return;
+          }
+          if (this.sampulPrintMode === 'single') {
+            const found = this.sampulSiswaList.find(s => s.id === this.sampulSelectedSiswaId);
+            this.sampulPrintTargetList = found ? [found] : [];
+          } else {
+            if (this.sampulPrintRombel === 'ALL') {
+              this.sampulPrintTargetList = [...this.sampulSiswaList];
+            } else {
+              this.sampulPrintTargetList = this.sampulSiswaList.filter(s => s.rombel === this.sampulPrintRombel);
+            }
+          }
+        },
+
+        triggerSampulPrint() {
+          if (this.sampulPrintTargetList.length === 0) return;
+          const origTitle = document.title;
+          if (this.sampulPrintMode === 'single' && this.sampulPrintTargetList[0]) {
+            const m = this.sampulPrintTargetList[0];
+            document.title = `Sampul_Identitas_${m.rombel}_${m.nama}`.replace(/[\\/:*?"<>|]/g, '');
+          } else {
+            document.title = `Sampul_Identitas_${this.sampulPrintRombel}`.replace(/[\\/:*?"<>|]/g, '');
+          }
+          window.print();
+          setTimeout(() => { document.title = origTitle; }, 1500);
+        },
+
+        exportSampulBackupJson() {
+          const backupObj = {
+            exported_at: new Date().toISOString(),
+            sekolah: this.sampulSekolah,
+            siswaList: this.sampulSiswaList
+          };
+          const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `Backup_Sampul_Rapor_${(this.sampulSekolah.nama_sekolah || 'SDIT_ALIQRA').replace(/\s+/g, '_')}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          this.notify('File backup JSON berhasil diunduh!');
+        },
+
+        importSampulBackupJson(event) {
+          const file = event.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            try {
+              const parsed = JSON.parse(e.target.result);
+              if (parsed.sekolah) {
+                this.sampulSekolah = { ...DEFAULT_SAMPUL_SEKOLAH, ...parsed.sekolah };
+                localStorage.setItem(STORAGE_KEY_SAMPUL_SEKOLAH, JSON.stringify(this.sampulSekolah));
+              }
+              if (Array.isArray(parsed.siswaList)) {
+                this.sampulSiswaList = parsed.siswaList;
+                this.saveSampulSiswaToStorage();
+                if (this.sampulSiswaList.length > 0) {
+                  this.sampulSelectedSiswaId = this.sampulSiswaList[0].id;
+                  this.updateSampulPrintTarget();
+                }
+              }
+              this.notify(`Berhasil memulihkan ${this.sampulSiswaList.length} data peserta didik dari backup JSON!`);
+            } catch (err) {
+              this.notify('File backup JSON tidak valid.', 'error');
+            } finally {
+              event.target.value = '';
+            }
+          };
+          reader.readAsText(file);
+        },
+
+        askClearSampulData() {
+          this.sampulConfirmModal = {
+            show: true,
+            title: 'Hapus Semua Data Sampul Peserta Didik?',
+            message: 'Seluruh data identitas peserta didik yang tersimpan di browser ini akan dihapus. Pastikan Anda sudah menyimpan Backup JSON jika masih memerlukannya.',
+            action: () => {
+              this.sampulSiswaList = [];
+              this.sampulPrintTargetList = [];
+              this.sampulSelectedSiswaId = '';
+              localStorage.removeItem(STORAGE_KEY_SAMPUL_SISWA);
+              this.notify('Seluruh data sampul peserta didik berhasil dihapus.');
+            }
+          };
+        },
+
+        executeSampulConfirmAction() {
+          if (typeof this.sampulConfirmModal.action === 'function') {
+            this.sampulConfirmModal.action();
+          }
+          this.sampulConfirmModal.show = false;
         }
       };
     }
